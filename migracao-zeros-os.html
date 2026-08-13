@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAVI OS • Migração Números O.S</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <style>
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    input,textarea,select,button{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3{ letter-spacing:-0.4px; color:#001e3d; }
+    a{ text-decoration:none; color:inherit; }
+
+    .topbar{
+      width:100%; height:70px;
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      position:sticky; top:0; z-index:999;
+    }
+
+    .topbar-left{ display:flex; align-items:center; }
+
+    .back-button{
+      width:38px; height:38px;
+      border-radius:8px; background:#f1f5f9;
+      display:flex; align-items:center;
+      justify-content:center;
+      margin-right:18px; transition:0.2s;
+    }
+
+    .back-button:hover{ background:#e2e8f0; }
+    .back-button img{ width:38px; height:38px; }
+
+    .logo-area{ display:flex; align-items:center; gap:14px; }
+
+    .logo{
+      width:40px; height:40px;
+      border-radius:8px; overflow:hidden;
+      background:transparent; border:none;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo-img{ width:102%; height:102%; object-fit:contain; }
+
+    .logo-text{ display:flex; flex-direction:column; }
+
+    .logo-text strong{
+      font-size:16px; font-weight:700;
+      color:#001e3d; line-height:1;
+    }
+
+    .logo-text span{ font-size:11px; color:#64748b; margin-top:4px; }
+
+    .user-box{ display:flex; align-items:center; gap:12px; }
+
+    .avatar{
+      width:38px; height:38px; border-radius:50%;
+      background:#e2e8f0; display:flex;
+      align-items:center; justify-content:center;
+      font-weight:700; color:#475569; font-size:13px;
+    }
+
+    .user-info{ display:flex; flex-direction:column; }
+    .user-info strong{ font-size:13px; font-weight:700; color:#001e3d; }
+    .user-info span{ font-size:11px; color:#64748b; }
+
+    .logout-btn{
+      height:38px; padding:0 16px; border:none;
+      border-radius:8px; background:#ef4444;
+      color:#fff; font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s; margin-right:10px;
+    }
+
+    .logout-btn:hover{ background:#dc2626; }
+
+    .container{
+      width:100%; max-width:720px;
+      margin:auto; padding:40px 32px;
+    }
+
+    .hero{ margin-bottom:28px; }
+
+    .breadcrumb{
+      font-size:11px; font-weight:700;
+      color:#64748b; text-transform:uppercase;
+      margin-bottom:10px; letter-spacing:0.5px;
+    }
+
+    .hero h1{ font-size:28px; font-weight:700; margin-bottom:8px; }
+
+    .hero p{ font-size:14px; color:#64748b; line-height:1.6; }
+
+    .card{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      padding:28px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom:24px;
+    }
+
+    .card-title{
+      font-size:16px; font-weight:700;
+      color:#001e3d; margin-bottom:16px;
+      padding-bottom:14px;
+      border-bottom:1px solid #f1f5f9;
+    }
+
+    .alerta{
+      background:#fffbeb;
+      border:1px solid #fde68a;
+      border-radius:10px;
+      padding:14px 16px;
+      font-size:13px; color:#92400e;
+      line-height:1.6; margin-bottom:20px;
+      display:flex; gap:10px; align-items:flex-start;
+    }
+
+    .alerta-icon{ font-size:18px; flex-shrink:0; }
+
+    .btn-iniciar{
+      width:100%; height:52px;
+      border:none; border-radius:10px;
+      background:#004b3a; color:#fff;
+      font-size:15px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      display:flex; align-items:center;
+      justify-content:center; gap:10px;
+    }
+
+    .btn-iniciar:hover:not(:disabled){ background:#003327; }
+    .btn-iniciar:disabled{ opacity:0.5; cursor:not-allowed; }
+
+    .log-container{
+      display:none; flex-direction:column;
+      gap:6px; margin-top:20px;
+      max-height:400px; overflow-y:auto;
+    }
+
+    .log-container.visivel{ display:flex; }
+
+    .log-item{
+      display:flex; align-items:flex-start;
+      gap:10px; padding:10px 14px;
+      border-radius:8px; font-size:13px;
+      line-height:1.5;
+      animation:fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(4px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .log-item.info{ background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; }
+    .log-item.sucesso{ background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+    .log-item.erro{ background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .log-item.aviso{ background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
+    .log-item.resumo{ background:#004b3a; color:#fff; border:none; font-weight:700; font-size:14px; }
+
+    .log-icon{ flex-shrink:0; font-size:16px; }
+
+    .stats{
+      display:none;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:14px; margin-top:20px;
+    }
+
+    .stats.visivel{ display:grid; }
+
+    .stat-box{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+      padding:16px; text-align:center;
+    }
+
+    .stat-num{ font-size:28px; font-weight:700; color:#001e3d; }
+    .stat-label{ font-size:12px; color:#64748b; margin-top:4px; }
+    .stat-box.verde .stat-num{ color:#166534; }
+    .stat-box.vermelho .stat-num{ color:#991b1b; }
+    .stat-box.azul .stat-num{ color:#0369a1; }
+
+    .loading-overlay{
+      position:fixed; inset:0;
+      background:rgba(255,255,255,0.96);
+      display:flex; align-items:center;
+      justify-content:center; flex-direction:column;
+      z-index:99999; opacity:0; visibility:hidden; transition:0.3s;
+    }
+
+    .loading-overlay.show{ opacity:1; visibility:visible; }
+    .loading-overlay img{ width:180px; max-width:80vw; }
+
+    .loading-text{
+      margin-top:18px; font-size:14px;
+      font-weight:600; color:#334155; text-align:center;
+    }
+
+    @media(max-width:640px){
+      .topbar{ padding:0 20px; }
+      .container{ padding:20px; }
+      .hero h1{ font-size:22px; }
+      .stats{ grid-template-columns:1fr; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" class="logo-img" />
+        </div>
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Migração de Dados</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="user-box">
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+      <div class="avatar">BF</div>
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="breadcrumb">Painel › Migração de Dados</div>
+      <h1>Migração — Remover zeros do número da O.S</h1>
+      <p>
+        Corrige todas as O.S que têm zeros à esquerda no número,
+        convertendo <strong>"04268"</strong> para <strong>"4268"</strong>.
+      </p>
+    </section>
+
+    <div class="card">
+
+      <div class="card-title">
+        🔢 Normalizar números de O.S
+      </div>
+
+      <div class="alerta">
+        <span class="alerta-icon">⚠️</span>
+        <div>
+          Esta operação é <strong>segura</strong>.
+          Só atualiza O.S cujo <code>numeroOS</code> começa com zero.
+          Execute apenas <strong>uma vez</strong>.
+        </div>
+      </div>
+
+      <button class="btn-iniciar" id="btnIniciar">
+        🚀 Iniciar Migração
+      </button>
+
+      <div class="stats" id="statsBox">
+        <div class="stat-box azul">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total encontradas</div>
+        </div>
+        <div class="stat-box verde">
+          <div class="stat-num" id="statAtualizadas">0</div>
+          <div class="stat-label">Atualizadas</div>
+        </div>
+        <div class="stat-box vermelho">
+          <div class="stat-num" id="statErros">0</div>
+          <div class="stat-label">Erros</div>
+        </div>
+      </div>
+
+      <div class="log-container" id="logContainer"></div>
+
+    </div>
+
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading" />
+    <div class="loading-text" id="loadingText">Processando...</div>
+  </div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+
+  <script type="module">
+
+    import { db }
+    from "./js/firebase-config.js";
+
+    import {
+      collection,
+      getDocs,
+      doc,
+      updateDoc
+    }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const btnIniciar     = document.getElementById("btnIniciar");
+    const logContainer   = document.getElementById("logContainer");
+    const statsBox       = document.getElementById("statsBox");
+    const statTotal      = document.getElementById("statTotal");
+    const statAtualizadas= document.getElementById("statAtualizadas");
+    const statErros      = document.getElementById("statErros");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingGif     = document.getElementById("loadingGif");
+    const loadingText    = document.getElementById("loadingText");
+
+    // =========================================================
+    // LOG
+    // =========================================================
+
+    function log(mensagem, tipo = "info"){
+
+      const item = document.createElement("div");
+
+      item.className = `log-item ${tipo}`;
+
+      const icones = {
+        info:   "🔍",
+        sucesso:"✅",
+        erro:   "❌",
+        aviso:  "⚠️",
+        resumo: "🎉"
+      };
+
+      item.innerHTML = `
+        <span class="log-icon">${icones[tipo] || "ℹ️"}</span>
+        <span>${mensagem}</span>
+      `;
+
+      logContainer.appendChild(item);
+
+      logContainer.scrollTop =
+        logContainer.scrollHeight;
+
+    }
+
+    // =========================================================
+    // MIGRAÇÃO
+    // =========================================================
+
+    async function executarMigracao(){
+
+      btnIniciar.disabled = true;
+      logContainer.innerHTML = "";
+      logContainer.classList.add("visivel");
+      statsBox.classList.remove("visivel");
+
+      loadingOverlay.classList.add("show");
+      loadingGif.src = "img/atualizando.gif";
+      loadingText.innerText = "Buscando O.S com zeros...";
+
+      try {
+
+        // =================================================
+        // BUSCA TODAS AS OS
+        // =================================================
+
+        log("Buscando todas as O.S...", "info");
+
+        const snap =
+          await getDocs(
+            collection(db, "os")
+          );
+
+        // =================================================
+        // FILTRA COM ZERO À ESQUERDA
+        // =================================================
+
+        const comZero =
+          snap.docs.filter(d => {
+
+            const num =
+              String(d.data().numeroOS || "");
+
+            return num.startsWith("0");
+
+          });
+
+        statTotal.innerText = comZero.length;
+
+        log(
+          `Total com zeros: ${comZero.length} de ${snap.size} O.S`,
+          "info"
+        );
+
+        if(comZero.length === 0){
+
+          loadingOverlay.classList.remove("show");
+
+          log(
+            "Nenhuma O.S com zero à esquerda encontrada!",
+            "aviso"
+          );
+
+          statsBox.classList.add("visivel");
+
+          return;
+
+        }
+
+        // =================================================
+        // ATUALIZA
+        // =================================================
+
+        loadingText.innerText =
+          `Atualizando ${comZero.length} O.S...`;
+
+        let atualizadas = 0;
+        let erros = 0;
+
+        for(const docItem of comZero){
+
+          const numAtual =
+            String(docItem.data().numeroOS);
+
+          const numNovo =
+            String(parseInt(numAtual, 10));
+
+          try {
+
+            await updateDoc(
+              doc(db, "os", docItem.id),
+              { numeroOS: numNovo }
+            );
+
+            atualizadas++;
+            statAtualizadas.innerText = atualizadas;
+
+            log(
+              `"${numAtual}" → "${numNovo}"`,
+              "sucesso"
+            );
+
+          } catch(err){
+
+            erros++;
+            statErros.innerText = erros;
+
+            log(
+              `Erro em "${numAtual}": ${err.message}`,
+              "erro"
+            );
+
+          }
+
+        }
+
+        // =================================================
+        // SUCESSO
+        // =================================================
+
+        loadingGif.src = "img/ok.gif";
+        loadingText.innerText = "Migração concluída!";
+
+        await new Promise(resolve =>
+          setTimeout(resolve, 2000)
+        );
+
+        loadingOverlay.classList.remove("show");
+
+        statsBox.classList.add("visivel");
+
+        log(
+          `Concluído! ${atualizadas} atualizadas${erros > 0 ? ` | ${erros} erro(s)` : ""}.`,
+          "resumo"
+        );
+
+      } catch(error){
+
+        console.error("Erro na migração:", error);
+
+        loadingGif.src = "img/erro.gif";
+        loadingText.innerText = "Erro durante a migração.";
+
+        setTimeout(() => {
+          loadingOverlay.classList.remove("show");
+        }, 3500);
+
+        log(`Erro crítico: ${error.message}`, "erro");
+
+        btnIniciar.disabled = false;
+
+      }
+
+    }
+
+    btnIniciar.addEventListener("click", executarMigracao);
+
+  </script>
+
+</body>
+</html>

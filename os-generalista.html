@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    PAVI OS • O.S Generalista
+  </title>
+
+  <link
+    rel="icon"
+    href="img/fsl.jpg"
+  >
+
+  <style>
+
+    /* =========================================================
+       INTER
+    ========================================================= */
+
+    @font-face{
+
+      font-family:'Inter';
+
+      src:url(
+        'fonts/Inter-VariableFont_opsz,wght.ttf'
+      ) format('truetype');
+
+      font-weight:100 900;
+
+      font-style:normal;
+
+    }
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+    }
+
+    body{
+
+      font-family:'Inter',sans-serif;
+
+      background:#f8fafc;
+
+      color:#0f172a;
+
+      min-height:100vh;
+
+    }
+
+    button,
+    input{
+
+      font-family:'Inter',sans-serif;
+
+    }
+
+    /* =========================================================
+       TOPBAR
+    ========================================================= */
+
+    .topbar{
+
+      width:100%;
+      height:70px;
+
+      background:#ffffff;
+
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 28px;
+
+      position:sticky;
+
+      top:0;
+
+      z-index:999;
+
+    }
+
+    .topbar-left{
+
+      display:flex;
+      align-items:center;
+
+      gap:14px;
+
+    }
+
+    .back-btn{
+
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      text-decoration:none;
+
+      transition:0.2s;
+
+    }
+
+    .back-btn:hover{
+
+      background:#e2e8f0;
+
+    }
+
+    .back-btn img{
+
+      width:18px;
+
+    }
+
+    .logo{
+
+      width:40px;
+      height:40px;
+
+      border-radius:10px;
+
+      background:#004b3a;
+
+      color:#ffffff;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight:700;
+
+      font-size:18px;
+
+    }
+
+    .title-area{
+
+      display:flex;
+      flex-direction:column;
+
+    }
+
+    .title-area strong{
+
+      font-size:15px;
+
+    }
+
+    .title-area span{
+
+      font-size:11px;
+
+      color:#64748b;
+
+      margin-top:4px;
+
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+
+      width:100%;
+      max-width:1400px;
+
+      margin:auto;
+
+      padding:30px;
+
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+
+      margin-bottom:28px;
+
+    }
+
+    .hero h1{
+
+      font-size:30px;
+      font-weight:800;
+
+      margin-bottom:10px;
+
+      color:#001e3d;
+
+    }
+
+    .hero p{
+
+      color:#64748b;
+
+      font-size:14px;
+
+      line-height:1.7;
+
+      max-width:800px;
+
+    }
+
+    /* =========================================================
+       GRID
+    ========================================================= */
+
+    .grid{
+
+      display:grid;
+
+      grid-template-columns:360px 1fr;
+
+      gap:24px;
+
+      align-items:start;
+
+    }
+
+    @media(max-width:1000px){
+
+      .grid{
+
+        grid-template-columns:1fr;
+
+      }
+
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+
+      background:#ffffff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:16px;
+
+      padding:24px;
+
+      box-shadow:
+      0 2px 6px rgba(0,0,0,0.04);
+
+    }
+
+    .card-title{
+
+      font-size:18px;
+      font-weight:700;
+
+      margin-bottom:22px;
+
+      color:#001e3d;
+
+    }
+
+    /* =========================================================
+       UPLOAD
+    ========================================================= */
+
+    .upload-box{
+
+      border:2px dashed #cbd5e1;
+
+      border-radius:14px;
+
+      padding:26px;
+
+      text-align:center;
+
+      background:#f8fafc;
+
+      transition:0.2s;
+
+    }
+
+    .upload-box:hover{
+
+      border-color:#004b3a;
+
+      background:#f1fdf8;
+
+    }
+
+    .upload-icon{
+
+      font-size:42px;
+
+      margin-bottom:14px;
+
+    }
+
+    .upload-title{
+
+      font-size:15px;
+      font-weight:700;
+
+      margin-bottom:8px;
+
+    }
+
+    .upload-subtitle{
+
+      font-size:13px;
+
+      color:#64748b;
+
+      margin-bottom:18px;
+
+      line-height:1.6;
+
+    }
+
+    .upload-btn{
+
+      height:42px;
+
+      padding:0 20px;
+
+      border:none;
+
+      border-radius:10px;
+
+      background:#004b3a;
+
+      color:#ffffff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+    }
+
+    .upload-btn:hover{
+
+      background:#003327;
+
+    }
+
+    .selected-file{
+
+      margin-top:18px;
+
+      padding:12px;
+
+      border-radius:10px;
+
+      background:#ecfdf5;
+
+      border:1px solid #a7f3d0;
+
+      font-size:13px;
+
+      color:#065f46;
+
+      display:none;
+
+    }
+
+    /* =========================================================
+       SEARCH
+    ========================================================= */
+
+    .search-box{
+
+      margin-bottom:20px;
+
+    }
+
+    .search-input{
+
+      width:100%;
+
+      height:44px;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:10px;
+
+      padding:0 16px;
+
+      font-size:14px;
+
+      outline:none;
+
+    }
+
+    .search-input:focus{
+
+      border-color:#004b3a;
+
+    }
+
+    /* =========================================================
+       LISTA
+    ========================================================= */
+
+    .os-list{
+
+      display:flex;
+      flex-direction:column;
+
+      gap:14px;
+
+      max-height:650px;
+
+      overflow:auto;
+
+      padding-right:6px;
+
+    }
+
+    /* =========================================================
+       ITEM
+    ========================================================= */
+
+    .os-item{
+
+      border:1px solid #e2e8f0;
+
+      border-radius:12px;
+
+      padding:16px;
+
+      display:flex;
+      align-items:flex-start;
+
+      gap:14px;
+
+      transition:0.2s;
+
+      cursor:pointer;
+
+      background:#ffffff;
+
+    }
+
+    .os-item:hover{
+
+      border-color:#004b3a;
+
+      background:#f8fffc;
+
+    }
+
+    .os-check{
+
+      margin-top:4px;
+
+      width:18px;
+      height:18px;
+
+      accent-color:#004b3a;
+
+      cursor:pointer;
+
+    }
+
+    .os-content{
+
+      flex:1;
+
+    }
+
+    .os-title{
+
+      font-size:14px;
+      font-weight:700;
+
+      margin-bottom:6px;
+
+      color:#001e3d;
+
+    }
+
+    .os-info{
+
+      font-size:13px;
+
+      color:#64748b;
+
+      line-height:1.6;
+
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    .footer-actions{
+
+      margin-top:24px;
+
+      display:flex;
+      justify-content:flex-end;
+
+    }
+
+    .save-btn{
+
+      height:46px;
+
+      padding:0 24px;
+
+      border:none;
+
+      border-radius:12px;
+
+      background:#004b3a;
+
+      color:#ffffff;
+
+      font-size:14px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+    }
+
+    .save-btn:hover{
+
+      background:#003327;
+
+    }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+
+    .loading-overlay{
+
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.92);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.2s;
+
+    }
+
+    .loading-overlay.show{
+
+      opacity:1;
+      visibility:visible;
+
+    }
+
+    .loading-overlay img{
+
+      width:150px;
+
+    }
+
+    .loading-text{
+
+      margin-top:18px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:#334155;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =======================================================
+       TOPBAR
+  ======================================================== -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a
+        href="os.html"
+        class="back-btn"
+      >
+
+        <img
+          src="img/voltar.png"
+          alt="Voltar"
+        >
+
+      </a>
+
+     
+
+      <div class="title-area">
+
+        <strong>
+          O.S Generalista
+        </strong>
+
+        <span>
+          Aplicação de anexos em múltiplas ordens de serviço
+        </span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =======================================================
+       CONTAINER
+  ======================================================== -->
+
+  <main class="container">
+
+    <section class="hero">
+
+      <h1>
+        Aplicação de PDF em Massa
+      </h1>
+
+      <p>
+
+        Faça upload de um único PDF e aplique o documento
+        simultaneamente em múltiplas ordens de serviço.
+
+      </p>
+
+    </section>
+
+    <section class="grid">
+
+      <!-- ===================================================
+           CARD ESQUERDO
+      ==================================================== -->
+
+      <div class="card">
+
+        <h2 class="card-title">
+          Upload do PDF
+        </h2>
+
+        <div class="upload-box">
+
+          <div class="upload-icon">
+            📄
+          </div>
+
+          <div class="upload-title">
+            PDF Generalista
+          </div>
+
+          <div class="upload-subtitle">
+
+            Selecione um único PDF para ser aplicado
+            em várias ordens de serviço.
+
+          </div>
+
+          <input
+            type="file"
+            id="pdfInput"
+            accept=".pdf"
+            hidden
+          >
+
+          <button
+            class="upload-btn"
+            id="uploadBtn"
+          >
+
+            Selecionar PDF
+
+          </button>
+
+          <div
+            class="selected-file"
+            id="selectedFile"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <!-- ===================================================
+           CARD DIREITO
+      ==================================================== -->
+
+      <div class="card">
+
+        <h2 class="card-title">
+          Selecionar O.S
+        </h2>
+
+        <div class="search-box">
+
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Buscar O.S..."
+          >
+
+        </div>
+
+        <div
+          class="os-list"
+          id="osList"
+        >
+
+          <!-- carregado via JS -->
+
+        </div>
+
+        <div class="footer-actions">
+
+          <button
+            class="save-btn"
+            id="aplicarBtn"
+          >
+
+            Aplicar PDF nas O.S Selecionadas
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =======================================================
+       LOADING
+  ======================================================== -->
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+
+      Aplicando PDF...
+
+    </div>
+
+  </div>
+
+  <!-- =======================================================
+       JS
+  ======================================================== -->
+
+  <script
+    type="module"
+    src="js/auth-guard.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/user-ui.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/logout.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/os-generalista.js"
+  ></script>
+
+</body>
+</html>

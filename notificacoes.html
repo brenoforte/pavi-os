@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVI OS • Denúncias</title>
+  <link rel="icon" href="img/fsl.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --green-dark:   #0F4D35;
+      --green-mid:    #1D9E75;
+      --green-tint:   #E1F5EE;
+      --green-tint2:  #9FE1CB;
+      --surface:      #ffffff;
+      --bg:           #f4f7f5;
+      --border:       #e2ebe6;
+      --border-hover: #b6d9c8;
+      --text-primary: #0a1f15;
+      --text-secondary:#4a6657;
+      --text-muted:   #8aa898;
+      --amber:        #b45309;
+      --amber-tint:   #fffbeb;
+      --amber-border: #fde68a;
+      --shadow-sm:    0 1px 3px rgba(15,77,53,0.06);
+      --shadow-md:    0 4px 16px rgba(15,77,53,0.08);
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    14px;
+    }
+
+    body {
+      font-family: 'Ubuntu', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .page {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .back-button:hover {
+      background: var(--green-tint);
+      border-color: var(--border-hover);
+    }
+
+    .back-button img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .logo-img-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .top-nav strong { font-size: 14px; font-weight: 600; }
+    .top-nav span { font-size: 12px; color: var(--text-muted); }
+
+    .lista {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      position: relative;
+    }
+
+    .card.card-grayed {
+      opacity: 0.6;
+      filter: grayscale(0.4);
+    }
+
+    .os-gerada-banner {
+      background: #64748b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      background: var(--amber-tint);
+      color: var(--amber);
+      border: 0.5px solid var(--amber-border);
+    }
+
+    .badge:hover { filter: brightness(0.97); }
+
+    .badge.lida {
+      background: var(--green-tint);
+      color: var(--green-dark);
+      border: 0.5px solid var(--green-tint2);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .descricao {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      white-space: pre-wrap;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    .action-btn:hover {
+      background: var(--green-tint);
+      border-color: var(--border-hover);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+    }
+
+    /* ── MODAL: ABRIR OS ── */
+    .modal-overlay-os {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,31,21,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+      padding: 20px;
+    }
+
+    .modal-overlay-os.show { opacity: 1; visibility: visible; }
+
+    .modal-os {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-os h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .modal-os .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .modal-os .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .modal-os .form-group.full { grid-column: 1 / -1; }
+
+    .modal-os label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .modal-os input,
+    .modal-os select,
+    .modal-os textarea {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: 'Ubuntu', sans-serif;
+      outline: none;
+      background: var(--bg);
+      color: var(--text-primary);
+    }
+
+    .modal-os textarea { resize: vertical; min-height: 80px; }
+
+    .modal-os input:focus,
+    .modal-os select:focus,
+    .modal-os textarea:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+    }
+
+    .modal-os .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-os .btn-cancelar {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    .modal-os .btn-salvar {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    .modal-os .btn-salvar:hover { background: #0a3325; }
+    .modal-os .btn-salvar:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    @media (max-width: 560px) {
+      .card { padding: 20px; }
+      .action-row { flex-direction: column; }
+      .action-btn { width: 100%; justify-content: center; }
+      .modal-os .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="top-nav">
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+      <div class="logo-img-wrap">
+        <img src="img/logo.jpg" alt="Logo PAVI">
+      </div>
+      <strong>PAVI OS</strong>
+      <span>· Denúncias</span>
+    </div>
+
+    <div class="lista" id="denunciasLista">
+      <div class="empty-box">Carregando denúncias...</div>
+    </div>
+
+  </div>
+
+  <!-- MODAL: ABRIR OS -->
+  <div class="modal-overlay-os" id="abrirOsOverlay">
+
+    <div class="modal-os">
+
+      <h2>Abrir Ordem de Serviço</h2>
+
+      <form id="abrirOsForm">
+
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label>Nome completo</label>
+            <input type="text" id="osNome" required placeholder="Digite o nome">
+          </div>
+
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="osTelefone" required placeholder="(41) 99999-9999">
+          </div>
+
+          <div class="form-group">
+            <label>Bairro</label>
+            <input type="text" id="osBairro" required placeholder="Digite o bairro">
+          </div>
+
+          <div class="form-group full">
+            <label>Endereço</label>
+            <input type="text" id="osEndereco" required placeholder="Rua, número, complemento...">
+          </div>
+
+          <div class="form-group">
+            <label>Tipo de material</label>
+            <select id="osMaterial" required>
+              <option value="">Selecione</option>
+              <option value="entulho">Entulho</option>
+              <option value="madeira">Madeira</option>
+              <option value="galhos">Galhos</option>
+              <option value="reciclavel">Reciclável</option>
+              <option value="moveis">Móveis</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="osOutroMaterialGroup" style="display:none;">
+            <label>Outro material</label>
+            <input type="text" id="osOutroMaterial" placeholder="Descreva o material">
+          </div>
+
+          <div class="form-group full">
+            <label>Observações</label>
+            <textarea id="osObservacao" placeholder="Descreva detalhes adicionais..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancelar" id="cancelarAbrirOs">Cancelar</button>
+          <button type="submit" class="btn-salvar">Registrar O.S</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <script type="module">
+
+    import { db } from "./js/firebase-config.js";
+
+    import {
+      doc,
+      setDoc,
+      addDoc,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // ELEMENTOS
+    // =========================================================
+
+    const listaEl = document.getElementById("denunciasLista");
+
+    let itens = [];
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+
+    function formatarDataHora(timestamp){
+
+      if(!timestamp || !timestamp.toDate) return "-";
+
+      const d = timestamp.toDate();
+
+      return (
+        d.toLocaleDateString("pt-BR") +
+        ", " +
+        d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      );
+
+    }
+
+    function nomeUsuarioAtual(){
+
+      return (window.usuarioLogado && window.usuarioLogado.nome) || "Usuário";
+
+    }
+
+    // =========================================================
+    // RENDER DA LISTAGEM
+    // =========================================================
+
+    function renderLista(){
+
+      const agora = new Date();
+
+      const HORAS_PARA_EXPIRAR = 48;
+
+      const visiveis = itens.filter((item) => {
+
+        if(!item.dataOcorrencia || !item.dataOcorrencia.toDate) return true;
+
+        const dataOcorrencia = item.dataOcorrencia.toDate();
+
+        const expira = new Date(
+          dataOcorrencia.getTime() + HORAS_PARA_EXPIRAR * 60 * 60 * 1000
+        );
+
+        return agora < expira;
+
+      });
+
+      if(visiveis.length === 0){
+
+        listaEl.innerHTML = `
+          <div class="empty-box">Nenhuma denúncia no momento.</div>
+        `;
+
+        return;
+
+      }
+
+      listaEl.innerHTML = visiveis.map((item) => `
+
+        <div class="card ${item.osGerada ? "card-grayed" : ""}" data-id="${item.id}">
+
+          ${item.osGerada ? `<div class="os-gerada-banner">OS gerada para este processo</div>` : ""}
+
+          <div class="card-header">
+            <h1>Denúncia do App PESA Conecta</h1>
+            <span class="badge lida-toggle ${item.lidoPor ? "lida" : ""}" data-id="${item.id}">
+              ${item.lidoPor ? `Marcada como lida por ${item.lidoPor}` : "Clique aqui para marcar como lida"}
+            </span>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="meta-label">Solicitante</span>
+              <span class="meta-value">${item.nome || "-"}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Data e hora</span>
+              <span class="meta-value">${formatarDataHora(item.dataOcorrencia)}</span>
+            </div>
+          </div>
+
+          <div class="section-label">Referência</div>
+          <p class="descricao" style="margin-bottom:20px;">${item.referencia || "-"}</p>
+
+          <div class="section-label">Descrição</div>
+          <p class="descricao">${item.descricao || "-"}</p>
+
+          <div class="action-row">
+
+            ${item.mapaLink ? `
+              <a href="${item.mapaLink}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                📍 Ver no mapa
+              </a>
+            ` : ""}
+
+            ${item.imagemLink ? `
+              <a href="${item.imagemLink}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                🖼️ Ver imagem
+              </a>
+            ` : ""}
+
+            ${!item.osGerada ? `
+              <button type="button" class="action-btn abrir-os-trigger" data-id="${item.id}">
+                📝 Abrir OS
+              </button>
+            ` : ""}
+
+          </div>
+
+        </div>
+
+      `).join("");
+
+      // =====================================================
+      // LISTENERS (marcar como lida)
+      // =====================================================
+
+      listaEl.querySelectorAll(".lida-toggle").forEach((el) => {
+
+        el.addEventListener("click", async () => {
+
+          const id = el.dataset.id;
+
+          await setDoc(doc(db, "denuncias", id), {
+            lidoPor: nomeUsuarioAtual(),
+            lidoEm: serverTimestamp()
+          }, { merge: true });
+
+        });
+
+      });
+
+      // =====================================================
+      // LISTENERS (abrir OS)
+      // =====================================================
+
+      listaEl.querySelectorAll(".abrir-os-trigger").forEach((btn) => {
+
+        btn.addEventListener("click", () => {
+
+          const id = btn.dataset.id;
+
+          const item = itens.find((i) => i.id === id);
+
+          abrirModalOS(item);
+
+        });
+
+      });
+
+    }
+
+    // =========================================================
+    // ESCUTA A COLEÇÃO EM TEMPO REAL
+    // =========================================================
+
+    const qDenuncias = query(
+      collection(db, "denuncias"),
+      orderBy("createdAt", "desc")
+    );
+
+    onSnapshot(
+      qDenuncias,
+      (snapshot) => {
+
+        itens = [];
+
+        snapshot.forEach((docItem) => {
+
+          itens.push({ id: docItem.id, ...docItem.data() });
+
+        });
+
+        renderLista();
+
+      },
+      (error) => {
+
+        console.error("DENUNCIAS ERROR:", error);
+
+        listaEl.innerHTML = `
+          <div class="empty-box">Não foi possível carregar as denúncias.</div>
+        `;
+
+      }
+    );
+
+    // Reavalia expiração a cada minuto, mesmo sem mudança nos dados
+    setInterval(renderLista, 60000);
+
+    // =========================================================
+    // MODAL: ABRIR OS
+    // =========================================================
+
+    const abrirOsOverlay       = document.getElementById("abrirOsOverlay");
+    const cancelarAbrirOs      = document.getElementById("cancelarAbrirOs");
+    const abrirOsForm          = document.getElementById("abrirOsForm");
+    const osMaterialSelect     = document.getElementById("osMaterial");
+    const osOutroMaterialGroup = document.getElementById("osOutroMaterialGroup");
+
+    let denunciaAtualId = null;
+
+    function abrirModalOS(item){
+
+      denunciaAtualId = item.id;
+
+      document.getElementById("osNome").value       = item.nome || "";
+      document.getElementById("osEndereco").value   = item.referencia || "";
+      document.getElementById("osObservacao").value = item.descricao || "";
+
+      abrirOsOverlay.classList.add("show");
+
+    }
+
+    cancelarAbrirOs.addEventListener("click", () => {
+
+      abrirOsOverlay.classList.remove("show");
+
+    });
+
+    abrirOsOverlay.addEventListener("click", (e) => {
+
+      if(e.target === abrirOsOverlay){
+
+        abrirOsOverlay.classList.remove("show");
+
+      }
+
+    });
+
+    osMaterialSelect.addEventListener("change", () => {
+
+      osOutroMaterialGroup.style.display =
+        osMaterialSelect.value === "outros" ? "flex" : "none";
+
+    });
+
+    abrirOsForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const btnSalvar = abrirOsForm.querySelector(".btn-salvar");
+
+      btnSalvar.disabled    = true;
+      btnSalvar.textContent = "Registrando...";
+
+      try {
+
+        await addDoc(collection(db, "os"), {
+
+          numeroOS: `OS-${Date.now()}`,
+
+          data: new Date().toISOString().split("T")[0],
+
+          nome: document.getElementById("osNome").value.trim(),
+          telefone: document.getElementById("osTelefone").value.trim(),
+          bairro: document.getElementById("osBairro").value.trim(),
+          endereco: document.getElementById("osEndereco").value.trim(),
+          material: osMaterialSelect.value,
+          outroMaterial: document.getElementById("osOutroMaterial").value.trim(),
+          observacao: document.getElementById("osObservacao").value.trim(),
+
+          status: "aberta",
+
+          createdAt: serverTimestamp()
+
+        });
+
+        if(denunciaAtualId){
+
+          await setDoc(doc(db, "denuncias", denunciaAtualId), {
+            osGerada: true,
+            osGeradaPor: nomeUsuarioAtual(),
+            osGeradaEm: serverTimestamp()
+          }, { merge: true });
+
+        }
+
+        abrirOsOverlay.classList.remove("show");
+        abrirOsForm.reset();
+        osOutroMaterialGroup.style.display = "none";
+        denunciaAtualId = null;
+
+      } catch (error) {
+
+        console.error("ERRO AO REGISTRAR OS:", error);
+
+        alert("Não foi possível registrar a O.S. Tente novamente.");
+
+      } finally {
+
+        btnSalvar.disabled    = false;
+        btnSalvar.textContent = "Registrar O.S";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

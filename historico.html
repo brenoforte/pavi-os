@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    PAVI OS • Histórico Operacional
+  </title>
+
+  <link rel="icon" href="img/fsl.jpg">
+
+  <style>
+
+    /* =========================================================
+       FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf')
+      format('truetype');
+
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+
+      background:#f8fafc;
+
+      color:#0f172a;
+
+      min-height:100vh;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    button,
+    input{
+      font-family:'Inter',sans-serif;
+    }
+
+    /* =========================================================
+       TOPBAR
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+
+      background:#fff;
+
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 32px;
+
+      position:sticky;
+      top:0;
+
+      z-index:999;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    /* =========================================================
+       BACK BUTTON
+    ========================================================= */
+
+    .back-btn{
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:18px;
+      font-weight:700;
+
+      transition:0.2s;
+
+      margin-right:6px;
+    }
+
+    .back-btn:hover{
+      background:#e2e8f0;
+    }
+
+    .logo{
+      width:40px;
+      height:40px;
+
+      border-radius:8px;
+
+      overflow:hidden;
+
+      background:transparent;
+
+      border:none;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .logo-img{
+      width:102%;
+      height:102%;
+
+      object-fit:contain;
+    }
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    /* =========================================================
+       USER
+    ========================================================= */
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .avatar{
+      width:38px;
+      height:38px;
+
+      border-radius:50%;
+
+      background:#e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight:700;
+      color:#475569;
+
+      font-size:13px;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+
+      color:#001e3d;
+    }
+
+    .user-info span{
+      font-size:11px;
+
+      color:#64748b;
+    }
+
+    /* =========================================================
+       LOGOUT
+    ========================================================= */
+
+    .logout-btn{
+
+      height:38px;
+
+      padding:0 16px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#ef4444;
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+      margin-right:10px;
+
+    }
+
+    .logout-btn:hover{
+
+      background:#dc2626;
+
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1280px;
+
+      margin:auto;
+
+      padding:32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      margin-bottom:28px;
+    }
+
+    .hero h1{
+      font-size:30px;
+      font-weight:700;
+
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      color:#64748b;
+
+      font-size:14px;
+
+      line-height:1.6;
+    }
+
+    /* =========================================================
+       SEARCH CARD
+    ========================================================= */
+
+    .search-card{
+      background:#fff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:16px;
+
+      padding:24px;
+
+      margin-bottom:28px;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .search-box{
+      display:flex;
+      gap:14px;
+    }
+
+    .search-box input{
+      flex:1;
+
+      height:48px;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:10px;
+
+      padding:0 16px;
+
+      font-size:14px;
+
+      outline:none;
+
+      transition:0.2s;
+    }
+
+    .search-box input:focus{
+      border-color:#004b3a;
+
+      box-shadow:
+      0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    .search-btn{
+      width:180px;
+
+      border:none;
+
+      border-radius:10px;
+
+      background:#004b3a;
+
+      color:#fff;
+
+      font-size:14px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+    }
+
+    .search-btn:hover{
+      background:#003327;
+    }
+
+    /* =========================================================
+       GRID
+    ========================================================= */
+
+    .content-grid{
+      display:grid;
+
+      grid-template-columns:
+      360px 1fr;
+
+      gap:24px;
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+      background:#fff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:16px;
+
+      padding:24px;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card-title{
+      font-size:18px;
+      font-weight:700;
+
+      margin-bottom:22px;
+    }
+
+    /* =========================================================
+       OS LIST
+    ========================================================= */
+
+    .os-list{
+      display:flex;
+      flex-direction:column;
+
+      gap:14px;
+
+      max-height:700px;
+
+      overflow-y:auto;
+
+      padding-right:4px;
+    }
+
+    .os-list::-webkit-scrollbar{
+      width:6px;
+    }
+
+    .os-list::-webkit-scrollbar-thumb{
+      background:#cbd5e1;
+      border-radius:10px;
+    }
+
+    .os-item{
+      border:1px solid #e2e8f0;
+
+      border-radius:12px;
+
+      padding:16px;
+
+      cursor:pointer;
+
+      transition:0.2s;
+    }
+
+    .os-item:hover{
+      background:#f8fafc;
+
+      border-color:#cbd5e1;
+    }
+
+    .os-item.active{
+      border-color:#004b3a;
+
+      background:#f0fdf4;
+    }
+
+    .os-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      margin-bottom:10px;
+    }
+
+    .os-number{
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .os-status{
+      padding:4px 8px;
+
+      border-radius:6px;
+
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .os-name{
+      font-size:13px;
+
+      color:#334155;
+
+      margin-bottom:6px;
+    }
+
+    .os-address{
+      font-size:12px;
+
+      color:#64748b;
+
+      line-height:1.5;
+    }
+
+    /* =========================================================
+       TIMELINE
+    ========================================================= */
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+
+      gap:18px;
+
+      min-height:420px;
+    }
+
+    .timeline-item{
+      position:relative;
+
+      padding-left:30px;
+
+      padding-bottom:12px;
+
+      border-left:2px solid #e2e8f0;
+    }
+
+    .timeline-item:last-child{
+      border-left:none;
+    }
+
+    .timeline-dot{
+      position:absolute;
+
+      left:-7px;
+      top:4px;
+
+      width:12px;
+      height:12px;
+
+      border-radius:50%;
+
+      background:#004b3a;
+    }
+
+    .timeline-date{
+      font-size:11px;
+
+      color:#64748b;
+
+      margin-bottom:6px;
+
+      font-weight:700;
+    }
+
+    .timeline-text{
+      font-size:14px;
+
+      line-height:1.7;
+
+      color:#334155;
+    }
+
+    .timeline-text strong{
+      color:#0f172a;
+    }
+
+    /* =========================================================
+       EMPTY
+    ========================================================= */
+
+    .empty{
+      width:100%;
+
+      min-height:320px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      text-align:center;
+    }
+
+    .empty-icon{
+      font-size:52px;
+
+      margin-bottom:18px;
+    }
+
+    .empty h3{
+      font-size:18px;
+
+      margin-bottom:8px;
+    }
+
+    .empty p{
+      font-size:13px;
+
+      color:#64748b;
+
+      max-width:320px;
+
+      line-height:1.7;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:980px){
+
+      .content-grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:24px;
+      }
+
+      .search-box{
+        flex-direction:column;
+      }
+
+      .search-btn{
+        width:100%;
+        height:48px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- =========================================================
+       TOPBAR
+  ========================================================== -->
+
+  <header class="topbar">
+
+    <div class="logo-area">
+
+      <a
+        href="painel.html"
+        class="back-btn"
+      >
+        ←
+      </a>
+
+      <div class="logo">
+
+        <img
+          src="img/logo.jpg"
+          alt="Logo PAVI"
+          class="logo-img"
+        >
+
+      </div>
+
+      <div class="logo-text">
+
+        <strong>
+          PAVI OS
+        </strong>
+
+        <span>
+          Histórico Operacional
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="user-box">
+
+      <!-- LOGOUT -->
+
+      <button
+        id="logoutBtn"
+        class="logout-btn"
+      >
+
+        Sair
+
+      </button>
+
+      <!-- AVATAR -->
+
+      
+      <!-- USER -->
+
+      <div class="user-info">
+
+        <strong id="userName">
+  Usuário
+</strong>
+
+<span id="userRole">
+  Perfil
+</span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================================
+       CONTAINER
+  ========================================================== -->
+
+  <main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <h1>
+        Histórico Operacional
+      </h1>
+
+      <p>
+        Consulte todas as movimentações,
+        operadores e intervenções realizadas
+        nas ordens de serviço do sistema.
+      </p>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="search-card">
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar O.S, solicitante, bairro ou endereço..."
+        >
+
+        <button
+          class="search-btn"
+          id="searchBtn"
+        >
+          Buscar histórico
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- GRID -->
+
+    <section class="content-grid">
+
+      <!-- LISTA -->
+
+      <div class="card">
+
+        <h2 class="card-title">
+          Ordens encontradas
+        </h2>
+
+        <div
+          class="os-list"
+          id="osList"
+        >
+
+          <!-- FIRESTORE -->
+
+        </div>
+
+      </div>
+
+      <!-- TIMELINE -->
+
+      <div class="card">
+
+        <h2 class="card-title">
+          Timeline Operacional
+        </h2>
+
+        <div
+          class="timeline"
+          id="timelineContainer"
+        >
+
+          <div class="empty">
+
+            <div class="empty-icon">
+              🕘
+            </div>
+
+            <h3>
+              Nenhuma O.S selecionada
+            </h3>
+
+            <p>
+              Selecione uma ordem de serviço
+              na lateral para visualizar toda
+              a linha do tempo operacional.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       SCRIPT
+  ========================================================== -->
+
+  <!-- AUTH -->
+
+  <script
+    type="module"
+    src="js/auth-guard.js">
+  </script>
+
+  <!-- LOGOUT -->
+
+  <script
+    type="module"
+    src="js/logout.js">
+  </script>
+
+ <script
+  type="module"
+  src="js/user-ui.js">
+</script>
+
+  <script
+    type="module"
+    src="js/historico-page.js">
+  </script>
+
+</body>
+</html>

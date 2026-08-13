@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAVI OS • Nova O.S</title>
+    <link rel="icon" href="img/fsl.jpg">
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      color:#0f172a;
+      min-height:100vh;
+
+      background-image:
+        linear-gradient(rgba(248,250,252,0.88), rgba(248,250,252,0.5)),
+        url('img/bases.jpg');
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+      font-family:'Inter',sans-serif;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 32px;
+
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .topbar-left{
+      display:flex;
+      align-items:center;
+    }
+
+    .back-button{
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      margin-right:18px;
+
+      transition:0.2s;
+    }
+
+    .back-button:hover{
+      background:#e2e8f0;
+    }
+
+    .back-button img{
+      width:38px;
+      height:38px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+  width:40px;
+  height:40px;
+
+  border-radius:8px;
+
+  overflow:hidden;
+
+  background:transparent;
+
+  border:none;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-img{
+  width:102%;
+  height:102%;
+
+  object-fit:contain;
+}
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    /* =========================================================
+       USER
+    ========================================================= */
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .avatar{
+      width:38px;
+      height:38px;
+
+      border-radius:50%;
+
+      background:#e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight:700;
+      color:#475569;
+
+      font-size:13px;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+
+      color:#001e3d;
+    }
+
+    .user-info span{
+      font-size:11px;
+
+      color:#64748b;
+    }
+
+    /* =========================================================
+       LOGOUT
+    ========================================================= */
+
+    .logout-btn{
+
+      height:38px;
+
+      padding:0 16px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#ef4444;
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+      margin-right:10px;
+
+    }
+
+    .logout-btn:hover{
+
+      background:#dc2626;
+
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1000px;
+
+      margin:auto;
+
+      padding:32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      margin-bottom:28px;
+    }
+
+    .breadcrumb{
+      font-size:11px;
+      font-weight:700;
+
+      color:#64748b;
+
+      text-transform:uppercase;
+
+      margin-bottom:10px;
+
+      letter-spacing:0.5px;
+    }
+
+    .hero h1{
+      font-size:30px;
+      font-weight:700;
+
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:14px;
+      color:#64748b;
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+      background:#ffffff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:16px;
+
+      padding:30px;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    /* =========================================================
+       FORM
+    ========================================================= */
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .form-group.full{
+      grid-column:1 / -1;
+    }
+
+    .form-group label{
+      font-size:13px;
+      font-weight:600;
+
+      color:#334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+      width:100%;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:10px;
+
+      padding:14px;
+
+      font-size:14px;
+
+      outline:none;
+
+      transition:0.2s;
+
+      background:#fff;
+    }
+
+    .form-group input,
+    .form-group select{
+      height:48px;
+    }
+
+    .form-group textarea{
+      resize:vertical;
+      min-height:120px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus{
+      border-color:#004b3a;
+
+      box-shadow:
+      0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    /* =========================================================
+       ACTIONS
+    ========================================================= */
+
+    .actions{
+      margin-top:30px;
+
+      display:flex;
+      gap:14px;
+    }
+
+    .btn{
+      flex:1;
+
+      height:48px;
+
+      border:none;
+
+      border-radius:999px;
+
+      font-size:14px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+    }
+
+    .btn-save{
+      background:linear-gradient(180deg,#1a7a52,#004b3a);
+
+      color:#fff;
+
+      box-shadow:
+      0 4px 10px rgba(0,75,58,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.30);
+    }
+
+    .btn-save:hover{
+      background:linear-gradient(180deg,#156645,#003327);
+
+      box-shadow:
+      0 5px 14px rgba(0,75,58,0.45),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .btn-cancel{
+      background:linear-gradient(180deg,#fff5f5,#fee2e2);
+
+      color:#b91c1c;
+
+      border:1px solid #fecaca;
+
+      box-shadow:
+      0 2px 6px rgba(220,38,38,0.10),
+      inset 0 1px 0 rgba(255,255,255,0.70);
+    }
+
+    .btn-cancel:hover{
+      background:linear-gradient(180deg,#fff5f5,#fecaca);
+    }
+
+    /* =========================================================
+       AVISO NUMERAÇÃO
+       TODO: remover após período de transição
+    ========================================================= */
+
+    .aviso-numeracao{
+
+      background:#f0fdf4;
+      border:1px solid #bbf7d0;
+      border-radius:10px;
+      padding:13px 18px;
+      margin-bottom:20px;
+      font-size:13px;
+      color:#166534;
+      font-weight:600;
+      line-height:1.5;
+
+    }
+
+    /* =========================================================
+       MODAL SUCESSO OS
+    ========================================================= */
+
+    .modal-sucesso{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center;
+      z-index:99999; padding:20px;
+      backdrop-filter:blur(6px);
+    }
+
+    .modal-sucesso.show{ display:flex; }
+
+    .modal-sucesso-box{
+      width:100%; max-width:420px;
+      background:#ffffff; border-radius:24px;
+      padding:40px 32px; text-align:center;
+      box-shadow:0 24px 60px rgba(0,0,0,.25);
+      animation:fadeUp .3s ease;
+    }
+
+    .modal-sucesso-icon{ font-size:60px; margin-bottom:16px; }
+
+    .modal-sucesso-numero{
+      font-size:48px; font-weight:900;
+      color:#004b3a; letter-spacing:-2px; margin-bottom:6px;
+    }
+
+    .modal-sucesso-label{
+      font-size:13px; font-weight:700; color:#64748b;
+      text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;
+    }
+
+    .modal-sucesso-info{
+      font-size:14px; color:#475569;
+      line-height:1.7; margin-bottom:28px;
+    }
+
+    .modal-sucesso-acoes{ display:flex; gap:10px; }
+
+    .btn-nova-os{
+      flex:1; height:46px; border:1px solid #e2e8f0;
+      border-radius:12px; background:#f8fafc; color:#334155;
+      font-size:14px; font-weight:700; cursor:pointer;
+      transition:0.2s; font-family:'Inter',sans-serif;
+    }
+
+    .btn-nova-os:hover{ background:#f1f5f9; }
+
+    .btn-ver-os{
+      flex:1; height:46px; border:none;
+      border-radius:12px; background:#004b3a; color:#fff;
+      font-size:14px; font-weight:700; cursor:pointer;
+      transition:0.2s; font-family:'Inter',sans-serif;
+    }
+
+    .btn-ver-os:hover{ background:#003327; }
+
+    /* =========================================================
+       MODAL LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.96);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.3s;
+    }
+
+    .loading-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .loading-overlay img{
+      width:180px;
+      max-width:80vw;
+    }
+
+    .loading-text{
+      margin-top:18px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:#334155;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:768px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:24px;
+      }
+
+      .card{
+        padding:22px;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .actions{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+
+      <div class="logo-area">
+
+      <div class="logo">
+
+  <img
+    src="img/logo.jpg"
+    alt="Logo PAVI"
+    class="logo-img"
+  >
+
+</div>
+
+        <div class="logo-text">
+         
+          <span>Nova Ordem de Serviço</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="user-box">
+
+      <!-- LOGOUT -->
+
+      <button
+        id="logoutBtn"
+        class="logout-btn"
+      >
+
+        Sair
+
+      </button>
+
+      <!-- AVATAR -->
+
+     
+
+      <!-- USER -->
+
+      <div class="user-info">
+
+        <strong id="userName">
+  Usuário
+</strong>
+
+<span id="userRole">
+  Perfil
+</span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================================
+       CONTAINER
+  ========================================================== -->
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">
+        Painel › Nova O.S
+      </div>
+
+      <h1>
+        Nova Ordem de Serviço
+      </h1>
+
+      <p>
+        Registre uma nova ordem operacional no sistema.
+      </p>
+
+    </section>
+
+    <!-- =========================================================
+         CARD
+    ========================================================== -->
+
+    <section class="card">
+
+      <form id="osForm">
+
+        <!-- TODO: remover após período de transição -->
+        <div class="aviso-numeracao">
+          ✅ O número da O.S é gerado automaticamente. Preencha apenas os campos abaixo e clique em Registrar.
+        </div>
+
+        <div class="form-grid">
+
+          <!-- NOME -->
+
+          <div class="form-group full">
+
+            <label>
+              Nome
+            </label>
+
+            <input
+              type="text"
+              id="nome"
+              placeholder="Nome do solicitante"
+            >
+
+          </div>
+
+          <!-- DATA -->
+
+          <div class="form-group">
+
+            <label>
+              Data
+            </label>
+
+            <input
+              type="date"
+              id="data"
+            >
+
+          </div>
+
+          <!-- BAIRRO -->
+
+          <div class="form-group">
+
+            <label>
+              Bairro / Localidade
+            </label>
+
+            <input
+              type="text"
+              id="bairro"
+              placeholder="Digite ou selecione o bairro"
+              list="bairrosList"
+              autocomplete="off"
+            >
+
+            <datalist id="bairrosList">
+
+              <!-- =========================================
+                   BAIRROS URBANOS
+              ========================================= -->
+
+              <option value="Barigui">
+              <option value="Boqueirão">
+              <option value="Cachoeira">
+              <option value="Campina da Barra">
+              <option value="Capela Velha">
+              <option value="Centro">
+              <option value="Chapada">
+              <option value="Costeira">
+              <option value="Estação">
+              <option value="Fazenda Velha">
+              <option value="Iguaçu">
+              <option value="Passaúna">
+              <option value="Porto das Laranjeiras">
+              <option value="Sabiá">
+              <option value="São Miguel">
+              <option value="Thomaz Coelho">
+              <option value="Tietê">
+              <option value="Tindiquera">
+              <option value="Vila Nova">
+
+              <!-- =========================================
+                   DISTRITOS E LOCALIDADES
+              ========================================= -->
+
+              <option value="Guajuvira">
+              <option value="Campestrinho">
+              <option value="Capinzal">
+              <option value="Colônia Cristina">
+              <option value="Área Rural de Araucária">
+
+              <!-- =========================================
+                   COMUNIDADES RURAIS
+              ========================================= -->
+
+              <option value="Mato Dentro">
+              <option value="Palmital">
+              <option value="Roça Nova">
+              <option value="Rio Verde">
+              <option value="Lagoa Grande">
+              <option value="Espigão Alto">
+              <option value="Faxinal">
+              <option value="Botiatuva">
+              <option value="Campina das Pedras">
+              <option value="Formigueiro">
+
+            </datalist>
+
+          </div>
+
+          <!-- ENDEREÇO -->
+
+          <div class="form-group full">
+
+            <label>
+              Endereço
+            </label>
+
+            <input
+              type="text"
+              id="endereco"
+              placeholder="Rua, número..."
+            >
+
+          </div>
+
+          <!-- TELEFONE -->
+
+          <div class="form-group">
+
+            <label>
+              Telefone <span style="font-weight:400;color:#94a3b8;">(opcional)</span>
+            </label>
+
+            <input
+              type="text"
+              id="telefone"
+              placeholder="(41) 99999-9999"
+            >
+
+          </div>
+
+          <!-- MATERIAL -->
+
+          <div class="form-group">
+
+            <label>
+              Material
+            </label>
+
+            <select id="material">
+
+              <option value="">
+                Selecione
+              </option>
+
+              <option value="entulho">
+                Entulho
+              </option>
+
+              <option value="madeira">
+                Madeira
+              </option>
+
+              <option value="galhos">
+                Galhos
+              </option>
+
+              <option value="reciclavel" style="display:none;" disabled>
+                Reciclável
+              </option>
+
+              <option value="moveis">
+                Móveis
+              </option>
+
+              <option value="outros" style="display:none;" disabled>
+                Outros
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- OUTRO MATERIAL -->
+
+          <div
+            class="form-group"
+            id="outroMaterialGroup"
+            style="display:none;"
+          >
+
+            <label>
+              Outro material
+            </label>
+
+            <input
+              type="text"
+              id="outroMaterial"
+              placeholder="Descreva o material"
+            >
+
+          </div>
+
+          <!-- OBSERVAÇÃO -->
+
+          <div class="form-group full">
+
+            <label>
+              Observação
+            </label>
+
+            <textarea
+              id="observacao"
+              placeholder="Digite observações adicionais..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="actions">
+
+          <a href="painel.html" style="flex:1;">
+
+            <button
+              type="button"
+              class="btn btn-cancel"
+            >
+              Cancelar
+            </button>
+
+          </a>
+
+          <button
+            type="submit"
+            class="btn btn-save"
+            id="saveBtn"
+          >
+            Registrar O.S
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       LOADING
+  ========================================================== -->
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+      Processando...
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       SCRIPT
+  ========================================================== -->
+
+  <script>
+
+    const materialSelect =
+      document.getElementById("material");
+
+    const outroMaterialGroup =
+      document.getElementById("outroMaterialGroup");
+
+    materialSelect.addEventListener("change", () => {
+
+      if(materialSelect.value === "outros"){
+
+        outroMaterialGroup.style.display =
+          "flex";
+
+      }else{
+
+        outroMaterialGroup.style.display =
+          "none";
+
+      }
+
+    });
+
+  </script>
+
+  <!-- =========================================================
+       FIREBASE
+  ========================================================== -->
+
+  <!-- AUTH -->
+
+  <script
+    type="module"
+    src="js/auth-guard.js">
+  </script>
+
+  <!-- LOGOUT -->
+
+  <script
+    type="module"
+    src="js/logout.js">
+  </script>
+
+<script
+  type="module"
+  src="js/user-ui.js">
+</script>
+
+  <script
+    type="module"
+    src="js/nova-os.js">
+  </script>
+
+  <!-- MODAL SUCESSO -->
+
+  <div class="modal-sucesso" id="modalSucesso">
+
+    <div class="modal-sucesso-box">
+
+      <div class="modal-sucesso-icon">✅</div>
+
+      <div class="modal-sucesso-numero" id="modalNumeroOS">—</div>
+
+      <div class="modal-sucesso-label">Ordem de Serviço registrada</div>
+
+      <div class="modal-sucesso-info" id="modalInfoOS">—</div>
+
+      <div class="modal-sucesso-acoes">
+
+        <button type="button" class="btn-nova-os" id="btnNovaOs">
+          + Nova O.S
+        </button>
+
+        <button type="button" class="btn-ver-os" id="btnVerOs">
+          Ver detalhes →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

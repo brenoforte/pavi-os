@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAVI OS • Operações</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <!-- SheetJS para exportar Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    input,select,button,textarea{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3,h4,h5{
+      letter-spacing:-0.4px;
+      color:#001e3d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .topbar-left{
+      display:flex;
+      align-items:center;
+    }
+
+    .back-button{
+      width:38px;
+      height:38px;
+      border-radius:8px;
+      background:#f1f5f9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-right:18px;
+      transition:0.2s;
+    }
+
+    .back-button:hover{
+      background:#e2e8f0;
+    }
+
+    .back-button img{
+      width:38px;
+      height:38px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:40px;
+      height:40px;
+      border-radius:8px;
+      overflow:hidden;
+      background:transparent;
+      border:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .logo-img{
+      width:102%;
+      height:102%;
+      object-fit:contain;
+    }
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+      color:#001e3d;
+      line-height:1;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .avatar{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:#e2e8f0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#475569;
+      font-size:13px;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+      color:#001e3d;
+    }
+
+    .user-info span{
+      font-size:11px;
+      color:#64748b;
+    }
+
+    .logout-btn{
+      height:38px;
+      padding:0 16px;
+      border:none;
+      border-radius:8px;
+      background:#ef4444;
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      margin-right:10px;
+    }
+
+    .logout-btn:hover{
+      background:#dc2626;
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1400px;
+      margin:auto;
+      padding:40px 32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:32px;
+      flex-wrap:wrap;
+    }
+
+    .breadcrumb{
+      font-size:11px;
+      font-weight:700;
+      color:#64748b;
+      text-transform:uppercase;
+      margin-bottom:10px;
+      letter-spacing:0.5px;
+    }
+
+    .hero h1{
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:14px;
+      color:#64748b;
+      line-height:1.6;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-shrink:0;
+    }
+
+    /* =========================================================
+       BOTÃO EXCEL
+    ========================================================= */
+
+    .btn-excel{
+      height:42px;
+      padding:0 20px;
+      border:none;
+      border-radius:8px;
+      background:#166534;
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .btn-excel:hover{
+      background:#14532d;
+    }
+
+    /* =========================================================
+       SETOR BLOCK
+    ========================================================= */
+
+    .setor-block{
+      margin-bottom:32px;
+    }
+
+    .setor-header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .setor-badge{
+      display:inline-flex;
+      align-items:center;
+      padding:4px 14px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:0.3px;
+      background:#001e3d;
+      color:#fff;
+    }
+
+    .setor-badge--nao-ref{
+      background:#991b1b;
+    }
+
+    .setor-bairros{
+      font-size:12px;
+      color:#64748b;
+      font-weight:500;
+    }
+
+    .setor-count{
+      font-size:12px;
+      color:#94a3b8;
+      margin-left:auto;
+    }
+
+    /* =========================================================
+       TABLE CARD
+    ========================================================= */
+
+    .table-card{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .table-wrapper{
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
+
+    thead{
+      background:#f8fafc;
+    }
+
+    th{
+      padding:12px 16px;
+      text-align:left;
+      font-size:11px;
+      font-weight:700;
+      color:#64748b;
+      text-transform:uppercase;
+      letter-spacing:0.4px;
+      white-space:nowrap;
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    td{
+      padding:13px 16px;
+      border-top:1px solid #f1f5f9;
+      color:#334155;
+      vertical-align:middle;
+    }
+
+    tr:hover td{
+      background:#fafafa;
+    }
+
+    .os-num{
+      font-weight:700;
+      color:#dc2626;
+      font-size:13px;
+    }
+
+    .td-muted{
+      color:#94a3b8;
+      font-size:12px;
+    }
+
+    /* =========================================================
+       BOTÃO REFERENCIAR
+    ========================================================= */
+
+    .btn-ref{
+      height:30px;
+      padding:0 14px;
+      border:none;
+      border-radius:6px;
+      background:#dc2626;
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      white-space:nowrap;
+    }
+
+    .btn-ref:hover{
+      background:#b91c1c;
+    }
+
+    /* =========================================================
+       EMPTY
+    ========================================================= */
+
+    .table-empty{
+      padding:32px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:13px;
+    }
+
+    /* =========================================================
+       MODAL SETOR
+    ========================================================= */
+
+    .modal-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9998;
+      opacity:0;
+      visibility:hidden;
+      transition:0.2s;
+      padding:20px;
+      backdrop-filter:blur(4px);
+    }
+
+    .modal-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .modal{
+      background:#ffffff;
+      width:95%;
+      max-width:420px;
+      border-radius:18px;
+      padding:30px;
+      transform:scale(0.95);
+      transition:0.2s;
+      box-shadow:0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .modal-overlay.show .modal{
+      transform:scale(1);
+    }
+
+    .modal h2{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#001e3d;
+    }
+
+    .modal-bairro{
+      font-size:13px;
+      color:#64748b;
+      margin-bottom:20px;
+      line-height:1.5;
+    }
+
+    .modal-bairro strong{
+      color:#001e3d;
+    }
+
+    .modal-label{
+      font-size:13px;
+      font-weight:600;
+      color:#334155;
+      margin-bottom:8px;
+      display:block;
+    }
+
+    .modal-input{
+      width:100%;
+      height:48px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      padding:0 14px;
+      font-size:15px;
+      font-weight:700;
+      outline:none;
+      transition:0.2s;
+      font-family:'Inter',sans-serif;
+    }
+
+    .modal-input:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    .modal-actions{
+      display:flex;
+      gap:12px;
+      margin-top:24px;
+    }
+
+    .modal-btn{
+      flex:1;
+      height:44px;
+      border:none;
+      border-radius:10px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      font-family:'Inter',sans-serif;
+    }
+
+    .modal-cancel{
+      background:#f1f5f9;
+      color:#334155;
+    }
+
+    .modal-cancel:hover{
+      background:#e2e8f0;
+    }
+
+    .modal-save{
+      background:#004b3a;
+      color:#fff;
+    }
+
+    .modal-save:hover{
+      background:#003327;
+    }
+
+    /* =========================================================
+       LOADING OVERLAY
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(255,255,255,0.96);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      z-index:99999;
+      opacity:0;
+      visibility:hidden;
+      transition:0.3s;
+    }
+
+    .loading-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .loading-overlay img{
+      width:180px;
+      max-width:80vw;
+    }
+
+    .loading-text{
+      margin-top:18px;
+      font-size:14px;
+      font-weight:600;
+      color:#334155;
+      text-align:center;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:768px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .hero h1{
+        font-size:22px;
+      }
+
+    }
+
+/* =========================================================
+   PAINEL DE FILTROS
+========================================================= */
+
+.filtros-painel{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:24px 28px;
+  margin-bottom:28px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+}
+
+.filtros-titulo{
+  font-size:13px;
+  font-weight:700;
+  color:#64748b;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:18px;
+}
+
+.filtros-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;
+  align-items:end;
+}
+
+.filtro-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.filtro-label{
+  font-size:12px;
+  font-weight:700;
+  color:#475569;
+}
+
+.filtro-input,
+.filtro-select{
+  height:40px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:0 12px;
+  font-size:13px;
+  font-family:'Inter',sans-serif;
+  outline:none;
+  background:#fff;
+  color:#0f172a;
+  transition:0.2s;
+}
+
+.filtro-input:focus,
+.filtro-select:focus{
+  border-color:#004b3a;
+  box-shadow:0 0 0 3px rgba(0,75,58,0.10);
+}
+
+/* =========================================================
+   PILLS DE SETOR
+========================================================= */
+
+.setor-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.pill-setor{
+  height:32px;
+  padding:0 14px;
+  border:1.5px solid #e2e8f0;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  background:#f8fafc;
+  color:#475569;
+  transition:0.15s;
+  font-family:'Inter',sans-serif;
+}
+
+.pill-setor:hover{
+  border-color:#004b3a;
+  color:#004b3a;
+}
+
+.pill-setor.ativo{
+  background:#004b3a;
+  border-color:#004b3a;
+  color:#fff;
+}
+
+.pill-setor.pill-nao-ref.ativo{
+  background:#991b1b;
+  border-color:#991b1b;
+  color:#fff;
+}
+
+/* =========================================================
+   DATA RANGE
+========================================================= */
+
+.data-range{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.data-range span{
+  font-size:12px;
+  color:#64748b;
+  white-space:nowrap;
+}
+
+/* =========================================================
+   RESUMO FILTRO
+========================================================= */
+
+.filtros-resumo{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid #f1f5f9;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.filtros-resumo-texto{
+  font-size:13px;
+  color:#64748b;
+}
+
+.filtros-resumo-texto strong{
+  color:#001e3d;
+}
+
+.btn-limpar-filtros{
+  height:34px;
+  padding:0 16px;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  background:#f8fafc;
+  color:#64748b;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.2s;
+  font-family:'Inter',sans-serif;
+}
+
+.btn-limpar-filtros:hover{
+  background:#f1f5f9;
+  border-color:#cbd5e1;
+}
+
+@media(max-width:640px){
+  .filtros-painel{
+    padding:18px;
+  }
+  .filtros-grid{
+    grid-template-columns:1fr;
+  }
+  .data-range{
+    flex-wrap:wrap;
+  }
+}
+
+  </style>
+
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" class="logo-img" />
+        </div>
+
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Operações</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="user-box">
+
+      <button id="logoutBtn" class="logout-btn">
+        Sair
+      </button>
+
+    
+
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================================
+       CONTAINER
+  ========================================================== -->
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div>
+
+        <div class="breadcrumb">
+          Painel › O.S › Operações
+        </div>
+
+        <h1>Operações</h1>
+
+        <p>
+          O.S agrupadas por setor operacional.
+        </p>
+
+      </div>
+
+      <div class="hero-actions">
+
+        <button
+          class="btn-excel"
+          id="btnExcel"
+          type="button"
+        >
+          📥 Exportar Excel
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PAINEL DE FILTROS
+    ========================================================== -->
+
+    <div class="filtros-painel">
+
+      <div class="filtros-titulo">
+        🔍 Filtros de exportação
+      </div>
+
+      <div class="filtros-grid">
+
+        <!-- SETOR -->
+
+        <div class="filtro-group" style="grid-column:1/-1;">
+
+          <span class="filtro-label">Setor</span>
+
+          <div class="setor-pills" id="setorPills">
+            <!-- gerado via JS -->
+          </div>
+
+        </div>
+
+        <!-- MATERIAL -->
+
+        <div class="filtro-group" style="grid-column:1/-1;">
+
+          <span class="filtro-label">Material</span>
+
+          <div class="setor-pills" id="materialPills">
+            <!-- gerado via JS -->
+          </div>
+
+        </div>
+
+        <!-- STATUS -->
+
+        <div class="filtro-group">
+
+          <label class="filtro-label" for="filtroStatus">
+            Status
+          </label>
+
+          <select id="filtroStatus" class="filtro-select">
+            <option value="">Todos os status</option>
+            <option value="aberta">Aberta</option>
+            <option value="execucao">Em execução</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+
+        </div>
+
+        <!-- USUÁRIO -->
+
+        <div class="filtro-group">
+
+          <label class="filtro-label" for="filtroUsuario">
+            Cadastrado por
+          </label>
+
+          <select id="filtroUsuario" class="filtro-select">
+            <option value="">Todos os usuários</option>
+          </select>
+
+        </div>
+
+        <!-- BAIRRO -->
+
+        <div class="filtro-group">
+
+          <label class="filtro-label" for="filtroBairro">
+            Bairro
+          </label>
+
+          <input
+            type="text"
+            id="filtroBairro"
+            class="filtro-input"
+            placeholder="Digite o bairro..."
+            autocomplete="off"
+          />
+
+        </div>
+
+        <!-- DATA DE -->
+
+        <div class="filtro-group">
+
+          <span class="filtro-label">Data da O.S</span>
+
+          <div class="data-range">
+
+            <input
+              type="date"
+              id="filtroDataDe"
+              class="filtro-input"
+              style="flex:1;"
+            />
+
+            <span>até</span>
+
+            <input
+              type="date"
+              id="filtroDataAte"
+              class="filtro-input"
+              style="flex:1;"
+            />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RESUMO -->
+
+      <div class="filtros-resumo">
+
+        <span class="filtros-resumo-texto" id="filtrosResumo">
+          Carregando...
+        </span>
+
+        <button
+          type="button"
+          class="btn-limpar-filtros"
+          id="btnLimparFiltros"
+        >
+          ✕ Limpar filtros
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TABELAS POR SETOR -->
+
+    <div id="setoresContainer">
+      <!-- Renderizado via JS -->
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL REFERENCIAR BAIRRO
+  ========================================================== -->
+
+  <div class="modal-overlay" id="modalOverlay">
+
+    <div class="modal">
+
+      <h2>Referenciar bairro</h2>
+
+      <p class="modal-bairro">
+        O bairro <strong id="modalBairroNome"></strong> não está
+        vinculado a nenhum setor.
+      </p>
+
+      <!-- SUGESTÃO LEVENSHTEIN -->
+
+      <div
+        id="modalSugestao"
+        style="
+          display:none;
+          background:#fffbeb;
+          border:1px solid #fde68a;
+          border-radius:8px;
+          padding:10px 14px;
+          font-size:13px;
+          color:#92400e;
+          margin-bottom:16px;
+        "
+      >
+        ⚠️ Possível grafia correta:
+        <strong id="modalSugestaoTexto"></strong>
+        <br/>
+        <button
+          type="button"
+          id="modalAceitarSugestao"
+          style="
+            margin-top:8px;
+            height:28px;padding:0 12px;
+            border:none;border-radius:6px;
+            background:#004b3a;color:#fff;
+            font-size:12px;font-weight:700;
+            cursor:pointer;font-family:'Inter',sans-serif;
+          "
+        >
+          Usar sugestão
+        </button>
+      </div>
+
+      <!-- EDITAR NOME DO BAIRRO -->
+
+      <label class="modal-label" for="modalBairroInput">
+        Nome do bairro (edite se necessário)
+      </label>
+
+      <input
+        type="text"
+        id="modalBairroInput"
+        class="modal-input"
+        placeholder="Nome do bairro"
+        style="margin-bottom:16px;"
+      />
+
+      <label class="modal-label" for="modalSetorInput">
+        Número do setor
+      </label>
+
+      <input
+        type="number"
+        id="modalSetorInput"
+        class="modal-input"
+        placeholder="Ex: 10"
+        min="1"
+      />
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-btn modal-cancel"
+          id="modalCancelar"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="modal-btn modal-save"
+          id="modalSalvar"
+        >
+          Salvar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       LOADING
+  ========================================================== -->
+
+  <div class="loading-overlay" id="loadingOverlay">
+
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading" />
+
+    <div class="loading-text" id="loadingText">
+      Carregando...
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+  <script type="module" src="js/operacoes.js"></script>
+
+</body>
+</html>

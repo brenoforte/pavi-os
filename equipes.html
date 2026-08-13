@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAVI OS • Equipes</title>
+    <link rel="icon" href="img/fsl.jpg">
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3,h4,h5{
+      letter-spacing:-0.4px;
+      color:#001e3d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 32px;
+
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .topbar-left{
+      display:flex;
+      align-items:center;
+    }
+
+    .back-button{
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      transition: background 0.15s ease-in-out, transform 0.1s ease-in-out;
+
+      margin-right:18px;
+    }
+
+    .back-button:hover{
+      background:#e2e8f0;
+    }
+
+    .back-button:active{
+      transform: scale(0.96);
+    }
+
+    .back-button img{
+      width:18px;
+      height:18px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+.logo{
+  width:40px;
+  height:40px;
+
+  border-radius:8px;
+
+  overflow:hidden;
+
+  background:transparent;
+
+  border:none;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-img{
+  width:102%;
+  height:102%;
+
+  object-fit:contain;
+}
+
+
+
+
+
+
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.logout-btn{
+
+  height:38px;
+
+  padding:0 16px;
+
+  border:none;
+
+  border-radius:8px;
+
+  background:#ef4444;
+
+  color:#fff;
+
+  font-size:13px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.2s;
+
+  margin-right:10px;
+
+}
+
+.logout-btn:hover{
+
+  background:#dc2626;
+
+}
+
+
+
+
+
+
+
+
+    .avatar{
+      width:38px;
+      height:38px;
+
+      border-radius:50%;
+
+      background:#e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .user-info span{
+      font-size:11px;
+      color:#64748b;
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1400px;
+
+      margin:auto;
+
+      padding:32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      margin-bottom:28px;
+    }
+
+    .breadcrumb{
+      font-size:11px;
+      font-weight:700;
+
+      color:#64748b;
+
+      text-transform:uppercase;
+
+      margin-bottom:10px;
+
+      letter-spacing:0.5px;
+    }
+
+    .hero-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      flex-wrap:wrap;
+
+      gap:20px;
+    }
+
+    .hero h1{
+      font-size:30px;
+      font-weight:700;
+
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:14px;
+      color:#64748b;
+    }
+
+    .new-btn{
+      height:42px;
+
+      border:1px solid #003d2f;
+
+      border-radius:8px;
+
+      background:#004b3a;
+
+      color:#fff;
+
+      padding:0 20px;
+
+      font-size:13px;
+      font-weight:600;
+
+      cursor:pointer;
+
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+
+      transition: background 0.15s ease-in-out, transform 0.1s ease-in-out;
+    }
+
+    .new-btn:hover{
+      background:#003d2f;
+    }
+
+    .new-btn:active{
+      transform: scale(0.98);
+    }
+
+    /* =========================================================
+       SEARCH
+    ========================================================= */
+
+    .search-area{
+      margin-bottom:24px;
+    }
+
+    .search-area input{
+      width:100%;
+      max-width:360px;
+
+      height:42px;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:8px;
+
+      padding:0 14px;
+
+      font-size:13px;
+
+      outline:none;
+
+      transition:0.2s;
+
+      background:#fff;
+    }
+
+    .search-area input:focus{
+      border-color:#004b3a;
+
+      box-shadow:
+      0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    /* =========================================================
+       GRID
+    ========================================================= */
+
+    .teams-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .team-card{
+      background:#ffffff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:12px;
+
+      padding:22px;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+
+      transition:0.2s;
+    }
+
+    .team-card:hover{
+      transform:translateY(-2px);
+
+      border-color:#16a34a;
+    }
+
+    .team-name{
+      font-size:20px;
+      font-weight:700;
+
+      margin-bottom:6px;
+    }
+
+    .team-role{
+      font-size:13px;
+      color:#64748b;
+
+      margin-bottom:20px;
+
+      text-transform:capitalize;
+    }
+
+    .team-info{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+
+      margin-bottom:22px;
+    }
+
+    .team-info-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      font-size:13px;
+      color:#334155;
+
+      line-height:1.5;
+    }
+
+    /* =========================================================
+       ACTIONS
+    ========================================================= */
+
+    .team-actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .team-actions a{
+      flex:1;
+    }
+
+    .btn{
+      width:100%;
+      height:38px;
+
+      border:none;
+
+      border-radius:8px;
+
+      font-size:13px;
+      font-weight:600;
+
+      cursor:pointer;
+
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      transition:
+      background 0.15s ease-in-out,
+      color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      transform 0.1s ease-in-out;
+    }
+
+    .btn:active{
+      transform:scale(0.97);
+    }
+
+    .btn-edit{
+      background:#004b3a;
+      color:#ffffff;
+      border:1px solid #003d2f;
+    }
+
+    .btn-edit:hover{
+      background:#003327;
+      border-color:#00241b;
+    }
+
+    .btn-delete{
+      flex:1;
+
+      background:#fff5f5;
+      color:#c53030;
+
+      border:1px solid #feb2b2;
+    }
+
+    .btn-delete:hover{
+      background:#fff5f5;
+      color:#9b1c1c;
+      border-color:#f56565;
+    }
+
+    /* =========================================================
+       MODAL CONFIRMAÇÃO
+    ========================================================= */
+
+    .confirm-overlay{
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(15,23,42,0.45);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      z-index:99998;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.25s;
+    }
+
+    .confirm-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .confirm-modal{
+      width:90%;
+      max-width:400px;
+
+      background:#ffffff;
+
+      border-radius:18px;
+
+      padding:30px;
+
+      text-align:center;
+
+      box-shadow:
+      0 20px 50px rgba(0,0,0,0.18);
+    }
+
+    .confirm-icon{
+      font-size:48px;
+
+      margin-bottom:16px;
+    }
+
+    .confirm-title{
+      font-size:20px;
+      font-weight:700;
+
+      color:#0f172a;
+
+      margin-bottom:12px;
+    }
+
+    .confirm-message{
+      font-size:14px;
+      line-height:1.6;
+
+      color:#64748b;
+
+      margin-bottom:28px;
+    }
+
+    .confirm-actions{
+      display:flex;
+      gap:12px;
+    }
+
+    .confirm-btn{
+      flex:1;
+
+      height:44px;
+
+      border:none;
+
+      border-radius:10px;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+    }
+
+    .confirm-cancel{
+      background:#f1f5f9;
+      color:#334155;
+    }
+
+    .confirm-cancel:hover{
+      background:#e2e8f0;
+    }
+
+    .confirm-delete{
+      background:#dc2626;
+      color:#fff;
+    }
+
+    .confirm-delete:hover{
+      background:#b91c1c;
+    }
+
+    /* =========================================================
+       MODAL LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.96);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.3s;
+    }
+
+    .loading-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .loading-overlay img{
+      width:180px;
+      max-width:80vw;
+
+      object-fit:contain;
+    }
+
+    .loading-text{
+      margin-top:18px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:#334155;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:768px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:24px;
+      }
+
+      .hero-top{
+        align-items:flex-start;
+      }
+
+      .new-btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+
+      <div class="logo-area">
+
+       <div class="logo">
+
+  <img
+    src="img/logo.jpg"
+    alt="Logo PAVI"
+    class="logo-img"
+  >
+
+</div>
+
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Cadastro de Equipes</span>
+        </div>
+
+      </div>
+
+    </div>
+
+<div class="user-box">
+
+  <!-- LOGOUT -->
+
+  <button
+    id="logoutBtn"
+    class="logout-btn"
+  >
+
+    Sair
+
+  </button>
+
+  <!-- AVATAR -->
+
+ 
+
+  <!-- USER -->
+
+  <div class="user-info">
+
+    <strong id="userName">
+  Usuário
+</strong>
+
+<span id="userRole">
+  Perfil
+</span>
+
+  </div>
+
+</div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">
+        Painel › Equipes
+      </div>
+
+      <div class="hero-top">
+
+        <div>
+
+          <h1>
+            Trabalhadores
+          </h1>
+
+          <p>
+            Cadastro e gerenciamento dos trabalhadores do sistema PAVI OS.
+          </p>
+
+        </div>
+
+        <a href="novo-trabalhador.html">
+
+          <button class="new-btn">
+            + Novo trabalhador
+          </button>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="search-area">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar trabalhador..."
+      >
+
+    </section>
+
+    <section
+      class="teams-grid"
+      id="teamsGrid">
+    </section>
+
+  </main>
+
+  <div
+    class="confirm-overlay"
+    id="confirmOverlay"
+  >
+
+    <div class="confirm-modal">
+
+      <div class="confirm-icon">
+        ⚠️
+      </div>
+
+      <div class="confirm-title">
+        Remover trabalhador
+      </div>
+
+      <div class="confirm-message">
+        Deseja realmente remover este trabalhador do sistema?
+      </div>
+
+      <div class="confirm-actions">
+
+        <button
+          class="confirm-btn confirm-cancel"
+          onclick="closeConfirmModal()"
+        >
+          Cancelar
+        </button>
+
+        <button
+          class="confirm-btn confirm-delete"
+          id="confirmDeleteBtn"
+        >
+          Remover
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+      Processando...
+    </div>
+
+  </div>
+
+  <script>
+
+    const searchInput =
+      document.getElementById('searchInput');
+
+    searchInput.addEventListener('input', () => {
+
+      const term =
+        searchInput.value.toLowerCase();
+
+      const cards =
+        document.querySelectorAll('.team-card');
+
+      cards.forEach(card => {
+
+        const content =
+          card.innerText.toLowerCase();
+
+        if(content.includes(term)){
+
+          card.style.display = 'block';
+
+        }else{
+
+          card.style.display = 'none';
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+  <script>
+
+    function closeConfirmModal(){
+
+      document
+        .getElementById("confirmOverlay")
+        .classList.remove("show");
+
+    }
+
+  </script>
+<!-- AUTH -->
+
+<script
+  type="module"
+  src="js/auth-guard.js">
+</script>
+
+<!-- LOGOUT -->
+
+<script
+  type="module"
+  src="js/logout.js">
+</script>
+
+<script
+  type="module"
+  src="js/user-ui.js">
+</script>
+
+<script
+  type="module"
+  src="js/equipes.js">
+</script>
+</body>
+</html>

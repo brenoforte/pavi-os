@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    PAVI OS • Acesso Negado
+  </title>
+
+  <link
+    rel="icon"
+    href="img/fsl.jpg"
+  >
+
+  <style>
+
+    /* =====================================================
+       FONT
+    ===================================================== */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      font-family:'Inter',sans-serif;
+
+      background:
+      linear-gradient(
+        135deg,
+        #f8fafc,
+        #eef2f7
+      );
+
+      min-height:100vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:20px;
+
+      overflow:hidden;
+
+      color:#0f172a;
+
+    }
+
+    /* =====================================================
+       CARD
+    ===================================================== */
+
+    .card{
+
+      width:100%;
+      max-width:520px;
+
+      background:#ffffff;
+
+      border-radius:22px;
+
+      border:1px solid #e2e8f0;
+
+      padding:42px;
+
+      text-align:center;
+
+      box-shadow:
+      0 20px 40px rgba(15,23,42,0.08);
+
+      position:relative;
+
+      overflow:hidden;
+
+      animation:fadeUp 0.5s ease;
+
+    }
+
+    /* =====================================================
+       TOP LINE
+    ===================================================== */
+
+    .top-line{
+
+      position:absolute;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:5px;
+
+      background:
+      linear-gradient(
+        90deg,
+        #004b3a,
+        #16a34a
+      );
+
+    }
+
+    /* =====================================================
+       LOGO
+    ===================================================== */
+
+    .logo{
+
+      width:110px;
+      height:110px;
+
+      margin:0 auto 24px auto;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+    }
+
+    .logo img{
+
+      width:100%;
+      height:100%;
+
+      object-fit:contain;
+
+      padding:6px;
+
+    }
+
+    /* =====================================================
+       GIF
+    ===================================================== */
+
+    .gif{
+
+      width:180px;
+
+      max-width:80vw;
+
+      margin-bottom:26px;
+
+      object-fit:contain;
+
+    }
+
+    /* =====================================================
+       TITLES
+    ===================================================== */
+
+    h1{
+
+      font-size:30px;
+      font-weight:800;
+
+      color:#001e3d;
+
+      margin-bottom:14px;
+
+      letter-spacing:-0.5px;
+
+    }
+
+    p{
+
+      font-size:15px;
+
+      line-height:1.8;
+
+      color:#64748b;
+
+      margin-bottom:14px;
+
+    }
+
+    .highlight{
+
+      color:#004b3a;
+      font-weight:700;
+
+    }
+
+    /* =====================================================
+       TIMER
+    ===================================================== */
+
+    .timer{
+
+      margin-top:26px;
+
+      font-size:13px;
+      font-weight:700;
+
+      color:#94a3b8;
+
+      letter-spacing:0.3px;
+
+    }
+
+    /* =====================================================
+       ANIMATION
+    ===================================================== */
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media(max-width:768px){
+
+      .card{
+        padding:34px 26px;
+      }
+
+      h1{
+        font-size:26px;
+      }
+
+      p{
+        font-size:14px;
+      }
+
+      .logo{
+        width:90px;
+        height:90px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="top-line"></div>
+
+    <!-- ==================================================
+         LOGO
+    =================================================== -->
+
+    <div class="logo">
+
+      <img
+        src="img/logo.jpg"
+        alt="PAVI OS"
+      >
+
+    </div>
+
+    <!-- ==================================================
+         GIF
+    =================================================== -->
+
+    <img
+      src="img/erro.gif"
+      alt="Acesso Negado"
+      class="gif"
+    >
+
+    <!-- ==================================================
+         TEXT
+    =================================================== -->
+
+    <h1>
+      Acesso Restrito
+    </h1>
+
+    <p>
+
+      Seu perfil de usuário ainda não possui autorização
+      para acessar esta área operacional do sistema.
+
+    </p>
+
+    <p>
+
+      Caso necessário, solicite liberação ao
+      <span class="highlight">
+        administrador responsável
+      </span>.
+
+    </p>
+
+    <!-- ==================================================
+         TIMER
+    =================================================== -->
+
+    <div class="timer">
+
+      Redirecionando para o painel principal em
+      <span id="countdown">
+        6
+      </span>
+      segundos...
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // =====================================================
+    // COUNTDOWN
+    // =====================================================
+
+    let tempo = 6;
+
+    const countdown =
+      document.getElementById(
+        "countdown"
+      );
+
+    const interval =
+      setInterval(() => {
+
+        tempo--;
+
+        countdown.innerText =
+          tempo;
+
+        if(tempo <= 0){
+
+          clearInterval(interval);
+
+          window.location.href =
+            "painel.html";
+
+        }
+
+      }, 1000);
+
+  </script>
+
+</body>
+</html>

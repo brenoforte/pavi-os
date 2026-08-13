@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVI OS • Módulo O.S</title>
+  <link rel="icon" href="img/fsl.jpg">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --green-dark:   #0F4D35;
+      --green-mid:    #1D9E75;
+      --green-light:  #5DCAA5;
+      --green-tint:   #E1F5EE;
+      --green-tint2:  #9FE1CB;
+      --surface:      #ffffff;
+      --bg:           #f4f7f5;
+      --border:       #e2ebe6;
+      --border-hover: #b6d9c8;
+      --text-primary: #0a1f15;
+      --text-secondary:#4a6657;
+      --text-muted:   #8aa898;
+      --red:          #ef4444;
+      --red-hover:    #dc2626;
+      --shadow-sm:    0 1px 3px rgba(15,77,53,0.06);
+      --shadow-md:    0 4px 16px rgba(15,77,53,0.08);
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input, textarea, select, button { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, h5 { letter-spacing: -0.4px; color: var(--text-primary); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      width: 100%;
+      height: 64px;
+      background: var(--surface);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-button {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .back-button:hover {
+      background: var(--green-tint);
+      border-color: var(--border-hover);
+    }
+
+    .back-button img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .logo-img-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .logo-text-block { display: flex; flex-direction: column; }
+    .logo-text-block strong { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+    .logo-text-block span { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .divider-v { width: 0.5px; height: 24px; background: var(--border); margin: 0 4px; }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-chip-info { display: flex; flex-direction: column; }
+    .user-chip-info strong { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .user-chip-info span { font-size: 10px; color: var(--text-muted); }
+
+    .logout-btn {
+      height: 32px;
+      padding: 0 14px;
+      border: 0.5px solid #fecaca;
+      border-radius: var(--radius-sm);
+      background: #fff5f5;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      margin-left: 4px;
+    }
+
+    .logout-btn:hover { background: #fee2e2; border-color: #fca5a5; }
+
+    /* ── CONTAINER ── */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: auto;
+      padding: 40px 32px;
+    }
+
+    /* ── HERO ── */
+    .hero { margin-bottom: 32px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-eyebrow a { color: var(--text-muted); transition: color 0.15s; }
+    .hero-eyebrow a:hover { color: var(--green-mid); }
+    .hero-eyebrow .sep { margin: 0 4px; }
+
+    .hero h1 { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    /* ── GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 0.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      background: transparent;
+      border: none;
+    }
+
+    .card-icon {
+      width: 64px !important;
+      height: 64px !important;
+      object-fit: contain;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+      min-height: 56px;
+    }
+
+    .card-btn {
+      width: 100%;
+      height: 38px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      letter-spacing: 0.1px;
+    }
+
+    .card-btn:active { transform: scale(0.98); }
+
+    .card-btn-arrow {
+      font-size: 14px;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .card-btn:hover .card-btn-arrow { transform: translateX(4px); }
+
+    .nova-btn      { background: var(--green-dark); }
+    .nova-btn:hover { background: #0a3325; }
+
+    .gestao-btn      { background: #334155; }
+    .gestao-btn:hover { background: #1e293b; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .topbar { height: auto; padding: 16px 20px; flex-direction: column; gap: 14px; }
+      .topbar-right { width: 100%; justify-content: flex-end; }
+      .container { padding: 24px 20px; }
+      .hero h1 { font-size: 22px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+      <div class="logo-img-wrap">
+        <img src="img/logo.jpg" alt="Logo PAVI">
+      </div>
+      <div class="logo-text-block">
+        <strong>PAVI OS</strong>
+        <span>Módulo O.S</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="divider-v"></div>
+      <div class="user-chip">
+        <div class="avatar" id="userAvatar">U</div>
+        <div class="user-chip-info">
+          <strong id="userName">Usuário</strong>
+          <span id="userRole">Perfil</span>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <a href="painel.html">Painel</a>
+        <span class="sep">›</span>
+        <span>O.S</span>
+      </div>
+      <h1>Módulo O.S</h1>
+      <p>Gestão operacional de ordens de serviço, solicitações e acompanhamento das equipes em campo.</p>
+    </section>
+
+    <section class="cards-grid">
+
+      <a href="nova-os.html">
+        <div class="card nova-card">
+          <div class="icon nova-icon">
+            <img src="img/icone-nova-os.gif" alt="Nova O.S" class="card-icon" />
+          </div>
+          <h2>Nova O.S</h2>
+          <p>Registrar novas ordens de serviço e encaminhar solicitações para atendimento operacional.</p>
+          <button class="card-btn nova-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+
+      <a href="gestao-os.html">
+        <div class="card gestao-card">
+          <div class="icon gestao-icon">
+            <img src="img/icone-gestao-os.gif" alt="Gestão O.S" class="card-icon" />
+          </div>
+          <h2>Gestão O.S</h2>
+          <p>Acompanhar ordens de serviço, status operacionais, despacho e execução das atividades.</p>
+          <button class="card-btn gestao-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+
+      <a href="historico.html" id="historicoCard" style="display:none;">
+        <div class="card gestao-card">
+          <div class="icon gestao-icon">
+            <img src="img/icone-historico.gif" alt="Histórico" class="card-icon" />
+          </div>
+          <h2>Histórico</h2>
+          <p>Acompanhar movimentações e registros anteriores de ordens de serviço.</p>
+          <button class="card-btn gestao-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+
+      <a href="operacoes.html" id="operacoesCard" style="display:none;">
+        <div class="card gestao-card">
+          <div class="icon gestao-icon">
+            <img src="img/icone-operacoes.gif" alt="Operações" class="card-icon" />
+          </div>
+          <h2>Operações</h2>
+          <p>Visualização de O.S por setor operacional. Exclusivo para gestores de operações.</p>
+          <button class="card-btn gestao-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+
+      <a href="importar-os.html" id="importarCard" style="display:none;">
+        <div class="card nova-card">
+          <div class="icon nova-icon">
+            <img src="img/icone-importar-os.gif" alt="Importar O.S" class="card-icon" />
+          </div>
+          <h2>Importar O.S</h2>
+          <p>Cadastre múltiplas ordens de serviço de uma vez via planilha Excel no padrão PAVI.</p>
+          <button class="card-btn nova-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+
+      <!--
+      <a href="ajustes.html">
+        <div class="card gestao-card">
+          <div class="icon gestao-icon">
+            <img src="img/config.gif" alt="Configurações" class="card-icon" />
+          </div>
+          <h2>Configurações</h2>
+          <p>Preferências e configurações do sistema PAVI OS.</p>
+          <button class="card-btn gestao-btn">Abrir módulo <span class="card-btn-arrow">→</span></button>
+        </div>
+      </a>
+      -->
+
+    </section>
+  </main>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+
+  <!-- CONTROLE DE VISIBILIDADE (preservado) -->
+  <script>
+    function esperarUsuario() {
+      return new Promise((resolve) => {
+        const interval = setInterval(() => {
+          if (window.usuarioLogado) {
+            clearInterval(interval);
+            resolve(window.usuarioLogado);
+          }
+        }, 100);
+      });
+    }
+
+    esperarUsuario().then((usuario) => {
+      if (usuario.role === "admin") {
+        ["historicoCard", "operacoesCard", "importarCard"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "block";
+        });
+      }
+    });
+  </script>
+
+  <!-- GIF HOVER (preservado) -->
+  <script>
+    document.querySelectorAll(".card").forEach((card) => {
+      const img = card.querySelector(".card-icon");
+      if (!img) return;
+      const src = img.src;
+      img.src = ""; img.src = src;
+      card.addEventListener("mouseenter", () => {
+        const atual = img.src; img.src = ""; img.src = atual;
+      });
+      card.addEventListener("mouseleave", () => {
+        const atual = img.src; img.src = "";
+        requestAnimationFrame(() => {
+          img.src = atual;
+          img.style.animationPlayState = "paused";
+        });
+      });
+    });
+
+    // Iniciais do avatar
+    const nameEl = document.getElementById("userName");
+    const avatarEl = document.getElementById("userAvatar");
+    if (nameEl && avatarEl) {
+      const obs = new MutationObserver(() => {
+        const name = nameEl.textContent.trim();
+        if (name && name !== "Usuário") {
+          avatarEl.textContent = name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+        }
+      });
+      obs.observe(nameEl, { childList: true, subtree: true });
+    }
+  </script>
+
+</body>
+</html>

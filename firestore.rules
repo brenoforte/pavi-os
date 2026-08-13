@@ -1,0 +1,232 @@
+rules_version = '2';
+
+service cloud.firestore {
+
+  match /databases/{database}/documents {
+
+    // =====================================================
+    // AUTH
+    // =====================================================
+
+    function isAuthenticated() {
+
+      return request.auth != null;
+
+    }
+
+    // =====================================================
+    // USER DATA
+    // =====================================================
+
+    function userData() {
+
+      return get(
+        /databases/$(database)/documents/usuarios/$(request.auth.uid)
+      ).data;
+
+    }
+
+    // =====================================================
+    // ADMIN
+    // =====================================================
+
+    function isAdmin() {
+
+      return isAuthenticated()
+        &&
+        userData().role == "admin"
+        &&
+        userData().ativo == true;
+
+    }
+
+    // =====================================================
+    // CLIENTE
+    // =====================================================
+
+    function isCliente() {
+
+      return isAuthenticated()
+        &&
+        userData().role == "cliente"
+        &&
+        userData().ativo == true;
+
+    }
+
+    // =====================================================
+    // CONFIG — CONTADORES
+    // =====================================================
+
+    match /config/{docId} {
+
+      allow read, write:
+        if isAuthenticated();
+
+    }
+
+    // =====================================================
+    // USUÁRIOS
+    // =====================================================
+
+    match /usuarios/{userId} {
+
+      allow get:
+        if isAuthenticated()
+        &&
+        (
+          request.auth.uid == userId
+          ||
+          isAdmin()
+        );
+
+      allow list:
+        if isAdmin();
+
+      allow create:
+        if request.auth != null
+        &&
+        request.auth.uid == userId
+        &&
+        request.resource.data.ativo == false
+        &&
+        request.resource.data.role == "cliente";
+
+      allow update:
+        if isAdmin();
+
+      allow delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // TRABALHADORES
+    // =====================================================
+
+    match /trabalhadores/{docId} {
+
+      allow read:
+        if isAuthenticated();
+
+      allow create, update, delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // HISTÓRICO GLOBAL
+    // =====================================================
+
+    match /historico/{docId} {
+
+      allow read:
+        if isAuthenticated();
+
+      allow create:
+        if isAuthenticated();
+
+      allow update, delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // SETORES
+    // =====================================================
+
+    match /setores/{docId} {
+
+      allow read:
+        if isAuthenticated();
+
+      allow create, update, delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // SOLICITAÇÕES PÚBLICAS
+    // =====================================================
+
+    match /solicitacoes_publicas/{docId} {
+
+      allow create:
+        if true;
+
+      allow read, update, delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // ATENDIMENTOS
+    // Criado pelo chat em atendimento.html (qualquer usuário
+    // autenticado, admin ou cliente). Lido apenas por admin,
+    // na coluna "Solicitações de Atendimento" em usuarios.html.
+    // =====================================================
+
+    match /atendimentos/{docId} {
+
+      allow create:
+        if isAuthenticated();
+
+      allow read:
+        if isAdmin();
+
+      allow update, delete:
+        if isAdmin();
+
+    }
+
+    // =====================================================
+    // ORDENS DE SERVIÇO
+    // =====================================================
+
+    match /os/{docId} {
+
+      allow read:
+        if isAuthenticated();
+
+      allow create:
+        if isAuthenticated();
+
+      // ===================================================
+      // UPDATE
+      // Admin: tudo
+      // Cliente: pode cancelar (status = cancelada)
+      //          ou editar campos básicos sem finalizar
+      // ===================================================
+
+      allow update:
+        if isAdmin()
+        ||
+        (
+          isCliente()
+          &&
+          !("equipe" in request.resource.data)
+          &&
+          !("finalizadaPor" in request.resource.data)
+        );
+
+      allow delete:
+        if isAdmin();
+
+      match /historico/{historicoId} {
+
+        allow read:
+          if isAuthenticated();
+
+        allow create:
+          if isAuthenticated();
+
+        allow update, delete:
+          if isAdmin();
+
+      }
+
+    }
+
+  }
+
+}

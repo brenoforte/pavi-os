@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAVI OS • Cadastro</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <style>
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900; font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    /* =========================================================
+       BODY — scroll vertical, centralizado
+    ========================================================= */
+
+    body{
+      font-family:'Inter',sans-serif;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      overflow-y:auto;
+      position:relative;
+      background:url("./img/background.jpg") no-repeat center center fixed;
+      background-size:cover;
+      padding:40px 20px;
+    }
+
+    .overlay{
+      position:fixed; inset:0;
+      background:rgba(0,10,5,.55);
+      z-index:0;
+    }
+
+    /* =========================================================
+       CARD — fundo sólido escuro para legibilidade
+    ========================================================= */
+
+    .card{
+      position:relative; z-index:10;
+      width:100%; max-width:460px;
+      padding:44px 40px;
+      border-radius:24px;
+      background:rgba(0,20,10,.80);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      border:1px solid rgba(16,124,65,.25);
+      box-shadow:
+        0 24px 64px rgba(0,0,0,.5),
+        0 0 0 1px rgba(255,255,255,.04) inset;
+      animation:fadeUp .6s ease;
+      margin:auto 0;
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(16px); }
+      to{   opacity:1; transform:translateY(0); }
+    }
+
+    /* =========================================================
+       LOGO + TÍTULO
+    ========================================================= */
+
+    .logo{
+      width:72px; display:block;
+      margin:0 auto 18px auto; object-fit:contain;
+      border-radius:12px;
+    }
+
+    h1{
+      text-align:center; color:#ffffff;
+      font-size:24px; font-weight:700;
+      margin-bottom:6px; letter-spacing:-0.3px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:rgba(255,255,255,.55);
+      font-size:13px; margin-bottom:32px;
+      line-height:1.6;
+    }
+
+    /* =========================================================
+       FORM
+    ========================================================= */
+
+    .form-group{ margin-bottom:16px; }
+
+    label{
+      display:block; color:rgba(255,255,255,.8);
+      font-size:12px; font-weight:700;
+      margin-bottom:7px; letter-spacing:0.3px;
+      text-transform:uppercase;
+    }
+
+    input{
+      width:100%; height:50px; border:none; outline:none;
+      border-radius:12px; padding:0 16px; font-size:14px;
+      background:rgba(255,255,255,.07); color:#ffffff;
+      border:1px solid rgba(255,255,255,.12); transition:.2s;
+      font-family:'Inter',sans-serif;
+    }
+
+    input::placeholder{ color:rgba(255,255,255,.3); }
+
+    input:focus{
+      border-color:rgba(16,124,65,.8);
+      background:rgba(16,124,65,.08);
+      box-shadow:0 0 0 3px rgba(16,124,65,.15);
+    }
+
+    /* =========================================================
+       BOTÃO
+    ========================================================= */
+
+    .btn{
+      width:100%; height:52px; border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg, #004b3a, #107c41);
+      color:#fff; font-size:15px; font-weight:700;
+      cursor:pointer; transition:.2s; margin-top:10px;
+      font-family:'Inter',sans-serif;
+      letter-spacing:0.2px;
+      box-shadow:0 4px 16px rgba(0,75,58,.4);
+    }
+
+    .btn:hover{
+      background:linear-gradient(135deg, #003327, #0d6e38);
+      transform:translateY(-1px);
+      box-shadow:0 6px 20px rgba(0,75,58,.5);
+    }
+
+    .btn:disabled{ opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+
+    /* =========================================================
+       DIVISOR
+    ========================================================= */
+
+    .divisor{
+      display:flex; align-items:center; gap:12px;
+      margin:20px 0 4px;
+    }
+
+    .divisor hr{
+      flex:1; border:none;
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+
+    .divisor span{
+      font-size:11px; color:rgba(255,255,255,.3);
+      white-space:nowrap;
+    }
+
+    /* =========================================================
+       AVISO
+    ========================================================= */
+
+    .aviso{
+      margin-top:20px;
+      background:rgba(16,124,65,.1);
+      border:1px solid rgba(16,124,65,.25);
+      border-radius:10px; padding:12px 16px;
+      font-size:12px; color:rgba(255,255,255,.55);
+      line-height:1.6; text-align:center;
+    }
+
+    .footer{
+      margin-top:20px; text-align:center;
+      color:rgba(255,255,255,.25); font-size:11px;
+    }
+
+    /* =========================================================
+       SUCESSO
+    ========================================================= */
+
+    .sucesso{ display:none; text-align:center; }
+
+    .sucesso-icon{ font-size:52px; margin-bottom:16px; }
+
+    .sucesso h2{
+      color:#fff; font-size:22px;
+      font-weight:700; margin-bottom:10px;
+    }
+
+    .sucesso p{
+      color:rgba(255,255,255,.65);
+      font-size:14px; line-height:1.7;
+    }
+
+    /* =========================================================
+       MODAL ERRO
+    ========================================================= */
+
+    .erro-modal{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.6);
+      display:none; align-items:center; justify-content:center;
+      z-index:9999; padding:20px;
+      backdrop-filter:blur(6px);
+    }
+
+    .erro-modal.active{ display:flex; }
+
+    .erro-box{
+      width:100%; max-width:360px;
+      background:#0d1f17;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px; padding:28px 24px;
+      text-align:center;
+      box-shadow:0 24px 60px rgba(0,0,0,.6);
+    }
+
+    .erro-box h2{ color:#fff; font-size:18px; margin-bottom:10px; }
+    .erro-box p{ color:rgba(255,255,255,.65); font-size:13px; line-height:1.6; margin-bottom:20px; }
+
+    .erro-box button{
+      width:100%; height:44px; border:none;
+      border-radius:10px; background:#7f1d1d; color:#fff;
+      font-size:14px; font-weight:700; cursor:pointer;
+      transition:.2s; font-family:'Inter',sans-serif;
+    }
+
+    .erro-box button:hover{ background:#991b1b; }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:480px){
+      body{ padding:24px 16px; }
+      .card{ padding:32px 24px; border-radius:20px; }
+      h1{ font-size:22px; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="card">
+
+    <img src="img/logo.jpg" alt="PAVI" class="logo" />
+
+    <!-- FORMULÁRIO -->
+
+    <div id="formArea">
+
+      <h1>Criar Conta</h1>
+
+      <p class="subtitle">
+        Preencha os dados abaixo para solicitar acesso ao PAVI OS.
+        Seu cadastro será analisado pelo administrador.
+      </p>
+
+      <form id="cadastroForm">
+
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="nome" placeholder="Digite seu nome completo" required />
+        </div>
+
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="Digite seu e-mail" required />
+        </div>
+
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required />
+        </div>
+
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input type="password" id="confirmarSenha" placeholder="Repita a senha" required />
+        </div>
+
+        <button type="submit" class="btn" id="btnCadastrar">
+          Solicitar Acesso
+        </button>
+
+      </form>
+
+      <div class="aviso">
+        🔒 Após o cadastro, aguarde a aprovação do administrador para acessar o sistema.
+      </div>
+
+      <div class="footer">PAVI OS © 2026</div>
+
+    </div>
+
+    <!-- SUCESSO -->
+
+    <div class="sucesso" id="sucesso">
+
+      <div class="sucesso-icon">✅</div>
+
+      <h2>Solicitação enviada!</h2>
+
+      <p>
+        Seu cadastro foi recebido e está
+        <strong style="color:#4ade80;">aguardando aprovação</strong>
+        do administrador.<br><br>
+        Você receberá acesso assim que sua conta for ativada.
+      </p>
+
+      <div class="footer" style="margin-top:28px;">PAVI OS © 2026</div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL ERRO -->
+
+  <div id="erroModal" class="erro-modal">
+    <div class="erro-box">
+      <h2>Erro no cadastro</h2>
+      <p id="erroTexto">Ocorreu um erro. Tente novamente.</p>
+      <button id="fecharErro">Fechar</button>
+    </div>
+  </div>
+
+  <!-- FIREBASE -->
+
+  <script type="module">
+
+    // =========================================================
+    // IMPORTS
+    // =========================================================
+
+    import { app }
+    from "./js/firebase-config.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signOut
+    }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      serverTimestamp
+    }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    import {
+      initializeApp,
+      getApps
+    }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    // =========================================================
+    // APP SECUNDÁRIO — auth e db da mesma instância
+    // garante que o token usado no setDoc é o mesmo
+    // do usuário recém criado
+    // =========================================================
+
+    const secondaryApp =
+      getApps().find(a => a.name === "CadastroPublico") ||
+      initializeApp(app.options, "CadastroPublico");
+
+    const auth = getAuth(secondaryApp);
+    const db   = getFirestore(secondaryApp);
+
+    // =========================================================
+    // ELEMENTOS
+    // =========================================================
+
+    const form           = document.getElementById("cadastroForm");
+    const btnCadastrar   = document.getElementById("btnCadastrar");
+    const formArea       = document.getElementById("formArea");
+    const sucesso        = document.getElementById("sucesso");
+    const erroModal      = document.getElementById("erroModal");
+    const erroTexto      = document.getElementById("erroTexto");
+    const fecharErro     = document.getElementById("fecharErro");
+
+    // =========================================================
+    // ERROS PT-BR
+    // =========================================================
+
+    function mensagemErro(code){
+
+      const mapa = {
+        "auth/email-already-in-use": "Este e-mail já está cadastrado.",
+        "auth/weak-password":        "A senha deve ter pelo menos 6 caracteres.",
+        "auth/invalid-email":        "E-mail inválido.",
+        "auth/network-request-failed": "Falha de rede. Verifique sua conexão."
+      };
+
+      return mapa[code] || "Erro ao criar conta. Tente novamente.";
+
+    }
+
+    // =========================================================
+    // SUBMIT
+    // =========================================================
+
+    form.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const nome           = document.getElementById("nome").value.trim();
+      const email          = document.getElementById("email").value.trim();
+      const senha          = document.getElementById("senha").value;
+      const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+      // =====================================================
+      // VALIDAÇÃO SENHAS
+      // =====================================================
+
+      if(senha !== confirmarSenha){
+
+        erroTexto.innerText = "As senhas não coincidem.";
+        erroModal.classList.add("active");
+        return;
+
+      }
+
+      if(senha.length < 6){
+
+        erroTexto.innerText = "A senha deve ter pelo menos 6 caracteres.";
+        erroModal.classList.add("active");
+        return;
+
+      }
+
+      btnCadastrar.disabled    = true;
+      btnCadastrar.innerText   = "Enviando...";
+
+      try {
+
+        // ===================================================
+        // CRIA NO FIREBASE AUTH
+        // ===================================================
+
+        const cred =
+          await createUserWithEmailAndPassword(
+            auth, email, senha
+          );
+
+        const uid  = cred.user.uid;
+        const user = cred.user;
+
+        // ===================================================
+        // SALVA NO FIRESTORE ANTES DE DESCONECTAR
+        // O token precisa estar ativo durante o setDoc
+        // ===================================================
+
+        await setDoc(doc(db, "usuarios", uid), {
+
+          nome,
+          email,
+          role:      "cliente",
+          ativo:     false,
+          createdAt: serverTimestamp()
+
+        });
+
+        // ===================================================
+        // SÓ DESCONECTA APÓS SALVAR
+        // ===================================================
+
+        await signOut(auth);
+
+        // ===================================================
+        // EXIBE SUCESSO
+        // ===================================================
+
+        formArea.style.display = "none";
+        sucesso.style.display  = "block";
+
+      } catch(err){
+
+        console.error(err);
+
+        erroTexto.innerText = mensagemErro(err.code);
+        erroModal.classList.add("active");
+
+        btnCadastrar.disabled  = false;
+        btnCadastrar.innerText = "Solicitar Acesso";
+
+      }
+
+    });
+
+    // =========================================================
+    // FECHAR MODAL ERRO
+    // =========================================================
+
+    fecharErro.addEventListener("click", () => {
+      erroModal.classList.remove("active");
+    });
+
+    erroModal.addEventListener("click", (e) => {
+      if(e.target === erroModal) erroModal.classList.remove("active");
+    });
+
+  </script>
+
+</body>
+</html>

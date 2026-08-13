@@ -1,0 +1,22 @@
+/* =========================================================
+   FONTE GLOBAL — PAVI OS
+   =========================================================
+   Pra trocar a fonte do sistema INTEIRO, mude só a linha do
+   @import (nome da fonte no Google Fonts) e o valor de
+   --font-app abaixo. Não precisa editar nenhum HTML depois
+   que esse arquivo estiver linkado em todas as páginas.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+:root {
+  --font-app: 'Ubuntu', sans-serif;
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-app);
+}

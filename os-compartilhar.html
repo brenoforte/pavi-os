@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAVI OS • Compartilhar Anexos</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    input,textarea,select,button{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3,h4,h5{
+      letter-spacing:-0.4px;
+      color:#001e3d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .topbar-left{
+      display:flex;
+      align-items:center;
+    }
+
+    .back-button{
+      width:38px;
+      height:38px;
+      border-radius:8px;
+      background:#f1f5f9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-right:18px;
+      transition:0.2s;
+    }
+
+    .back-button:hover{
+      background:#e2e8f0;
+    }
+
+    .back-button img{
+      width:38px;
+      height:38px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:40px;
+      height:40px;
+      border-radius:8px;
+      overflow:hidden;
+      background:transparent;
+      border:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .logo-img{
+      width:102%;
+      height:102%;
+      object-fit:contain;
+    }
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+      color:#001e3d;
+      line-height:1;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .avatar{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:#e2e8f0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#475569;
+      font-size:13px;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+      color:#001e3d;
+    }
+
+    .user-info span{
+      font-size:11px;
+      color:#64748b;
+    }
+
+    .logout-btn{
+      height:38px;
+      padding:0 16px;
+      border:none;
+      border-radius:8px;
+      background:#ef4444;
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      margin-right:10px;
+    }
+
+    .logout-btn:hover{
+      background:#dc2626;
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1280px;
+      margin:auto;
+      padding:40px 32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      margin-bottom:32px;
+    }
+
+    .breadcrumb{
+      font-size:11px;
+      font-weight:700;
+      color:#64748b;
+      text-transform:uppercase;
+      margin-bottom:10px;
+      letter-spacing:0.5px;
+    }
+
+    .hero h1{
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:14px;
+      color:#64748b;
+      line-height:1.6;
+      max-width:700px;
+    }
+
+    /* =========================================================
+       BUSCA INICIAL (PASSO 1)
+    ========================================================= */
+
+    .busca-inicial{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height:400px;
+      gap:24px;
+    }
+
+    .busca-inicial-box{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:20px;
+      padding:48px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      width:100%;
+      max-width:520px;
+      text-align:center;
+    }
+
+    .busca-inicial-icon{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    .busca-inicial-box h2{
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#001e3d;
+    }
+
+    .busca-inicial-box p{
+      font-size:14px;
+      color:#64748b;
+      line-height:1.6;
+      margin-bottom:28px;
+    }
+
+    .busca-row{
+      display:flex;
+      gap:10px;
+    }
+
+    .busca-input{
+      flex:1;
+      height:48px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      padding:0 16px;
+      font-size:15px;
+      outline:none;
+      transition:0.2s;
+      background:#fff;
+    }
+
+    .busca-input:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    .busca-btn{
+      height:48px;
+      padding:0 22px;
+      border:none;
+      border-radius:10px;
+      background:#004b3a;
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      white-space:nowrap;
+    }
+
+    .busca-btn:hover{
+      background:#003327;
+    }
+
+    /* =========================================================
+       WORKSPACE (PASSO 2)
+    ========================================================= */
+
+    .workspace{
+      display:none;
+      gap:24px;
+      align-items:flex-start;
+    }
+
+    .workspace.ativo{
+      display:grid;
+      grid-template-columns:1fr 360px;
+    }
+
+    /* =========================================================
+       PAINEL ESQUERDO
+    ========================================================= */
+
+    .painel-esquerdo{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    /* =========================================================
+       CARD OS PRINCIPAL
+    ========================================================= */
+
+    .card-principal{
+      background:#ffffff;
+      border:2px solid #004b3a;
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card-principal-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+      padding-bottom:16px;
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    .card-principal-titulo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .badge-principal{
+      background:#004b3a;
+      color:#fff;
+      font-size:11px;
+      font-weight:700;
+      padding:3px 10px;
+      border-radius:999px;
+      letter-spacing:0.3px;
+    }
+
+    .os-numero-principal{
+      font-size:20px;
+      font-weight:700;
+      color:#001e3d;
+    }
+
+    .os-status-badge{
+      display:inline-flex;
+      align-items:center;
+      padding:4px 12px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .status-aberta   { background:#dbeafe; color:#1e40af; }
+    .status-execucao { background:#fef3c7; color:#92400e; }
+    .status-concluida{ background:#dcfce7; color:#166534; }
+
+    .card-principal-dados{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .dado-item{
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+    }
+
+    .dado-label{
+      font-size:11px;
+      font-weight:700;
+      color:#94a3b8;
+      text-transform:uppercase;
+      letter-spacing:0.4px;
+    }
+
+    .dado-valor{
+      font-size:14px;
+      color:#334155;
+      font-weight:500;
+    }
+
+    /* =========================================================
+       ANEXOS DA PRINCIPAL
+    ========================================================= */
+
+    .anexos-titulo{
+      font-size:13px;
+      font-weight:700;
+      color:#334155;
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .anexos-lista{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .anexo-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:8px;
+      padding:10px 14px;
+    }
+
+    .anexo-icone{
+      font-size:20px;
+      flex-shrink:0;
+    }
+
+    .anexo-nome{
+      flex:1;
+      font-size:13px;
+      color:#334155;
+      font-weight:500;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .anexo-abrir{
+      font-size:12px;
+      color:#004b3a;
+      font-weight:700;
+      text-decoration:none;
+      flex-shrink:0;
+    }
+
+    .anexo-abrir:hover{
+      text-decoration:underline;
+    }
+
+    .anexos-vazio{
+      font-size:13px;
+      color:#94a3b8;
+      font-style:italic;
+      padding:8px 0;
+    }
+
+    /* =========================================================
+       ZONA DE DROP
+    ========================================================= */
+
+    .drop-zona{
+      border:2px dashed #cbd5e1;
+      border-radius:14px;
+      padding:32px;
+      text-align:center;
+      transition:0.2s;
+      background:#fafafa;
+    }
+
+    .drop-zona.drag-over{
+      border-color:#004b3a;
+      background:#f0fdf4;
+    }
+
+    .drop-zona-icon{
+      font-size:32px;
+      margin-bottom:10px;
+    }
+
+    .drop-zona p{
+      font-size:14px;
+      color:#94a3b8;
+      font-weight:500;
+    }
+
+    .drop-zona strong{
+      color:#004b3a;
+    }
+
+    /* =========================================================
+       LISTA DE ASSOCIADAS
+    ========================================================= */
+
+    .associadas-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+
+    .associadas-titulo{
+      font-size:14px;
+      font-weight:700;
+      color:#334155;
+    }
+
+    .associadas-count{
+      background:#dcfce7;
+      color:#166534;
+      font-size:11px;
+      font-weight:700;
+      padding:3px 10px;
+      border-radius:999px;
+    }
+
+    .associadas-lista{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .associada-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+      padding:12px 16px;
+      animation:slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn{
+      from{ opacity:0; transform:translateY(-6px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .associada-check{
+      color:#16a34a;
+      font-size:18px;
+      flex-shrink:0;
+    }
+
+    .associada-info{
+      flex:1;
+    }
+
+    .associada-num{
+      font-size:14px;
+      font-weight:700;
+      color:#001e3d;
+    }
+
+    .associada-end{
+      font-size:12px;
+      color:#64748b;
+      margin-top:2px;
+    }
+
+    /* =========================================================
+       PAINEL DIREITO
+    ========================================================= */
+
+    .painel-direito{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      position:sticky;
+      top:90px;
+    }
+
+    .painel-direito-header{
+      padding:18px 20px;
+      border-bottom:1px solid #e2e8f0;
+      background:#f8fafc;
+    }
+
+    .painel-direito-titulo{
+      font-size:14px;
+      font-weight:700;
+      color:#001e3d;
+      margin-bottom:12px;
+    }
+
+    .painel-direito-hint{
+      font-size:12px;
+      color:#64748b;
+      margin-top:6px;
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .busca-lateral-input{
+      width:100%;
+      height:42px;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      padding:0 14px;
+      font-size:14px;
+      outline:none;
+      transition:0.2s;
+      background:#fff;
+    }
+
+    .busca-lateral-input:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 3px rgba(0,75,58,0.10);
+    }
+
+    .lista-lateral{
+      max-height:calc(100vh - 280px);
+      overflow-y:auto;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .lista-lateral::-webkit-scrollbar{
+      width:4px;
+    }
+
+    .lista-lateral::-webkit-scrollbar-track{
+      background:#f1f5f9;
+    }
+
+    .lista-lateral::-webkit-scrollbar-thumb{
+      background:#cbd5e1;
+      border-radius:999px;
+    }
+
+    /* =========================================================
+       CARD LATERAL (ARRASTÁVEL)
+    ========================================================= */
+
+    .card-lateral{
+      background:#f8fafc;
+      border:1.5px solid #e2e8f0;
+      border-radius:10px;
+      padding:12px 14px;
+      cursor:grab;
+      transition:0.2s;
+      user-select:none;
+    }
+
+    .card-lateral:hover{
+      border-color:#004b3a;
+      background:#f0fdf4;
+      transform:translateX(-2px);
+    }
+
+    .card-lateral:active{
+      cursor:grabbing;
+    }
+
+    .card-lateral.dragging{
+      opacity:0.5;
+      cursor:grabbing;
+    }
+
+    .card-lateral-num{
+      font-size:14px;
+      font-weight:700;
+      color:#004b3a;
+      margin-bottom:4px;
+    }
+
+    .card-lateral-info{
+      font-size:12px;
+      color:#64748b;
+      line-height:1.4;
+    }
+
+    .card-lateral-drag-hint{
+      font-size:11px;
+      color:#94a3b8;
+      margin-top:6px;
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .lateral-vazio{
+      text-align:center;
+      padding:32px 16px;
+      color:#94a3b8;
+      font-size:13px;
+    }
+
+    .lateral-vazio-icon{
+      font-size:28px;
+      margin-bottom:8px;
+    }
+
+    /* =========================================================
+       MODAL CONFIRMAR
+    ========================================================= */
+
+    .modal-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:99999;
+      opacity:0;
+      visibility:hidden;
+      transition:0.2s;
+      padding:20px;
+      backdrop-filter:blur(4px);
+    }
+
+    .modal-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .modal{
+      background:#ffffff;
+      width:100%;
+      max-width:440px;
+      border-radius:20px;
+      padding:32px;
+      transform:scale(0.95);
+      transition:0.2s;
+      box-shadow:0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .modal-overlay.show .modal{
+      transform:scale(1);
+    }
+
+    .modal-icon{
+      font-size:36px;
+      margin-bottom:16px;
+    }
+
+    .modal h2{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#001e3d;
+    }
+
+    .modal-os-info{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+      padding:14px 16px;
+      margin-bottom:20px;
+    }
+
+    .modal-os-num{
+      font-size:16px;
+      font-weight:700;
+      color:#004b3a;
+      margin-bottom:4px;
+    }
+
+    .modal-os-end{
+      font-size:13px;
+      color:#64748b;
+    }
+
+    .modal p{
+      font-size:14px;
+      color:#64748b;
+      line-height:1.6;
+      margin-bottom:24px;
+    }
+
+    .modal-actions{
+      display:flex;
+      gap:12px;
+    }
+
+    .modal-btn{
+      flex:1;
+      height:46px;
+      border:none;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      font-family:'Inter',sans-serif;
+    }
+
+    .btn-cancelar{
+      background:#f1f5f9;
+      color:#334155;
+    }
+
+    .btn-cancelar:hover{
+      background:#e2e8f0;
+    }
+
+    .btn-confirmar{
+      background:#004b3a;
+      color:#fff;
+    }
+
+    .btn-confirmar:hover{
+      background:#003327;
+    }
+
+    /* =========================================================
+       LOADING OVERLAY
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(255,255,255,0.96);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      z-index:99999;
+      opacity:0;
+      visibility:hidden;
+      transition:0.3s;
+    }
+
+    .loading-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .loading-overlay img{
+      width:180px;
+      max-width:80vw;
+    }
+
+    .loading-text{
+      margin-top:18px;
+      font-size:14px;
+      font-weight:600;
+      color:#334155;
+      text-align:center;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:900px){
+
+      .workspace.ativo{
+        grid-template-columns:1fr;
+      }
+
+      .painel-direito{
+        position:static;
+      }
+
+    }
+
+    @media(max-width:640px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:24px;
+      }
+
+      .busca-inicial-box{
+        padding:28px 20px;
+      }
+
+      .busca-row{
+        flex-direction:column;
+      }
+
+      .card-principal-dados{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" class="logo-img" />
+        </div>
+
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Compartilhar Anexos</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="user-box">
+
+      <button id="logoutBtn" class="logout-btn">
+        Sair
+      </button>
+
+   
+
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================================
+       CONTAINER
+  ========================================================== -->
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">
+        Painel › O.S › Compartilhar Anexos
+      </div>
+
+      <h1>Compartilhar Anexos</h1>
+
+      <p>
+        Selecione a O.S que possui o PDF e arraste
+        outras O.S para associar o mesmo anexo.
+      </p>
+
+    </section>
+
+    <!-- =========================================================
+         PASSO 1 — BUSCA INICIAL
+    ========================================================== -->
+
+    <section
+      id="buscaInicial"
+      class="busca-inicial"
+    >
+
+      <div class="busca-inicial-box">
+
+        <div class="busca-inicial-icon">📎</div>
+
+        <h2>Qual O.S tem o PDF?</h2>
+
+        <p>
+          Digite o número da ordem de serviço
+          que contém o anexo a ser compartilhado.
+        </p>
+
+        <div class="busca-row">
+
+          <input
+            type="text"
+            id="buscaPrincipalInput"
+            class="busca-input"
+            placeholder="Ex: 04268"
+            maxlength="10"
+            autocomplete="off"
+          />
+
+          <button
+            id="buscaPrincipalBtn"
+            class="busca-btn"
+          >
+            Buscar
+          </button>
+
+        </div>
+
+        <p
+          id="buscaErro"
+          style="
+            margin-top:14px;
+            font-size:13px;
+            color:#ef4444;
+            display:none;
+          "
+        ></p>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PASSO 2 — WORKSPACE
+    ========================================================== -->
+
+    <section
+      id="workspace"
+      class="workspace"
+    >
+
+      <!-- =====================================================
+           PAINEL ESQUERDO
+      ====================================================== -->
+
+      <div class="painel-esquerdo">
+
+        <!-- OS PRINCIPAL -->
+
+        <div class="card-principal">
+
+          <div class="card-principal-header">
+
+            <div class="card-principal-titulo">
+              <span class="badge-principal">Principal</span>
+              <span
+                class="os-numero-principal"
+                id="principalNumero"
+              >
+                —
+              </span>
+            </div>
+
+            <span
+              id="principalStatus"
+              class="os-status-badge"
+            >
+            </span>
+
+          </div>
+
+          <div class="card-principal-dados">
+
+            <div class="dado-item">
+              <span class="dado-label">Nome</span>
+              <span class="dado-valor" id="principalNome">—</span>
+            </div>
+
+            <div class="dado-item">
+              <span class="dado-label">Bairro</span>
+              <span class="dado-valor" id="principalBairro">—</span>
+            </div>
+
+            <div class="dado-item dado-item--full" style="grid-column:1/-1;">
+              <span class="dado-label">Endereço</span>
+              <span class="dado-valor" id="principalEndereco">—</span>
+            </div>
+
+          </div>
+
+          <!-- ANEXOS -->
+
+          <div class="anexos-titulo">
+            📄 Anexos disponíveis
+          </div>
+
+          <div
+            id="principalAnexos"
+            class="anexos-lista"
+          >
+          </div>
+
+        </div>
+
+        <!-- ZONA DE DROP -->
+
+        <div
+          id="dropZona"
+          class="drop-zona"
+        >
+
+          <div class="drop-zona-icon">
+            ⬅️
+          </div>
+
+          <p>
+            <strong>Arraste uma O.S aqui</strong>
+            para associar os anexos
+          </p>
+
+        </div>
+
+        <!-- ASSOCIADAS -->
+
+        <div id="associadasContainer" style="display:none;">
+
+          <div class="associadas-header">
+
+            <span class="associadas-titulo">
+              O.S associadas nesta sessão
+            </span>
+
+            <span
+              id="associadasCount"
+              class="associadas-count"
+            >
+              0
+            </span>
+
+          </div>
+
+          <div
+            id="associadasLista"
+            class="associadas-lista"
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================================
+           PAINEL DIREITO
+      ====================================================== -->
+
+      <div class="painel-direito">
+
+        <div class="painel-direito-header">
+
+          <div class="painel-direito-titulo">
+            Buscar O.S para associar
+          </div>
+
+          <input
+            type="text"
+            id="buscaLateralInput"
+            class="busca-lateral-input"
+            placeholder="Digite o número da O.S..."
+            autocomplete="off"
+          />
+
+          <div class="painel-direito-hint">
+            ↔ Arraste o card para a esquerda
+          </div>
+
+        </div>
+
+        <div
+          id="listaLateral"
+          class="lista-lateral"
+        >
+
+          <div class="lateral-vazio">
+            <div class="lateral-vazio-icon">🔍</div>
+            <p>Digite um número para buscar</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL CONFIRMAR ASSOCIAÇÃO
+  ========================================================== -->
+
+  <div
+    id="modalOverlay"
+    class="modal-overlay"
+  >
+
+    <div class="modal">
+
+      <div class="modal-icon">🔗</div>
+
+      <h2>Associar anexos?</h2>
+
+      <div
+        id="modalOsInfo"
+        class="modal-os-info"
+      >
+        <div class="modal-os-num" id="modalOsNum">—</div>
+        <div class="modal-os-end" id="modalOsEnd">—</div>
+      </div>
+
+      <p>
+        Os anexos da O.S principal serão
+        copiados para esta ordem de serviço.
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          id="btnCancelar"
+          class="modal-btn btn-cancelar"
+        >
+          Cancelar
+        </button>
+
+        <button
+          id="btnConfirmar"
+          class="modal-btn btn-confirmar"
+        >
+          Sim, associar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       LOADING
+  ========================================================== -->
+
+  <div
+    id="loadingOverlay"
+    class="loading-overlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    />
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+      Processando...
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+  <script type="module" src="js/os-compartilhar.js"></script>
+
+</body>
+</html>

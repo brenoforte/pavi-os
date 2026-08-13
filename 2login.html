@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>PAVI OS • Login</title>
+   <link rel="icon" href="img/fsl.jpg">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      min-height:100vh;
+      background:#fff;
+    }
+
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+
+    .left-panel{
+      width:50%;
+      min-height:100vh;
+      background:#fff;
+      color:#065f46;
+      position:relative;
+      overflow:hidden;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:60px;
+
+      border-top-right-radius:320px;
+      border-bottom-right-radius:320px;
+    }
+
+    #threadsCanvas{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .left-panel > *{
+      position:relative;
+      z-index:1;
+    }
+
+    /* 15. Logo maior */
+    .left-panel .logo{
+      width:200px;
+      margin-bottom:24px; margin-top:-120px;
+    }
+
+    /* 6. Título maior e com espaçamento ajustado */
+    .left-panel h1{
+      font-size:56px;
+      font-weight:700;
+      letter-spacing:-2px;
+      margin-bottom:18px;
+      color:#065f46;
+    }
+
+    .left-panel p{
+      max-width:420px;
+      line-height:1.8;
+      font-size:16px;
+      color:#065f46;
+      opacity:.85;
+    }
+
+    /* 8. Botão verde oval */
+    .left-panel .welcome-btn{
+      margin-top:30px;
+      height:54px;
+      padding:0 36px;
+      border:2px solid #065f46;
+      border-radius:999px;
+      background:transparent;
+      color:#065f46;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* 9. Lado direito totalmente branco */
+    .right-panel{
+      flex:1;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    /* 10. Formulário mais para o centro */
+    .login-card{
+      width:100%;
+      max-width:380px;
+    }
+
+    .login-title{
+      font-size:58px;
+      font-weight:700;
+      letter-spacing:-2px;
+      color:#065f46;
+      margin-bottom:8px;
+    }
+
+    .subtitle{
+      color:#64748b;
+      margin-bottom:24px;
+      min-height:24px;
+    }
+
+    /* 14. Espaçamento do formulário */
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#334155;
+      font-weight:600;
+    }
+
+    /* 11. Campos arredondados (oval) e fonte atualizada */
+    input{
+      width:100%;
+      height:56px;
+      border:none;
+      border-radius:999px;
+      background:#e8f5f0;
+      padding:0 24px;
+      font-size:16px;
+      font-family:'DM Sans',sans-serif;
+    }
+
+    input:focus{
+      outline:none;
+      border:2px solid #10b981;
+    }
+
+    /* 12. Botão verde arredondado (oval) */
+    .login-btn{
+      width:100%;
+      height:56px;
+      border:none;
+      border-radius:999px;
+      background:#10b981;
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .login-btn:hover{
+      background:#059669;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:20px;
+      color:#94a3b8;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:2px;
+      height:18px;
+      background:#64748b;
+      margin-left:2px;
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+      0%,50%{opacity:1}
+      51%,100%{opacity:0}
+    }
+
+    /* Modal */
+
+    .erro-modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,0,0,.6);
+      z-index:9999;
+    }
+
+    .erro-modal.active{
+      display:flex;
+    }
+
+    .erro-box{
+      width:100%;
+      max-width:380px;
+      background:#fff;
+      border-radius:24px;
+      padding:30px;
+      text-align:center;
+    }
+
+    .erro-box img{
+      width:120px;
+      margin-bottom:15px;
+    }
+
+    .erro-box h2{
+      margin-bottom:10px;
+      color:#111827;
+    }
+
+    .erro-box p{
+      margin-bottom:20px;
+      color:#64748b;
+    }
+
+    .erro-box button{
+      width:100%;
+      height:52px;
+      border:none;
+      border-radius:14px;
+      background:#dc2626;
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    @media(max-width:900px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .left-panel{
+        width:100%;
+        min-height:280px;
+        border-radius:0 0 50px 50px;
+      }
+
+      .left-panel h1{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!--
+    IMPORTANTE: auth-guard.js precisa carregar aqui também.
+    Ele já trata login.html como página pública (não redireciona
+    nem exige sessão), mas é responsável por gravar o carimbo de
+    versão (appVersion) no sessionStorage. Sem ele aqui, esse
+    carimbo só era gravado depois do login (em painel.html),
+    causando um autologout+redirect indevido logo após entrar.
+  -->
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <div class="container">
+
+    <div class="left-panel">
+
+      <canvas id="threadsCanvas"></canvas>
+
+      <img
+        src="img/logo.jpg"
+        alt="PAVI"
+        class="logo"
+      >
+
+      <h1>Bem-vindo ao PAVI OS</h1>
+
+      <p>
+        Sistema de Gestão de Ordens de Serviço
+      </p>
+
+    </div>
+
+    <div class="right-panel">
+
+      <div class="login-card">
+
+        <h2 class="login-title">
+          Login
+        </h2>
+
+        <div
+          class="subtitle"
+          id="typingSubtitle"
+        ></div>
+
+        <form id="loginForm">
+
+          <div class="form-group">
+
+            <label>E-mail</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite seu e-mail"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Senha</label>
+
+            <input
+              type="password"
+              id="senha"
+              placeholder="Digite sua senha"
+              required
+            >
+
+          </div>
+
+          <button
+            type="submit"
+            class="login-btn"
+          >
+            Entrar
+          </button>
+
+        </form>
+
+        <div style="
+          text-align:center;
+          margin-top:20px;
+          font-size:13px;
+          color:#94a3b8;
+        ">
+          Não tem acesso?
+          <a
+            href="cadastro-usuario.html"
+            style="
+              color:#065f46;
+              font-weight:700;
+              text-decoration:none;
+            "
+          >
+            Solicite seu login
+          </a>
+        </div>
+
+        <div class="footer">
+          PAVI OS © 2026
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    id="erroModal"
+    class="erro-modal"
+  >
+
+    <div class="erro-box">
+
+      <img
+        src="img/erro.gif"
+        alt="Erro"
+      >
+
+      <h2>Falha no login</h2>
+
+      <p id="erroTexto">
+        E-mail ou senha inválidos.
+      </p>
+
+      <button id="fecharErro">
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+    // =====================================================
+    // MÁQUINA DE ESCREVER
+    // =====================================================
+    
+    const textToType = "Sistema de gestão de ordens de serviço.";
+    const typingSubtitle = document.getElementById("typingSubtitle");
+    
+    if (typingSubtitle) {
+      let i = 0;
+      typingSubtitle.innerHTML = "";
+      
+      function typeWriter() {
+        if (i < textToType.length) {
+          typingSubtitle.innerHTML += textToType.charAt(i);
+          i++;
+          setTimeout(typeWriter, 70); // Velocidade da digitação (70ms por letra)
+        } else {
+          // Após terminar, adiciona um cursor piscando no final
+          const cursor = document.createElement("span");
+          cursor.className = "cursor";
+          cursor.innerHTML = " ";
+          typingSubtitle.appendChild(cursor);
+        }
+      }
+      
+      // Inicia a animação após um pequeno delay
+      setTimeout(typeWriter, 300);
+    }
+
+  </script>
+
+  <script type="module">
+
+    // =====================================================
+    // IMPORTS FIREBASE
+    // =====================================================
+
+    import {
+
+      getAuth,
+      setPersistence,
+      browserSessionPersistence,
+      signInWithEmailAndPassword
+
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import app from "./js/firebase-config.js";
+
+    // =====================================================
+    // REFS
+    // =====================================================
+
+    const auth        = getAuth(app);
+
+    // =====================================================
+    // PERSISTÊNCIA DE SESSÃO
+    // Precisa ser IGUAL à usada em auth-guard.js. Se o login
+    // usa persistência padrão (LOCAL/IndexedDB) e a página
+    // seguinte troca para SESSION, o Firebase precisa migrar
+    // a sessão entre storages — e essa migração pode perder
+    // a corrida com o auto-restore da sessão, causando o
+    // bug de "loga, volta pro login, loga de novo e aí fica".
+    // Definindo aqui ANTES do signIn, elimina essa migração.
+    // =====================================================
+
+    await setPersistence(auth, browserSessionPersistence);
+
+    const loginForm   = document.getElementById("loginForm");
+    const emailInput  = document.getElementById("email");
+    const senhaInput  = document.getElementById("senha");
+    const loginBtn    = loginForm.querySelector(".login-btn");
+
+    const erroModal   = document.getElementById("erroModal");
+    const fecharErro  = document.getElementById("fecharErro");
+    const erroTexto   = document.getElementById("erroTexto");
+
+    // =====================================================
+    // HELPERS MODAL
+    // =====================================================
+
+    function mostrarErro(msg) {
+
+      erroTexto.textContent = msg || "E-mail ou senha inválidos.";
+      erroModal.classList.add("active");
+
+    }
+
+    function fecharModal() {
+
+      erroModal.classList.remove("active");
+
+    }
+
+    // =====================================================
+    // MAPEAR CÓDIGOS DE ERRO FIREBASE → PT-BR
+    // =====================================================
+
+    function mensagemErro(code) {
+
+      const mapa = {
+        "auth/invalid-email"       : "E-mail inválido.",
+        "auth/user-disabled"       : "Usuário desativado. Fale com o administrador.",
+        "auth/user-not-found"      : "E-mail não encontrado.",
+        "auth/wrong-password"      : "Senha incorreta.",
+        "auth/invalid-credential"  : "E-mail ou senha inválidos.",
+        "auth/too-many-requests"   : "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+        "auth/network-request-failed" : "Falha de rede. Verifique sua conexão.",
+      };
+
+      return mapa[code] || "Erro ao fazer login. Tente novamente.";
+
+    }
+
+    // =====================================================
+    // SUBMIT
+    // =====================================================
+
+    loginForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+      const senha = senhaInput.value;
+
+      // --- feedback visual no botão ---
+
+      loginBtn.disabled     = true;
+      loginBtn.textContent  = "Entrando...";
+
+      try {
+
+        await signInWithEmailAndPassword(auth, email, senha);
+
+        // Redireciona para tela de início após login
+        window.location.href = "inicio.html";
+
+      } catch (err) {
+
+        mostrarErro(mensagemErro(err.code));
+
+        loginBtn.disabled    = false;
+        loginBtn.textContent = "Entrar";
+
+      }
+
+    });
+
+    // =====================================================
+    // FECHAR MODAL
+    // =====================================================
+
+    fecharErro.addEventListener("click", fecharModal);
+
+    erroModal.addEventListener("click", (e) => {
+
+      if (e.target === erroModal) fecharModal();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+  <script>
+    (function(){
+      const canvas = document.getElementById('threadsCanvas');
+      const ctx    = canvas.getContext('2d');
+      const panel  = canvas.parentElement;
+      let W, H, t = 0;
+      const THREADS = 26;
+      const COLOR   = [6, 95, 70];
+      function resize(){
+        W = canvas.width  = panel.offsetWidth;
+        H = canvas.height = panel.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function draw(){
+        ctx.clearRect(0, 0, W, H);
+        t += 0.007;
+        for(let i = 0; i < THREADS; i++){
+          const progress      = i / (THREADS - 1);
+          const colorStrength = Math.max(0, 1 - progress / 0.5);
+          const yBase = H * 0.5 + (i - THREADS / 2) * 5;
+          const amp1  = 55 + i * 4;
+          const amp2  = 25 + i * 2;
+          const freq1 = 0.55 + progress * 0.35;
+          const freq2 = 1.0  + progress * 0.25;
+          const phase = progress * Math.PI * 2.2;
+          ctx.beginPath();
+          for(let x = 0; x <= W; x += 4){
+            const xn   = x / W;
+            const wave = Math.sin(xn * Math.PI * freq1 + t + phase) * amp1 * Math.sin(xn * Math.PI)
+                       + Math.sin(xn * Math.PI * freq2 - t * 0.65 + phase) * amp2 * xn;
+            ctx.lineTo(x, yBase + wave);
+          }
+          const alpha = colorStrength > 0
+            ? 0.12 + colorStrength * 0.55
+            : 0.04 + (1 - progress) * 0.12;
+          const r = Math.round(COLOR[0] + (180 - COLOR[0]) * (1 - colorStrength));
+          const g = Math.round(COLOR[1] + (200 - COLOR[1]) * (1 - colorStrength));
+          const b = Math.round(COLOR[2] + (190 - COLOR[2]) * (1 - colorStrength));
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`;
+          ctx.lineWidth   = 0.6 + colorStrength * 1.6;
+          ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>

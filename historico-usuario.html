@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Meu Histórico · PESA Conecta</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; font-family: 'Mulish', sans-serif; background: #f4f6f8; color: #333; }
+.app { display: flex; height: 100vh; width: 100vw; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 68px; min-width: 68px; height: 100vh;
+  background: #fff; border-right: 1px solid #e0ece0;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: max(28px, env(safe-area-inset-top, 28px));
+  padding-bottom: 72px; flex-shrink: 0;
+}
+.sidebar-logo { width: 40px; height: 40px; border-radius: 50%; background: #2e7d32; overflow: hidden; margin-bottom: 18px; flex-shrink: 0; }
+.sidebar-logo img { width: 100%; height: 100%; object-fit: cover; }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 60px; padding: 9px 2px; border-radius: 10px; text-decoration: none; transition: background 0.15s; flex-shrink: 0; }
+.nav-item:hover  { background: #e8f5e9; }
+.nav-item.active { background: #e8f5e9; }
+.nav-item .menu-icon-img { width: 28px; height: 28px; object-fit: contain; }
+.nav-item span { font-size: 9px; font-family: 'Mulish', sans-serif; color: #5a7a5a; text-align: center; white-space: nowrap; line-height: 1; }
+.nav-item.active span { color: #2e7d32; font-weight: 700; }
+.nav-item.sair span { color: #c62828; }
+.nav-gap  { flex: 1; }
+.nav-line { width: 40px; height: 1px; background: #e0e0e0; margin: 6px 0; }
+
+/* ── MAIN ── */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* ── TOPBAR ── */
+.topbar {
+  height: auto; min-height: 56px; background: #fff; border-bottom: 1px solid #e0e8e0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: max(28px, env(safe-area-inset-top, 28px)) 14px 8px;
+  gap: 8px; flex-shrink: 0;
+}
+.tb-user { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+.tb-back { width: 34px; height: 34px; border-radius: 50%; background: #f0f4f0; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; flex-shrink: 0; border: none; cursor: pointer; font-family: inherit; }
+.tb-title { font-size: 16px; font-weight: 800; color: #1a2e1a; }
+.tb-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.pts-badge { background: #e8f5e9; border-radius: 100px; padding: 5px 11px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #2e7d32; white-space: nowrap; }
+
+/* ── SCROLL ── */
+.scroll { flex: 1; overflow-y: auto; padding: 20px 14px 60px; }
+.scroll::-webkit-scrollbar { width: 3px; }
+.scroll::-webkit-scrollbar-thumb { background: #c0d8c0; border-radius: 3px; }
+
+/* ── RESUMO HEADER ── */
+.resumo-header {
+  background: linear-gradient(135deg, #1a237e, #283593);
+  border-radius: 20px; padding: 20px 18px;
+  color: #fff; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.resumo-avatar { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.resumo-info { flex: 1; min-width: 0; }
+.resumo-nome { font-size: 16px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resumo-sub  { font-size: 11px; opacity: 0.8; }
+.resumo-stats { display: flex; gap: 10px; margin-top: 10px; }
+.resumo-stat { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 6px 10px; text-align: center; }
+.resumo-stat-num { font-size: 18px; font-weight: 900; line-height: 1; }
+.resumo-stat-label { font-size: 9px; opacity: 0.8; margin-top: 2px; }
+
+/* ── AVISO CACHE ── */
+.aviso-cache {
+  background: #fff8e1; border-radius: 12px; padding: 10px 14px;
+  font-size: 11px; color: #795548; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.aviso-cache.ok { background: #e8f5e9; color: #2e7d32; }
+
+/* ── LINHA DO TEMPO ── */
+.timeline-titulo { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #1a237e, #c8e6c9);
+  border-radius: 2px;
+}
+
+.tl-item { position: relative; margin-bottom: 16px; }
+.tl-dot {
+  position: absolute;
+  left: -23px; top: 12px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.tl-dot.entrada  { color: #1a237e; background: #1a237e; }
+.tl-dot.foto     { color: #2e7d32; background: #2e7d32; }
+.tl-dot.avaliado { color: #f9a825; background: #f9a825; }
+
+.tl-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.tl-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.tl-card-titulo { font-size: 13px; font-weight: 700; color: #1a2e1a; line-height: 1.3; }
+.tl-card-data   { font-size: 10px; color: #999; white-space: nowrap; flex-shrink: 0; }
+.tl-card-desc   { font-size: 12px; color: #666; line-height: 1.5; }
+.tl-card-badge  { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; background: #e8f5e9; color: #2e7d32; border-radius: 100px; padding: 3px 9px; font-size: 11px; font-weight: 700; }
+.tl-card-badge.azul    { background: #e8eaf6; color: #1a237e; }
+.tl-card-badge.amarelo { background: #fff8e1; color: #f57f17; }
+.tl-card-badge.cinza   { background: #f3f3f3; color: #888; }
+
+.tl-foto { margin-top: 10px; border-radius: 10px; overflow: hidden; max-height: 140px; }
+.tl-foto img { width: 100%; height: 140px; object-fit: cover; display: block; }
+
+/* ── VAZIO ── */
+.vazio-box { text-align: center; padding: 40px 20px; }
+.vazio-box .vazio-icon { font-size: 40px; margin-bottom: 10px; }
+.vazio-box p { font-size: 14px; color: #888; }
+
+/* ── MODAL LOGOUT ── */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; display: none; align-items: center; justify-content: center; }
+.modal-bg.on { display: flex; }
+.modal-box { background: #fff; border-radius: 18px; padding: 28px 24px; width: 280px; text-align: center; }
+.modal-box h3 { font-size: 17px; margin-bottom: 8px; font-weight: 700; }
+.modal-box p  { font-size: 13px; color: #5a7a5a; margin-bottom: 20px; }
+.modal-acts { display: flex; gap: 10px; }
+.btn-cancel { flex:1; padding:10px; border:1.5px solid #ccc; border-radius:100px; background:#fff; font-size:13px; font-weight:700; cursor:pointer; font-family:'Mulish',sans-serif; color:#333; }
+.btn-exit   { flex:1; padding:10px; border:none; border-radius:100px; background:#e53935; color:#fff; font-size:13px; font-weight:700; cursor:pointer; font-family:'Mulish',sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo"><img src="./img/central.jpg" alt="PESA"></div>
+    <a href="./home.html" class="nav-item">
+      <img src="./img/inicio.png" class="menu-icon-img" alt=""> <span>Início</span>
+    </a>
+    <a href="./ranking.html" class="nav-item">
+      <img src="./img/ranking.png" class="menu-icon-img" alt=""> <span>Ranking</span>
+    </a>
+    <a href="./extras.html" class="nav-item active">
+      <img src="./img/extras.png" class="menu-icon-img" alt=""> <span>Extras</span>
+    </a>
+    <a href="https://pesa.eco.br/timeline.html" class="nav-item">
+      <img src="./img/novidades.png" class="menu-icon-img" alt=""> <span>Novidades</span>
+    </a>
+    <a href="./contato.html" class="nav-item">
+      <img src="./img/contato.jpg" class="menu-icon-img" alt=""> <span>Contato</span>
+    </a>
+    <div class="nav-gap"></div>
+    <div class="nav-line"></div>
+    <a href="#" class="nav-item sair" onclick="abrirLogout(); return false;">
+      <img src="./img/logout.png" class="menu-icon-img" alt=""> <span>Sair</span>
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-user">
+        <button class="tb-back" onclick="history.back()">←</button>
+        <div class="tb-title">📜 Meu Histórico</div>
+      </div>
+      <div class="tb-right">
+        <div class="pts-badge">⭐ <span id="pts">0</span> <span style="font-size:10px;font-weight:400;color:#5a7a5a">pts</span></div>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll-area">
+
+      <!-- RESUMO -->
+      <div class="resumo-header" id="resumo-header" style="display:none">
+        <div class="resumo-avatar" id="resumo-avatar">?</div>
+        <div class="resumo-info">
+          <div class="resumo-nome" id="resumo-nome">...</div>
+          <div class="resumo-sub" id="resumo-sub">Carregando...</div>
+          <div class="resumo-stats">
+            <div class="resumo-stat">
+              <div class="resumo-stat-num" id="stat-fotos">0</div>
+              <div class="resumo-stat-label">Fotos</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat-num" id="stat-pts">0</div>
+              <div class="resumo-stat-label">Pontos</div>
+            </div>
+            <div class="resumo-stat">
+              <div class="resumo-stat-num" id="stat-pendentes">0</div>
+              <div class="resumo-stat-label">Pendentes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVISO -->
+      <div id="aviso-sync" style="display:none" class="aviso-cache">
+        <span>🔄</span><span id="aviso-texto">Verificando atualizações...</span>
+      </div>
+
+      <!-- TIMELINE -->
+      <div id="timeline-area" style="display:none">
+        <div class="timeline-titulo">Suas fotos enviadas</div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOGOUT -->
+<div class="modal-bg" id="modal-logout">
+  <div class="modal-box">
+    <h3>Deseja sair?</h3>
+    <p>Você será desconectado do aplicativo.</p>
+    <div class="modal-acts">
+      <button class="btn-cancel" onclick="fecharLogout()">Cancelar</button>
+      <button class="btn-exit"   onclick="confirmarLogout()">Sair</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="./js/firebase-config.js"></script>
+<script>
+
+// ── MODAL LOGOUT ──
+function abrirLogout()     { document.getElementById('modal-logout').classList.add('on'); }
+function fecharLogout()    { document.getElementById('modal-logout').classList.remove('on'); }
+function confirmarLogout() { auth.signOut().then(function() { location.href = './login.html'; }); }
+document.getElementById('modal-logout').addEventListener('click', function(e) { if (e.target === this) fecharLogout(); });
+
+// ── CACHE — mesmas chaves do acao.html ──
+function CACHE_KEY_REG(uid) { return 'pesa_registros_' + uid; }
+function CACHE_KEY_TS(uid)  { return 'pesa_cache_ts_' + uid; }
+
+function cacheLerRegistros(uid) {
+  try { return JSON.parse(localStorage.getItem(CACHE_KEY_REG(uid)) || '[]'); }
+  catch(e) { return []; }
+}
+function cacheSalvarRegistros(uid, arr) {
+  try {
+    localStorage.setItem(CACHE_KEY_REG(uid), JSON.stringify(arr));
+    localStorage.setItem(CACHE_KEY_TS(uid), String(Date.now()));
+  } catch(e) {}
+}
+
+// ── UTILS ──
+function formatarData(dataStr) {
+  if (!dataStr || dataStr === '—') return '—';
+  try {
+    return new Date(dataStr + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch(e) { return dataStr; }
+}
+
+// ── RENDERIZAR ITEM DA TIMELINE ──
+function renderItem(r) {
+  var avaliado = r.status === 'avaliado';
+  var html = '<div class="tl-item">';
+  html += '<div class="tl-dot ' + (avaliado ? 'avaliado' : 'foto') + '"></div>';
+  html += '<div class="tl-card">';
+  html += '<div class="tl-card-header">';
+  html += '<div class="tl-card-titulo">' + (avaliado ? '✅ Foto avaliada' : '📸 Foto enviada') + '</div>';
+  html += '<div class="tl-card-data">' + formatarData(r._dataStr) + '</div>';
+  html += '</div>';
+  if (r.desafio) {
+    html += '<div class="tl-card-desc">Desafio: <strong>' + r.desafio + '</strong></div>';
+  }
+  if (r.comentario) {
+    html += '<div class="tl-card-desc" style="margin-top:4px;font-style:italic">"' + r.comentario + '"</div>';
+  }
+  if (avaliado && r.pontos) {
+    html += '<span class="tl-card-badge amarelo">🏆 +' + (parseFloat(r.pontos) % 1 === 0 ? parseInt(r.pontos) : parseFloat(r.pontos).toFixed(1)) + ' pts</span>';
+  } else {
+    html += '<span class="tl-card-badge cinza">⏳ Aguardando avaliação</span>';
+  }
+  if (r.foto) {
+    html += '<div class="tl-foto"><img src="' + r.foto + '" alt="Foto enviada" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>';
+  }
+  html += '</div></div>';
+  return html;
+}
+
+// ── RENDERIZAR HISTÓRICO DO CACHE ──
+function renderizarHistorico(uid, registros) {
+  // Ordena do mais recente para o mais antigo
+  var ordenados = registros.slice().sort(function(a, b) {
+    return (b._dataStr || '').localeCompare(a._dataStr || '');
+  });
+
+  var totalPts = registros
+    .filter(function(r) { return r.status === 'avaliado'; })
+    .reduce(function(s, r) { return s + (parseFloat(r.pontos) || 0); }, 0);
+
+  var pendentes = registros.filter(function(r) { return r.status !== 'avaliado'; }).length;
+
+  document.getElementById('stat-fotos').textContent = registros.length;
+  document.getElementById('stat-pts').textContent   = totalPts % 1 === 0 ? totalPts : totalPts.toFixed(1);
+  document.getElementById('stat-pendentes').textContent = pendentes;
+  document.getElementById('pts').textContent        = totalPts % 1 === 0 ? totalPts : totalPts.toFixed(1);
+
+  var tlEl = document.getElementById('timeline');
+  if (ordenados.length === 0) {
+    tlEl.innerHTML = '<div class="vazio-box"><div class="vazio-icon">🌱</div><p>Nenhuma foto enviada ainda.<br>Participe de um desafio!</p></div>';
+  } else {
+    tlEl.innerHTML = ordenados.map(renderItem).join('');
+  }
+
+  document.getElementById('resumo-header').style.display = 'flex';
+  document.getElementById('timeline-area').style.display = 'block';
+}
+
+// ── SINCRONIZAR PENDENTES COM FIRESTORE ──
+// Faz UMA consulta só pelos pendentes — zero leituras se não há pendentes
+function sincronizarPendentes(uid, registros) {
+  var pendentes = registros.filter(function(r) { return r.status === 'pendente' && r._firestoreId; });
+
+  if (pendentes.length === 0) {
+    // Nada a sincronizar
+    mostrarAviso('✅ Histórico atualizado.', true);
+    setTimeout(function() { document.getElementById('aviso-sync').style.display = 'none'; }, 2000);
+    return;
+  }
+
+  mostrarAviso('🔄 Verificando ' + pendentes.length + ' foto(s) pendente(s)...', false);
+
+  // Busca apenas os docs que ainda são pendentes no cache
+  // Usa uma única consulta com os IDs — sem varrer toda a coleção
+  var ids = pendentes.map(function(r) { return r._firestoreId; });
+
+  // Firestore 'in' suporta até 30 itens por vez
+  var batches = [];
+  for (var i = 0; i < ids.length; i += 30) {
+    batches.push(ids.slice(i, i + 30));
+  }
+
+  var promises = batches.map(function(batch) {
+    return db.collection('registros').where(firebase.firestore.FieldPath.documentId(), 'in', batch).get();
+  });
+
+  Promise.all(promises).then(function(snapshots) {
+    var atualizados = {};
+    snapshots.forEach(function(snap) {
+      snap.docs.forEach(function(d) {
+        atualizados[d.id] = d.data();
+      });
+    });
+
+    var houveMudanca = false;
+    var novoArr = registros.map(function(r) {
+      if (r._firestoreId && atualizados[r._firestoreId]) {
+        var novo = atualizados[r._firestoreId];
+        if (novo.status === 'avaliado' && r.status !== 'avaliado') {
+          houveMudanca = true;
+          return Object.assign({}, r, { status: 'avaliado', pontos: novo.pontos || 0 });
+        }
+      }
+      return r;
+    });
+
+    if (houveMudanca) {
+      cacheSalvarRegistros(uid, novoArr);
+      renderizarHistorico(uid, novoArr);
+      mostrarAviso('🎉 Novas avaliações disponíveis!', true);
+    } else {
+      mostrarAviso('✅ Tudo atualizado.', true);
+    }
+    setTimeout(function() { document.getElementById('aviso-sync').style.display = 'none'; }, 2500);
+
+  }).catch(function(err) {
+    console.error('Erro ao sincronizar:', err);
+    document.getElementById('aviso-sync').style.display = 'none';
+  });
+}
+
+function mostrarAviso(texto, ok) {
+  var el = document.getElementById('aviso-sync');
+  el.style.display = 'flex';
+  el.className = 'aviso-cache' + (ok ? ' ok' : '');
+  document.getElementById('aviso-texto').textContent = texto;
+}
+
+// ── AUTH ──
+auth.onAuthStateChanged(function(user) {
+  if (!user) { location.href = './login.html'; return; }
+
+  db.collection('usuarios').doc(user.uid).get().then(function(doc) {
+    if (!doc.exists) { auth.signOut(); location.href = './login.html'; return; }
+    var d = doc.data();
+    if (d.role === 'inativo') { auth.signOut(); location.href = './login.html'; return; }
+    if (d.role === 'admin')   { location.href = './painel.html'; return; }
+
+    var nome = d.nome || user.email.split('@')[0];
+    document.getElementById('resumo-nome').textContent = nome;
+    document.getElementById('resumo-avatar').textContent = nome.charAt(0).toUpperCase();
+
+    var desde = d.createdAt
+      ? new Date(d.createdAt.seconds * 1000).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
+      : 'data desconhecida';
+    document.getElementById('resumo-sub').textContent = 'Membro desde ' + desde;
+
+    // ── 1. Lê cache local — instantâneo, zero Firestore ──
+    var registros = cacheLerRegistros(user.uid);
+
+    if (registros.length === 0) {
+      // Primeira vez neste dispositivo — precisa buscar no Firestore
+      mostrarAviso('🔄 Carregando seu histórico...', false);
+      db.collection('registros').where('uid', '==', user.uid).get().then(function(snap) {
+        var arr = snap.docs.map(function(docSnap) {
+          var r = docSnap.data();
+          var dataStr = '';
+          if (r.data && r.data.seconds) {
+            var dt = new Date(r.data.seconds * 1000);
+            dataStr = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+          }
+          return {
+            _firestoreId: docSnap.id,
+            _dataStr:     dataStr,
+            uid:          r.uid,
+            desafio:      r.desafio || '',
+            foto:         r.foto || null,
+            comentario:   r.comentario || '',
+            status:       r.status || 'pendente',
+            pontos:       r.pontos || 0
+          };
+        });
+        cacheSalvarRegistros(user.uid, arr);
+        renderizarHistorico(user.uid, arr);
+        document.getElementById('aviso-sync').style.display = 'none';
+      }).catch(function(err) {
+        console.error(err);
+        mostrarAviso('Erro ao carregar. Tente novamente.', false);
+      });
+    } else {
+      // ── 2. Renderiza do cache — imediato ──
+      renderizarHistorico(user.uid, registros);
+      // ── 3. Sincroniza apenas pendentes em background ──
+      sincronizarPendentes(user.uid, registros);
+    }
+  });
+});
+</script>
+<script src="./js/register-sw.js"></script>
+</body>
+</html>

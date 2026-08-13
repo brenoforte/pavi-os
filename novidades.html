@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVI OS • Novidades</title>
+  <link rel="icon" href="img/fsl.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --green-dark:   #0F4D35;
+      --green-mid:    #1D9E75;
+      --green-light:  #5DCAA5;
+      --green-tint:   #E1F5EE;
+      --green-tint2:  #9FE1CB;
+      --surface:      #ffffff;
+      --bg:           #f4f7f5;
+      --border:       #e2ebe6;
+      --border-hover: #b6d9c8;
+      --text-primary: #0a1f15;
+      --text-secondary:#4a6657;
+      --text-muted:   #8aa898;
+      --red:          #ef4444;
+      --shadow-sm:    0 1px 3px rgba(15,77,53,0.06);
+      --shadow-md:    0 4px 16px rgba(15,77,53,0.08);
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    14px;
+    }
+
+    body {
+      font-family: 'Ubuntu', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+
+      background-image:
+        linear-gradient(rgba(244,247,245,0.88), rgba(244,247,245,0.5)),
+        url('img/foto.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    input, textarea, select, button { font-family: 'Ubuntu', sans-serif; }
+    h1, h2, h3, h4, h5 { letter-spacing: -0.4px; color: var(--text-primary); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      width: 100%;
+      height: 64px;
+      background: var(--surface);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-button {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .back-button:hover {
+      background: var(--green-tint);
+      border-color: var(--border-hover);
+    }
+
+    .back-button img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .logo-img-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .logo-text-block { display: flex; flex-direction: column; }
+    .logo-text-block strong { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+    .logo-text-block span { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .divider-v { width: 0.5px; height: 24px; background: var(--border); margin: 0 4px; }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-chip-info { display: flex; flex-direction: column; }
+    .user-chip-info strong { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .user-chip-info span { font-size: 10px; color: var(--text-muted); }
+
+    .logout-btn {
+      height: 32px;
+      padding: 0 14px;
+      border: 0.5px solid #fecaca;
+      border-radius: var(--radius-sm);
+      background: #fff5f5;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      margin-left: 4px;
+    }
+
+    .logout-btn:hover { background: #fee2e2; border-color: #fca5a5; }
+
+    /* ── CONTAINER ── */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: auto;
+      padding: 40px 32px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero { margin-bottom: 36px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-eyebrow a { color: var(--text-muted); transition: color 0.15s; }
+    .hero-eyebrow a:hover { color: var(--green-mid); }
+    .hero-eyebrow .sep { margin: 0 4px; }
+
+    .hero h1 { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .update-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .update-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--green-mid);
+    }
+
+    .update-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      border: 0.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .update-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .update-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .tag-novo      { background: var(--green-tint); color: var(--green-dark); border: 0.5px solid var(--green-tint2); }
+    .tag-melhoria  { background: #eff6ff; color: #1d4ed8; border: 0.5px solid #bfdbfe; }
+    .tag-design    { background: #f1f5f9; color: #334155; border: 0.5px solid #cbd5e1; }
+    .tag-correcao  { background: #fef2f2; color: var(--red); border: 0.5px solid #fecaca; }
+
+    .update-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .update-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .topbar { height: auto; padding: 16px 20px; flex-direction: column; gap: 14px; }
+      .topbar-right { width: 100%; justify-content: flex-end; }
+      .container { padding: 24px 20px 60px; }
+      .hero h1 { font-size: 22px; }
+    }
+
+    /* ── BOTÃO FLUTUANTE DE ATENDIMENTO ── */
+    .floating-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 998;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .floating-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15,77,53,0.16);
+    }
+
+    .floating-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .floating-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+      <div class="logo-img-wrap">
+        <img src="img/logo.jpg" alt="Logo PAVI">
+      </div>
+      <div class="logo-text-block">
+        <strong>PAVI OS</strong>
+        <span>Novidades</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="divider-v"></div>
+      <div class="user-chip">
+        <div class="avatar" id="userAvatar">U</div>
+        <div class="user-chip-info">
+          <strong id="userName">Usuário</strong>
+          <span id="userRole">Perfil</span>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <a href="painel.html">Painel</a>
+        <span class="sep">›</span>
+        <span>Novidades</span>
+      </div>
+      <h1>Novidades</h1>
+      <p>Acompanhe as últimas atualizações, melhorias e correções do PAVI OS.</p>
+    </section>
+
+    <div class="timeline">
+
+      <div class="update-item">
+        <div class="update-card">
+          <div class="update-top">
+            <span class="tag tag-novo">Novo</span>
+            <span class="update-date">Julho de 2026</span>
+          </div>
+          <h2>Nova seção de Informações e Denúncias</h2>
+          <p>
+            Novo espaço dedicado ao registro de informações e denúncias,
+            facilitando o encaminhamento de solicitações que não se
+            encaixam no fluxo padrão de ordens de serviço.
+          </p>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-card">
+          <div class="update-top">
+            <span class="tag tag-novo">Novo</span>
+            <span class="update-date">Julho de 2026</span>
+          </div>
+          <h2>Central de notificações no painel</h2>
+          <p>
+            O ícone de notificações no painel principal agora abre um
+            atalho rápido para as seções de Novidades e Notificações,
+            disponível para todos os perfis de usuário.
+          </p>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-card">
+          <div class="update-top">
+            <span class="tag tag-melhoria">Melhoria</span>
+            <span class="update-date">Julho de 2026</span>
+          </div>
+          <h2>Paginação na Gestão de O.S</h2>
+          <p>
+            As listagens de ordens de serviço agora são exibidas em
+            páginas de 10 itens, deixando a navegação mais ágil e o
+            sistema mais leve em bases com muitas O.S cadastradas.
+          </p>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-card">
+          <div class="update-top">
+            <span class="tag tag-design">Design</span>
+            <span class="update-date">Julho de 2026</span>
+          </div>
+          <h2>Visual mais limpo e moderno</h2>
+          <p>
+            Tela de login redesenhada com uma identidade mais sóbria e
+            corporativa, painel principal com novo fundo, e a fonte do
+            sistema atualizada para Ubuntu em todas as telas.
+          </p>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-card">
+          <div class="update-top">
+            <span class="tag tag-correcao">Correção</span>
+            <span class="update-date">Julho de 2026</span>
+          </div>
+          <h2>Correção de instabilidade no login</h2>
+          <p>
+            Corrigido um problema em que o usuário era redirecionado de
+            volta para a tela de login imediatamente após autenticar,
+            precisando entrar duas vezes para acessar o sistema.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <a href="atendimento.html" class="floating-btn" title="Fale com a gente">
+    <img src="img/fale.gif" alt="Atendimento">
+  </a>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+
+  <script>
+    const nameEl = document.getElementById("userName");
+    const avatarEl = document.getElementById("userAvatar");
+    if (nameEl && avatarEl) {
+      const obs = new MutationObserver(() => {
+        const name = nameEl.textContent.trim();
+        if (name && name !== "Usuário") {
+          avatarEl.textContent = name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+        }
+      });
+      obs.observe(nameEl, { childList: true, subtree: true });
+    }
+  </script>
+
+</body>
+</html>

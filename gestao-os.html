@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAVI OS • Gestão de O.S</title>
+    <link rel="icon" href="img/fsl.jpg">
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    input,
+    select,
+    button,
+    textarea{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3,h4,h5{
+      letter-spacing:-0.4px;
+      color:#001e3d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%;
+      height:70px;
+
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 32px;
+
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .topbar-left{
+      display:flex;
+      align-items:center;
+    }
+
+    .back-button{
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      transition:0.2s;
+      margin-right:18px;
+    }
+
+    .back-button:hover{
+      background:#e2e8f0;
+      transform:translateY(-1px);
+    }
+
+    .back-button img{
+      width:18px;
+      height:18px;
+      object-fit:contain;
+    }
+
+    /* =========================================================
+       LOGO AREA
+    ========================================================= */
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+.logo{
+  width:40px;
+  height:40px;
+
+  border-radius:8px;
+
+  overflow:hidden;
+
+  background:transparent;
+
+  border:none;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-img{
+  width:102%;
+  height:102%;
+
+  object-fit:contain;
+}
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo-text strong{
+      font-size:16px;
+      font-weight:700;
+      color:#001e3d;
+      line-height:1;
+    }
+
+    .logo-text span{
+      font-size:11px;
+      color:#64748b;
+      margin-top:4px;
+    }
+
+    /* =========================================================
+       USER
+    ========================================================= */
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+
+
+    /* =========================================================
+   LOGOUT
+========================================================= */
+
+.logout-btn{
+
+  height:38px;
+
+  padding:0 16px;
+
+  border:none;
+
+  border-radius:8px;
+
+  background:#ef4444;
+
+  color:#fff;
+
+  font-size:13px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.2s;
+
+  margin-right:10px;
+
+}
+
+.logout-btn:hover{
+
+  background:#dc2626;
+
+}
+
+    .avatar{
+      width:38px;
+      height:38px;
+
+      border-radius:50%;
+      background:#e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-weight:700;
+      color:#475569;
+      font-size:13px;
+    }
+
+    .user-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .user-info strong{
+      font-size:13px;
+      font-weight:700;
+      color:#001e3d;
+    }
+
+    .user-info span{
+      font-size:11px;
+      color:#64748b;
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%;
+      max-width:1400px;
+      margin:auto;
+      padding:40px 32px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+      margin-bottom:30px;
+    }
+
+    .breadcrumb{
+      font-size:12px;
+      font-weight:600;
+      color:#64748b;
+      margin-bottom:10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero h1{
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:14px;
+      line-height:1.6;
+      color:#64748b;
+    }
+
+    .new-btn{
+      height:40px;
+      border:none;
+      padding:0 22px;
+      border-radius:6px;
+      background:#004b3a;
+      color:#fff;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .new-btn:hover{
+      background:#00382b;
+      transform:translateY(-1px);
+    }
+
+    /* =========================================================
+       FILTERS
+    ========================================================= */
+
+    .filters{
+      background:#ffffff;
+      border-radius:12px;
+      padding:20px;
+      border:1px solid #e2e8f0;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+
+      margin-bottom:24px;
+    }
+
+    .filters input,
+    .filters select{
+      height:40px;
+      border:1px solid #cbd5e1;
+      border-radius:6px;
+      padding:0 14px;
+      font-size:13px;
+      background:#fff;
+      outline:none;
+      transition:0.15s ease-in-out;
+      color:#0f172a;
+    }
+
+    .filters input{
+      flex:1;
+      min-width:260px;
+    }
+
+    .filters select{
+      min-width:160px;
+    }
+
+    .filters input:focus,
+    .filters select:focus{
+      border-color:#004b3a;
+
+      box-shadow:
+      0 0 0 3px rgba(0, 75, 58, 0.1);
+    }
+
+    /* =========================================================
+       TABLE CARD
+    ========================================================= */
+
+    .table-card{
+      background:#ffffff;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid #e2e8f0;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .table-header{
+      padding:20px 24px;
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    .table-header h2{
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .table-header span{
+      font-size:13px;
+      color:#64748b;
+    }
+
+    /* =========================================================
+       TABLE
+    ========================================================= */
+
+    .table-wrapper{
+      width:100%;
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1100px;
+    }
+
+    thead{
+      background:#f8fafc;
+    }
+
+    th{
+      text-align:left;
+      padding:14px 20px;
+
+      font-size:11px;
+      font-weight:700;
+
+      color:#64748b;
+
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    td{
+      padding:16px 20px;
+
+      border-bottom:1px solid #f1f5f9;
+
+      font-size:13px;
+      color:#334155;
+    }
+
+    tbody tr{
+      transition:0.15s;
+    }
+
+    tbody tr:hover{
+      background:#f8fafc;
+    }
+
+    tbody tr:last-child td{
+      border-bottom:none;
+    }
+
+    /* =========================================================
+       STATUS
+    ========================================================= */
+
+    .status{
+      padding:5px 10px;
+
+      border-radius:4px;
+
+      font-size:11px;
+      font-weight:600;
+
+      display:inline-flex;
+      align-items:center;
+    }
+
+    .aberta{
+      background:#eff6ff;
+      color:#1d4ed8;
+      border:1px solid #bfdbfe;
+    }
+
+    .concluida{
+      background:#f0fdf4;
+      color:#16a34a;
+      border:1px solid #bbf7d0;
+    }
+
+    .cancelada{
+      background:#fef2f2;
+      color:#dc2626;
+      border:1px solid #fecaca;
+    }
+
+    /* =========================================================
+       BOTÃO VISUALIZAR
+    ========================================================= */
+
+    .view-btn{
+      height:32px;
+
+      border:1px solid #cbd5e1;
+
+      padding:0 14px;
+
+      border-radius:6px;
+
+      background:#ffffff;
+
+      color:#334155;
+
+      font-size:12px;
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.15s;
+
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .view-btn:hover{
+      background:#f1f5f9;
+      color:#0f172a;
+      border-color:#94a3b8;
+    }
+
+    /* =========================================================
+       PAGINAÇÃO
+    ========================================================= */
+
+    .pagination{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+
+      padding:18px 24px;
+
+      border-top:1px solid #e2e8f0;
+    }
+
+    .page-btn{
+      height:34px;
+
+      border:1px solid #cbd5e1;
+
+      padding:0 16px;
+
+      border-radius:6px;
+
+      background:#ffffff;
+
+      color:#334155;
+
+      font-size:12px;
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.15s;
+    }
+
+    .page-btn:hover:not(:disabled){
+      background:#f1f5f9;
+      color:#0f172a;
+      border-color:#94a3b8;
+    }
+
+    .page-btn:disabled{
+      opacity:0.5;
+      cursor:not-allowed;
+    }
+
+    .page-info{
+      font-size:12px;
+      font-weight:600;
+      color:#64748b;
+    }
+
+    /* =========================================================
+       MODAL LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.96);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.3s;
+    }
+
+    .loading-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .loading-overlay img{
+      width:180px;
+      max-width:80vw;
+
+      object-fit:contain;
+    }
+
+    .loading-text{
+      margin-top:18px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:#334155;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:900px){
+
+      .topbar{
+        padding:0 20px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:24px;
+      }
+
+      .filters{
+        padding:16px;
+        gap:10px;
+      }
+
+      .filters input,
+      .filters select{
+        width:100%;
+      }
+
+      .table-header{
+        padding:16px;
+      }
+
+      .back-button{
+        width:36px;
+        height:36px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+
+      <div class="logo-area">
+
+        <div class="logo">
+
+  <img
+    src="img/logo.jpg"
+    alt="Logo PAVI"
+    class="logo-img"
+  >
+
+</div>
+
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Gestão Operacional</span>
+        </div>
+
+      </div>
+
+    </div>
+
+ 
+    
+<div class="user-box">
+
+  <!-- LOGOUT -->
+
+  <button
+    id="logoutBtn"
+    class="logout-btn"
+  >
+
+    Sair
+
+  </button>
+
+  <!-- AVATAR -->
+
+ 
+
+  <!-- USER -->
+
+  <div class="user-info">
+
+    <strong id="userName">
+  Usuário
+</strong>
+
+<span id="userRole">
+  Perfil
+</span>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">
+        Painel › O.S › Gestão O.S
+      </div>
+
+      <div class="hero-top">
+
+        <div>
+
+          <h1>
+            Gestão de O.S
+          </h1>
+
+          <p>
+            Controle operacional das ordens de serviço
+            e acompanhamento das solicitações.
+          </p>
+
+        </div>
+
+        <a href="nova-os.html">
+
+          <button class="new-btn">
+            + Nova O.S
+          </button>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="filters">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar por O.S, nome, endereço ou bairro..."
+      >
+
+      <select id="statusFilter">
+        <option value="">Status</option>
+        <option value="aberta">Aberta</option>
+        <option value="concluida">Concluída</option>
+        <option value="cancelada">Cancelada</option>
+      </select>
+
+      <select id="materialFilter">
+        <option value="">Material</option>
+        <option value="entulho">Entulho</option>
+        <option value="madeira">Madeira</option>
+        <option value="galhos">Galhos</option>
+        <option value="reciclavel">Reciclável</option>
+        <option value="outros">Outros</option>
+      </select>
+
+    </section>
+
+    <section class="table-card">
+
+      <div class="table-header">
+
+        <div>
+
+          <h2>
+            Ordens de Serviço
+          </h2>
+
+          <span id="totalOS">
+            0 ordens cadastradas
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>O.S</th>
+              <th>Data</th>
+              <th>Requisitante</th>
+              <th>Endereço</th>
+              <th>Bairro</th>
+              <th>Telefone</th>
+              <th>Material</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="osTableBody">
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div
+        class="pagination"
+        id="paginationContainer"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+      Carregando ordens...
+    </div>
+
+  </div>
+
+<!-- AUTH -->
+
+<script
+  type="module"
+  src="js/auth-guard.js">
+</script>
+
+<!-- LOGOUT -->
+
+<script
+  type="module"
+  src="js/logout.js">
+</script>
+
+<script
+  type="module"
+  src="js/user-ui.js">
+</script>
+
+<script
+  type="module"
+  src="js/gestao-os.js">
+</script>
+</body>
+</html>

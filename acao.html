@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Enviar Foto · PESA Conecta</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; font-family: 'Mulish', sans-serif; background: #f4f6f8; color: #333; }
+.app { display: flex; height: 100vh; width: 100vw; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 68px; min-width: 68px; height: 100vh;
+  background: #fff; border-right: 1px solid #e0ece0;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: max(28px, env(safe-area-inset-top, 28px));
+  padding-bottom: 72px; flex-shrink: 0;
+}
+.sidebar-logo { width: 40px; height: 40px; border-radius: 50%; background: #2e7d32; overflow: hidden; margin-bottom: 18px; flex-shrink: 0; }
+.sidebar-logo img { width: 100%; height: 100%; object-fit: cover; }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 60px; padding: 9px 2px; border-radius: 10px; text-decoration: none; transition: background 0.15s; flex-shrink: 0; }
+.nav-item:hover  { background: #e8f5e9; }
+.nav-item.active { background: #e8f5e9; }
+.nav-item .menu-icon-img { width: 28px; height: 28px; object-fit: contain; }
+.nav-item span { font-size: 9px; font-family: 'Mulish', sans-serif; color: #5a7a5a; text-align: center; white-space: nowrap; line-height: 1; }
+.nav-item.active span { color: #2e7d32; font-weight: 700; }
+.nav-item.sair span { color: #c62828; }
+.nav-gap  { flex: 1; }
+.nav-line { width: 40px; height: 1px; background: #e0e0e0; margin: 6px 0; }
+
+/* ── MAIN ── */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* ── TOPBAR ── */
+.topbar {
+  height: auto; min-height: 56px; background: #fff; border-bottom: 1px solid #e0e8e0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: max(28px, env(safe-area-inset-top, 28px)) 14px 8px;
+  gap: 8px; flex-shrink: 0;
+}
+.tb-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.btn-voltar {
+  display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  background: #f0f4f0; border: none; border-radius: 10px;
+  padding: 6px 12px; font-size: 13px; font-weight: 700;
+  color: #2e7d32; cursor: pointer; font-family: 'Mulish', sans-serif;
+  text-decoration: none;
+}
+.tb-titulo { font-size: 15px; font-weight: 800; color: #1a2e1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.pts-badge { background: #e8f5e9; border-radius: 100px; padding: 5px 11px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #2e7d32; white-space: nowrap; }
+
+/* ── SCROLL ── */
+.scroll { flex: 1; overflow-y: auto; padding: 0 0 60px; }
+.scroll::-webkit-scrollbar { width: 3px; }
+.scroll::-webkit-scrollbar-thumb { background: #c0d8c0; border-radius: 3px; }
+
+/* ── FOTO DO DESAFIO ── */
+.desafio-hero {
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  background: #e8f5e9;
+}
+.desafio-hero-placeholder {
+  width: 100%; min-height: 160px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+}
+.skel-hero { width: 100%; height: 200px; background: #ddeedd; animation: pulse 1.3s infinite; }
+
+/* ── CONTEÚDO ABAIXO DA FOTO ── */
+.conteudo { padding: 14px 14px 0; }
+
+/* ── BADGE RECORRENTE ── */
+.badge-recorrente {
+  display: inline-block; background: #e8f5e9; color: #2e7d32;
+  font-size: 11px; font-weight: 700; padding: 4px 12px;
+  border-radius: 100px; margin-bottom: 12px;
+}
+
+/* ── ORIENTAÇÕES ── */
+.orientacoes-card {
+  background: #e8f5e9; border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 16px;
+  border-left: 4px solid #2e7d32;
+}
+.orientacoes-titulo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #2e7d32; margin-bottom: 6px; }
+.orientacoes-texto  { font-size: 13px; color: #2e2e2e; line-height: 1.6; white-space: pre-line; }
+.skel-orientacoes { background: #ddeedd; border-radius: 14px; height: 72px; margin-bottom: 16px; animation: pulse 1.3s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.45} }
+
+/* ── BOTÃO FOTO ── */
+.btn-foto {
+  width: 100%; background: #2e7d32; color: #fff;
+  padding: 16px 20px; border-radius: 14px;
+  font-weight: 800; font-size: 16px; border: none;
+  cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  font-family: 'Mulish', sans-serif; transition: .15s;
+  margin-bottom: 14px;
+}
+.btn-foto:active { transform: scale(0.98); }
+
+/* ── STATUS ── */
+.status-enviado { margin-top: 12px; font-size: 13px; color: #2e7d32; font-weight: 700; text-align: center; margin-bottom: 14px; }
+
+/* ── PREVIEW ── */
+#areaPreview { display: none; margin-bottom: 14px; }
+#imgPreview  { width: 100%; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); margin-bottom: 14px; display: block; }
+
+.comentario-wrap  { margin-bottom: 14px; }
+.comentario-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 6px; display: block; }
+.comentario-input {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid #e0e0e0; border-radius: 12px;
+  font-size: 14px; font-family: 'Mulish', sans-serif;
+  resize: none; outline: none; color: #333;
+  line-height: 1.5; transition: border-color 0.2s;
+}
+.comentario-input:focus { border-color: #2e7d32; }
+
+.preview-acoes { display: flex; gap: 10px; }
+.btn-refazer {
+  flex: 1; background: #fff; color: #c62828;
+  border: 2px solid #c62828; padding: 13px;
+  border-radius: 14px; font-weight: 700; font-size: 14px;
+  cursor: pointer; font-family: 'Mulish', sans-serif;
+}
+.btn-confirmar {
+  flex: 2; background: #1565c0; color: #fff; border: none;
+  padding: 13px; border-radius: 14px; font-weight: 700;
+  font-size: 14px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  font-family: 'Mulish', sans-serif;
+}
+.btn-confirmar:disabled, .btn-refazer:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── MODAIS ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 999; align-items: center; justify-content: center; }
+.modal-overlay.visible { display: flex; }
+.modal-card { background: #fff; border-radius: 20px; padding: 32px 24px; text-align: center; width: 88%; max-width: 310px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); animation: popIn 0.3s ease; }
+@keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-card img { width: 80px; height: 80px; margin-bottom: 14px; }
+.modal-card h3  { font-size: 17px; font-weight: 800; color: #2e7d32; margin-bottom: 8px; }
+.modal-card p   { font-size: 13px; color: #666; margin-bottom: 20px; line-height: 1.5; }
+.btn-modal-ok { background: #2e7d32; color: #fff; border: none; padding: 13px 32px; border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; font-family: 'Mulish', sans-serif; }
+
+/* ── MODAL LOGOUT ── */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; display: none; align-items: center; justify-content: center; }
+.modal-bg.on { display: flex; }
+.modal-box { background: #fff; border-radius: 18px; padding: 28px 24px; width: 280px; text-align: center; }
+.modal-box h3 { font-size: 17px; margin-bottom: 8px; font-weight: 700; }
+.modal-box p  { font-size: 13px; color: #5a7a5a; margin-bottom: 20px; }
+.modal-acts { display: flex; gap: 10px; }
+.btn-cancel { flex:1; padding:10px; border:1.5px solid #ccc; border-radius:100px; background:#fff; font-size:13px; font-weight:700; cursor:pointer; font-family:'Mulish',sans-serif; color:#333; }
+.btn-exit   { flex:1; padding:10px; border:none; border-radius:100px; background:#e53935; color:#fff; font-size:13px; font-weight:700; cursor:pointer; font-family:'Mulish',sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo"><img src="./img/central.jpg" alt="PESA"></div>
+    <a href="./home.html" class="nav-item active">
+      <img src="./img/inicio.png" class="menu-icon-img" alt=""> <span>Início</span>
+    </a>
+    <a href="./ranking.html" class="nav-item">
+      <img src="./img/ranking.png" class="menu-icon-img" alt=""> <span>Ranking</span>
+    </a>
+    <a href="./extras.html" class="nav-item">
+      <img src="./img/extras.png" class="menu-icon-img" alt=""> <span>Extras</span>
+    </a>
+    <a href="https://pesa.eco.br/timeline.html" class="nav-item">
+      <img src="./img/novidades.png" class="menu-icon-img" alt=""> <span>Novidades</span>
+    </a>
+    <a href="./contato.html" class="nav-item">
+      <img src="./img/contato.jpg" class="menu-icon-img" alt=""> <span>Contato</span>
+    </a>
+    <div class="nav-gap"></div>
+    <div class="nav-line"></div>
+    <a href="#" class="nav-item sair" onclick="abrirLogout(); return false;">
+      <img src="./img/logout.png" class="menu-icon-img" alt=""> <span>Sair</span>
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="tb-left">
+        <a href="./home.html" class="btn-voltar">← Voltar</a>
+        <div class="tb-titulo" id="tituloDesafio">Desafio</div>
+      </div>
+      <div class="tb-right">
+        <div class="pts-badge">⭐ <span id="pts">0</span> <span style="font-size:10px;font-weight:400;color:#5a7a5a">pts</span></div>
+      </div>
+    </header>
+
+    <div class="scroll">
+
+      <!-- FOTO DO DESAFIO -->
+      <div id="heroWrap">
+        <div class="skel-hero"></div>
+      </div>
+
+      <div class="conteudo">
+
+        <!-- ORIENTAÇÕES + BADGE -->
+        <div id="orientacoesWrap">
+          <div class="skel-orientacoes"></div>
+        </div>
+
+        <!-- BOTÃO FOTO -->
+        <button id="btnFoto" class="btn-foto" onclick="abrirCamera()">
+          📷 Tirar Foto
+        </button>
+
+        <div id="status"></div>
+
+        <!-- PREVIEW -->
+        <div id="areaPreview">
+          <img id="imgPreview" src="" alt="Preview">
+          <div class="comentario-wrap">
+            <span class="comentario-label">💬 Comentário (opcional)</span>
+            <textarea id="comentarioInput" class="comentario-input" rows="3" placeholder="Descreva brevemente sua ação ambiental..." maxlength="300"></textarea>
+          </div>
+          <div class="preview-acoes">
+            <button class="btn-refazer"   id="btnRefazer"   onclick="refazerFoto()">🔄 Refazer</button>
+            <button class="btn-confirmar" id="btnConfirmar" onclick="confirmarEnvio()">✅ Enviar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL JÁ ENVIADO -->
+<div class="modal-overlay" id="modalJaEnviado">
+  <div class="modal-card">
+    <img src="./img/vento.gif" alt="">
+    <h3>Foto já recebida!</h3>
+    <p>Já recebemos suas fotos. Aguarde a avaliação e veja sua pontuação no <strong>Ranking</strong>.</p>
+    <button class="btn-modal-ok" onclick="fecharModalJaEnviado()">OK</button>
+  </div>
+</div>
+
+<!-- MODAL SUCESSO -->
+<div class="modal-overlay" id="modalSucesso">
+  <div class="modal-card">
+    <img src="./img/ok.gif" alt="">
+    <h3>Foto enviada!</h3>
+    <p id="modalData">Registrado em --/--/----</p>
+    <button class="btn-modal-ok" onclick="fecharModalSucesso()">OK</button>
+  </div>
+</div>
+
+<!-- MODAL LOGOUT -->
+<div class="modal-bg" id="modal-logout">
+  <div class="modal-box">
+    <h3>Deseja sair?</h3>
+    <p>Você será desconectado do aplicativo.</p>
+    <div class="modal-acts">
+      <button class="btn-cancel" onclick="fecharLogout()">Cancelar</button>
+      <button class="btn-exit"   onclick="confirmarLogout()">Sair</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="cameraInput" accept="image/*" capture style="display:none;">
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+<script src="./js/firebase-config.js"></script>
+<script src="./js/offline-queue.js"></script>
+<script>
+
+// ── LOGOUT ──
+function abrirLogout()     { document.getElementById('modal-logout').classList.add('on'); }
+function fecharLogout()    { document.getElementById('modal-logout').classList.remove('on'); }
+function confirmarLogout() { auth.signOut().then(function() { location.href = './login.html'; }); }
+document.getElementById('modal-logout').addEventListener('click', function(e) { if (e.target === this) fecharLogout(); });
+
+// ── VARS ──
+var params     = new URLSearchParams(window.location.search);
+var idDesafio  = params.get('id') || params.get('desafio');
+var arquivoPendente = null;
+window.localizacaoFoto = null;
+
+// ── GPS SILENCIOSO ──
+function coletarGPS() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      window.localizacaoFoto = {
+        lat:      pos.coords.latitude,
+        lng:      pos.coords.longitude,
+        precisao: Math.round(pos.coords.accuracy)
+      };
+    },
+    function() {},
+    { timeout: 10000, maximumAge: 60000, enableHighAccuracy: true }
+  );
+}
+
+// ── CACHE LOCAL ──
+var CACHE_KEY_REG  = function(uid) { return 'pesa_registros_' + uid; };
+var CACHE_KEY_TS   = function(uid) { return 'pesa_cache_ts_' + uid; };
+var CACHE_TTL_MS   = 5 * 60 * 1000; // 5 min — tempo mínimo entre sincronizações
+
+function cacheLerRegistros(uid) {
+  try { return JSON.parse(localStorage.getItem(CACHE_KEY_REG(uid)) || '[]'); }
+  catch(e) { return []; }
+}
+
+function cacheSalvarRegistros(uid, arr) {
+  try {
+    localStorage.setItem(CACHE_KEY_REG(uid), JSON.stringify(arr));
+    localStorage.setItem(CACHE_KEY_TS(uid), String(Date.now()));
+  } catch(e) {}
+}
+
+function cacheAdicionarRegistro(uid, reg) {
+  var arr = cacheLerRegistros(uid);
+  arr.push(reg);
+  cacheSalvarRegistros(uid, arr);
+}
+
+function cachePrecisaSincronizar(uid) {
+  var ts = parseInt(localStorage.getItem(CACHE_KEY_TS(uid)) || '0', 10);
+  return (Date.now() - ts) > CACHE_TTL_MS;
+}
+
+// Sincroniza apenas registros 'pendente' com o Firestore
+function sincronizarPendentes(uid) {
+  if (!cachePrecisaSincronizar(uid)) return Promise.resolve();
+  var arr = cacheLerRegistros(uid);
+  var pendentes = arr.filter(function(r) { return r.status === 'pendente'; });
+  if (pendentes.length === 0) {
+    localStorage.setItem(CACHE_KEY_TS(uid), String(Date.now()));
+    return Promise.resolve();
+  }
+  return db.collection('registros')
+    .where('uid', '==', uid)
+    .where('status', '==', 'avaliado')
+    .get()
+    .then(function(snap) {
+      var avaliadosIds = {};
+      snap.docs.forEach(function(d) { avaliadosIds[d.id] = d.data(); });
+      var atualizado = arr.map(function(r) {
+        if (r._firestoreId && avaliadosIds[r._firestoreId]) {
+          var novo = avaliadosIds[r._firestoreId];
+          return Object.assign({}, r, { status: 'avaliado', pontos: novo.pontos || 0 });
+        }
+        return r;
+      });
+      cacheSalvarRegistros(uid, atualizado);
+    }).catch(function() {});
+}
+
+// ── PONTOS — lê do cache, sem consulta ao Firestore ──
+function carregarPontos(uid) {
+  var arr = cacheLerRegistros(uid);
+  var total = arr
+    .filter(function(r) { return r.status === 'avaliado'; })
+    .reduce(function(s, r) { return s + (parseFloat(r.pontos) || 0); }, 0);
+  document.getElementById('pts').textContent = total % 1 === 0 ? total : total.toFixed(1);
+
+  // Sincroniza pendentes em background (sem bloquear UI)
+  sincronizarPendentes(uid).then(function() {
+    var arr2 = cacheLerRegistros(uid);
+    var total2 = arr2
+      .filter(function(r) { return r.status === 'avaliado'; })
+      .reduce(function(s, r) { return s + (parseFloat(r.pontos) || 0); }, 0);
+    document.getElementById('pts').textContent = total2 % 1 === 0 ? total2 : total2.toFixed(1);
+  });
+}
+
+// ── CARREGAR DESAFIO (foto + orientações) ──
+function carregarOrientacoes() {
+  var heroWrap = document.getElementById('heroWrap');
+  var wrap     = document.getElementById('orientacoesWrap');
+  if (!idDesafio) { heroWrap.innerHTML = ''; wrap.innerHTML = ''; return Promise.resolve(); }
+
+  return db.collection('desafios').doc(idDesafio).get().then(function(docSnap) {
+    if (!docSnap.exists) { heroWrap.innerHTML = ''; wrap.innerHTML = ''; return; }
+    var d = docSnap.data();
+    window.desafioRecorrente = d.recorrente === true;
+
+    // Título na topbar
+    if (d.titulo) document.getElementById('tituloDesafio').textContent = d.titulo;
+
+    // Foto do desafio
+    if (d.imagem) {
+      heroWrap.innerHTML = '<img class="desafio-hero" src="' + d.imagem + '" alt="' + (d.titulo || '') + '">';
+    } else {
+      heroWrap.innerHTML = '<div class="desafio-hero-placeholder">🌿</div>';
+    }
+
+    // Badge recorrente + orientações
+    var html = '';
+    if (d.recorrente) {
+      html += '<div class="badge-recorrente">🔁 Desafio recorrente — até 2 fotos por dia</div>';
+    }
+    if (d.orientacoes && d.orientacoes.trim() && d.orientacoes !== '—') {
+      html += '<div class="orientacoes-card"><div class="orientacoes-titulo">📋 Como participar</div><div class="orientacoes-texto">' + d.orientacoes + '</div></div>';
+    }
+    wrap.innerHTML = html;
+
+  }).catch(function(err) {
+    console.error('Erro ao carregar desafio:', err);
+    document.getElementById('heroWrap').innerHTML = '';
+    document.getElementById('orientacoesWrap').innerHTML = '';
+  });
+}
+
+// ── HELPERS DATA ──
+function dataHoje() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function timestampParaDataStr(ts) {
+  var dt;
+  if (ts && ts.seconds) dt = new Date(ts.seconds * 1000);
+  else if (ts instanceof Date) dt = ts;
+  else dt = new Date(ts);
+  return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+}
+
+// ── VERIFICAR STATUS — lê do cache, sem consulta ao Firestore ──
+function verificarStatus() {
+  var user = firebase.auth().currentUser;
+  if (!user || !idDesafio) return;
+
+  var arr = cacheLerRegistros(user.uid);
+  var dosseDesafio = arr.filter(function(r) { return r.desafio === idDesafio; });
+
+  if (dosseDesafio.length === 0) return; // Nunca enviou — libera câmera
+
+  if (window.desafioRecorrente) {
+    var hoje = dataHoje();
+    var fotosHoje = dosseDesafio.filter(function(r) { return r._dataStr === hoje; });
+    if (fotosHoje.length >= 2) {
+      document.getElementById('btnFoto').style.display = 'none';
+      document.getElementById('status').innerHTML = "<div class='status-enviado'>✅ Limite diário atingido — volte amanhã!</div>";
+    }
+  } else {
+    var r    = dosseDesafio[0];
+    var data = r._dataStr || '—';
+    document.getElementById('btnFoto').style.display = 'none';
+    document.getElementById('status').innerHTML = "<div class='status-enviado'>✅ Enviado em " + (data !== '—' ? new Date(data + 'T12:00:00').toLocaleDateString('pt-BR') : '—') + "</div>";
+    abrirModalJaEnviado();
+  }
+}
+
+function jaEnviouNoServidor() {
+  var user = firebase.auth().currentUser;
+  if (!user) return Promise.resolve(false);
+
+  var arr = cacheLerRegistros(user.uid);
+  var dosseDesafio = arr.filter(function(r) { return r.desafio === idDesafio; });
+
+  if (window.desafioRecorrente) {
+    var hoje = dataHoje();
+    var fotosHoje = dosseDesafio.filter(function(r) { return r._dataStr === hoje; });
+    if (fotosHoje.length >= 2) return Promise.resolve(true);
+  } else {
+    if (dosseDesafio.length > 0) return Promise.resolve(true);
+  }
+
+  // Cache não tem — confirma no servidor (primeira vez / dispositivo novo)
+  return db.collection('registros')
+    .where('uid', '==', user.uid)
+    .where('desafio', '==', idDesafio)
+    .get().then(function(snap) {
+      // Popula cache com o que o servidor retornou
+      snap.docs.forEach(function(d) {
+        var data = d.data();
+        var existe = arr.some(function(r) { return r._firestoreId === d.id; });
+        if (!existe) {
+          arr.push({
+            _firestoreId: d.id,
+            _dataStr:     data.data ? timestampParaDataStr(data.data) : dataHoje(),
+            uid:          data.uid,
+            desafio:      data.desafio,
+            foto:         data.foto || null,
+            comentario:   data.comentario || '',
+            status:       data.status || 'pendente',
+            pontos:       data.pontos || 0
+          });
+        }
+      });
+      cacheSalvarRegistros(user.uid, arr);
+
+      if (window.desafioRecorrente) {
+        var hoje = dataHoje();
+        return snap.docs.filter(function(d) {
+          return timestampParaDataStr(d.data().data) === hoje;
+        }).length >= 2;
+      }
+      return !snap.empty;
+    });
+}
+
+// ── COMPRESSÃO DE IMAGEM ──
+function comprimirImagem(file, maxWidth, qualidade) {
+  return new Promise(function(resolve) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function() {
+      URL.revokeObjectURL(url);
+      var canvas = document.createElement('canvas');
+      var w = img.width;
+      var h = img.height;
+      if (w > maxWidth) {
+        h = Math.round(h * maxWidth / w);
+        w = maxWidth;
+      }
+      canvas.width  = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob(function(blob) {
+        resolve(blob);
+      }, 'image/jpeg', qualidade);
+    };
+    img.src = url;
+  });
+}
+
+// ── CÂMERA ──
+function abrirCamera() {
+  var input = document.getElementById('cameraInput');
+  input.value = '';
+  input.onchange = function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    // Comprime para max 1200px de largura, qualidade 0.75
+    comprimirImagem(file, 1200, 0.75).then(function(blob) {
+      arquivoPendente = blob;
+      mostrarPreview(blob);
+    });
+  };
+  input.click();
+}
+
+function mostrarPreview(file) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('imgPreview').src = e.target.result;
+    document.getElementById('areaPreview').style.display = 'block';
+    document.getElementById('btnFoto').style.display = 'none';
+    document.getElementById('heroWrap').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function refazerFoto() {
+  arquivoPendente = null;
+  document.getElementById('areaPreview').style.display = 'none';
+  document.getElementById('imgPreview').src = '';
+  document.getElementById('comentarioInput').value = '';
+  document.getElementById('btnFoto').style.display = 'block';
+  document.getElementById('heroWrap').style.display = 'block';
+  abrirCamera();
+}
+
+// ── CONFIRMAR ──
+function confirmarEnvio() {
+  if (!arquivoPendente) return;
+  document.getElementById('btnConfirmar').disabled = true;
+  document.getElementById('btnRefazer').disabled   = true;
+
+  if (!navigator.onLine) {
+    // OFFLINE — salva na fila
+    document.getElementById('btnConfirmar').textContent = '💾 Salvando…';
+    salvarOffline();
+  } else {
+    // ONLINE — envia normalmente
+    document.getElementById('btnConfirmar').textContent = '⏳ Enviando…';
+    enviarParaFirebase(arquivoPendente);
+  }
+}
+
+// ── SALVAR OFFLINE ──
+function salvarOffline() {
+  var user = firebase.auth().currentUser;
+  if (!user) { alert('Você precisa estar logado.'); return; }
+
+  OfflineQueue.blobToBase64(arquivoPendente).then(function(base64) {
+    return OfflineQueue.salvar({
+      uid:         user.uid,
+      email:       user.email,
+      desafio:     idDesafio,
+      comentario:  document.getElementById('comentarioInput').value.trim(),
+      fotoBase64:  base64,
+      localizacao: window.localizacaoFoto || null,
+      timestamp:   Date.now()
+    });
+  }).then(function() {
+    document.getElementById('areaPreview').style.display = 'none';
+    arquivoPendente = null;
+    document.getElementById('heroWrap').style.display = 'block';
+    // Mostra modal de sucesso com mensagem offline
+    document.getElementById('modalData').textContent = '📶 Sem internet — foto salva e será enviada automaticamente!';
+    document.getElementById('modalSucesso').classList.add('visible');
+  }).catch(function(err) {
+    console.error('Erro ao salvar offline:', err);
+    alert('Erro ao salvar foto offline.');
+    document.getElementById('btnConfirmar').disabled = false;
+    document.getElementById('btnRefazer').disabled   = false;
+    document.getElementById('btnConfirmar').textContent = '✅ Enviar';
+  });
+}
+
+// ── ENVIAR ──
+function enviarParaFirebase(file) {
+  var user = firebase.auth().currentUser;
+  if (!user) { alert('Você precisa estar logado.'); return; }
+
+  jaEnviouNoServidor().then(function(jaEnviou) {
+    if (jaEnviou) {
+      document.getElementById('areaPreview').style.display = 'none';
+      arquivoPendente = null;
+      abrirModalJaEnviado();
+      verificarStatus();
+      return;
+    }
+
+    var storageRef = firebase.storage().ref();
+    var ref = storageRef.child('fotos/' + user.uid + '/' + Date.now() + '.jpg');
+
+    ref.put(file).then(function() {
+      return ref.getDownloadURL();
+    }).then(function(url) {
+      var geocodePromise = Promise.resolve(null);
+      if (window.localizacaoFoto) {
+        geocodePromise = fetch(
+          'https://nominatim.openstreetmap.org/reverse?lat=' +
+          window.localizacaoFoto.lat + '&lon=' + window.localizacaoFoto.lng +
+          '&format=json&accept-language=pt-BR'
+        ).then(function(r) { return r.json(); }).then(function(geo) {
+          return geo.address.city || geo.address.town || geo.address.village ||
+                 geo.address.municipality || geo.address.county || null;
+        }).catch(function() { return null; });
+      }
+      return geocodePromise.then(function(nomeCidade) {
+        var comentario = document.getElementById('comentarioInput').value.trim();
+        return db.collection('registros').add({
+          uid:         user.uid,
+          email:       user.email,
+          foto:        url,
+          desafio:     idDesafio,
+          status:      'pendente',
+          comentario:  comentario,
+          localizacao: window.localizacaoFoto
+            ? Object.assign({}, window.localizacaoFoto, { cidade: nomeCidade })
+            : null,
+          data: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function(docRef) { return { docRef: docRef, url: url, comentario: comentario }; });
+      });
+    }).then(function(result) {
+      // ── Salva no cache local ──
+      var user2 = firebase.auth().currentUser;
+      if (user2 && result && result.docRef) {
+        cacheAdicionarRegistro(user2.uid, {
+          _firestoreId: result.docRef.id,
+          _dataStr:     dataHoje(),
+          uid:          user2.uid,
+          desafio:      idDesafio,
+          foto:         result.url || null,
+          comentario:   result.comentario || '',
+          status:       'pendente',
+          pontos:       0
+        });
+      }
+      document.getElementById('areaPreview').style.display = 'none';
+      arquivoPendente = null;
+      var hoje = new Date().toLocaleDateString('pt-BR');
+      document.getElementById('modalData').textContent = 'Registrado em ' + hoje;
+      document.getElementById('modalSucesso').classList.add('visible');
+      verificarStatus();
+    }).catch(function(err) {
+      console.error(err);
+      alert('Erro ao enviar foto.');
+      document.getElementById('btnConfirmar').disabled = false;
+      document.getElementById('btnRefazer').disabled   = false;
+      document.getElementById('btnConfirmar').textContent = '✅ Enviar';
+    });
+  });
+}
+
+// ── MODAIS ──
+function abrirModalJaEnviado()  { document.getElementById('modalJaEnviado').classList.add('visible'); }
+function fecharModalJaEnviado() { document.getElementById('modalJaEnviado').classList.remove('visible'); }
+function fecharModalSucesso()   {
+  document.getElementById('modalSucesso').classList.remove('visible');
+  location.href = './home.html';
+}
+
+// ── AUTH ──
+auth.onAuthStateChanged(function(user) {
+  if (!user) { location.href = './login.html'; return; }
+  coletarGPS();
+  carregarPontos(user.uid);
+  carregarOrientacoes().then(function() {
+    verificarStatus();
+  });
+});
+</script>
+<script src="./js/register-sw.js"></script>
+</body>
+</html>

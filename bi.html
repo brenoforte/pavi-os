@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAVI OS • Business Intelligence</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+  <style>
+
+    /* =========================================================
+       FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900; font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc; color:#0f172a;
+      min-height:100vh; -webkit-font-smoothing:antialiased;
+    }
+
+    input,select,button,textarea{ font-family:'Inter',sans-serif; }
+    h1,h2,h3{ letter-spacing:-0.4px; color:#001e3d; }
+    a{ text-decoration:none; color:inherit; }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%; height:70px; background:#fff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 32px; position:sticky; top:0; z-index:999;
+    }
+
+    .topbar-left{ display:flex; align-items:center; }
+
+    .back-button{
+      width:38px; height:38px; border-radius:8px; background:#f1f5f9;
+      display:flex; align-items:center; justify-content:center;
+      margin-right:18px; transition:0.2s;
+    }
+
+    .back-button:hover{ background:#e2e8f0; }
+    .back-button img{ width:38px; height:38px; }
+
+    .logo-area{ display:flex; align-items:center; gap:14px; }
+
+    .logo{
+      width:40px; height:40px; border-radius:8px; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo img{ width:102%; height:102%; object-fit:contain; }
+
+    .logo-text{ display:flex; flex-direction:column; }
+    .logo-text strong{ font-size:16px; font-weight:700; color:#001e3d; line-height:1; }
+    .logo-text span{ font-size:11px; color:#64748b; margin-top:4px; }
+
+    .user-box{ display:flex; align-items:center; gap:12px; }
+
+    .logout-btn{
+      height:38px; padding:0 16px; border:none; border-radius:8px;
+      background:#ef4444; color:#fff; font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s; margin-right:10px;
+    }
+
+    .logout-btn:hover{ background:#dc2626; }
+
+    .user-info{ display:flex; flex-direction:column; }
+    .user-info strong{ font-size:13px; font-weight:700; color:#001e3d; }
+    .user-info span{ font-size:11px; color:#64748b; }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{ width:100%; max-width:1280px; margin:auto; padding:40px 32px; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{ margin-bottom:36px; }
+
+    .breadcrumb{
+      font-size:11px; font-weight:700; color:#64748b;
+      text-transform:uppercase; margin-bottom:10px; letter-spacing:0.5px;
+    }
+
+    .hero h1{ font-size:28px; font-weight:700; margin-bottom:8px; }
+    .hero p{ font-size:14px; color:#64748b; line-height:1.6; }
+
+    .hero-meta{ margin-top:10px; font-size:12px; color:#94a3b8; }
+
+    /* =========================================================
+       SEÇÃO
+    ========================================================= */
+
+    .secao{ margin-bottom:44px; }
+
+    .secao-header{
+      display:flex; align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap; gap:12px;
+      margin-bottom:16px;
+      padding-bottom:12px;
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    .secao-titulo{
+      font-size:13px; font-weight:700; color:#64748b;
+      text-transform:uppercase; letter-spacing:0.5px;
+    }
+
+    /* =========================================================
+       FILTROS DE SEÇÃO
+    ========================================================= */
+
+    .secao-filtros{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+
+    .filtro-select-sm{
+      height:32px; border:1.5px solid #e2e8f0; border-radius:8px;
+      padding:0 10px; font-size:12px; font-family:'Inter',sans-serif;
+      outline:none; background:#fff; color:#0f172a;
+      cursor:pointer; transition:0.2s;
+    }
+
+    .filtro-select-sm:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 2px rgba(0,75,58,0.10);
+    }
+
+    .filtro-input-sm{
+      height:32px; border:1.5px solid #e2e8f0; border-radius:8px;
+      padding:0 10px; font-size:12px; font-family:'Inter',sans-serif;
+      outline:none; background:#fff; color:#0f172a; width:130px;
+      transition:0.2s;
+    }
+
+    .filtro-input-sm:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 2px rgba(0,75,58,0.10);
+    }
+
+    .filtro-label-sm{
+      font-size:11px; font-weight:700; color:#94a3b8;
+      text-transform:uppercase; letter-spacing:0.3px;
+    }
+
+    /* =========================================================
+       GRID DE CARDS
+    ========================================================= */
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+      gap:16px;
+    }
+
+    .cards-grid-2{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+      gap:16px;
+    }
+
+    /* =========================================================
+       CARD MÉTRICA
+    ========================================================= */
+
+    .metrica{
+      background:#fff; border:1px solid #e2e8f0; border-radius:14px;
+      padding:20px 22px; display:flex; flex-direction:column; gap:8px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.04); transition:0.2s;
+    }
+
+    .metrica:hover{
+      box-shadow:0 4px 12px rgba(0,0,0,0.07);
+      transform:translateY(-1px);
+    }
+
+    .metrica-label{ font-size:12px; font-weight:600; color:#64748b; line-height:1.4; }
+    .metrica-valor{ font-size:36px; font-weight:800; color:#001e3d; letter-spacing:-1px; line-height:1; }
+    .metrica-sub{ font-size:12px; color:#94a3b8; }
+
+    .metrica-azul   { border-left:4px solid #3b82f6; }
+    .metrica-amarelo{ border-left:4px solid #f59e0b; }
+    .metrica-verde  { border-left:4px solid #10b981; }
+    .metrica-roxo   { border-left:4px solid #8b5cf6; }
+    .metrica-verme  { border-left:4px solid #ef4444; }
+    .metrica-cinza  { border-left:4px solid #94a3b8; }
+    .metrica-teal   { border-left:4px solid #004b3a; }
+    .metrica-laranja{ border-left:4px solid #f97316; }
+
+    .metrica-azul    .metrica-valor{ color:#1d4ed8; }
+    .metrica-amarelo .metrica-valor{ color:#d97706; }
+    .metrica-verde   .metrica-valor{ color:#059669; }
+    .metrica-roxo    .metrica-valor{ color:#7c3aed; }
+    .metrica-verme   .metrica-valor{ color:#dc2626; }
+    .metrica-teal    .metrica-valor{ color:#004b3a; }
+    .metrica-laranja .metrica-valor{ color:#ea580c; }
+
+    .metrica-destaque{
+      background:linear-gradient(135deg,#004b3a,#107c41);
+      border:none; color:#fff; border-radius:14px;
+      padding:24px 26px; display:flex; flex-direction:column; gap:8px;
+      box-shadow:0 4px 16px rgba(0,75,58,0.25);
+    }
+
+    .metrica-destaque .metrica-label{ color:rgba(255,255,255,0.75); font-size:13px; }
+    .metrica-destaque .metrica-valor{ font-size:48px; color:#fff; }
+    .metrica-destaque .metrica-sub  { color:rgba(255,255,255,0.55); }
+
+
+    /* =========================================================
+       FILTRO GLOBAL DE DATA
+    ========================================================= */
+
+    .filtro-global{
+      background:#fff; border:1px solid #e2e8f0; border-radius:14px;
+      padding:16px 24px; margin-bottom:32px;
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+      box-shadow:0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .filtro-global-label{
+      font-size:12px; font-weight:700; color:#475569;
+      text-transform:uppercase; letter-spacing:0.4px;
+      white-space:nowrap;
+    }
+
+    /* =========================================================
+       DATE RANGE PICKER
+    ========================================================= */
+
+    .date-range-wrap{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+    }
+
+    .date-range-btn{
+      height:38px; padding:0 16px;
+      border:1.5px solid #e2e8f0; border-radius:10px;
+      background:#f8fafc; color:#334155;
+      font-size:13px; font-weight:600;
+      font-family:'Inter',sans-serif;
+      cursor:pointer; transition:0.2s;
+      display:flex; align-items:center; gap:8px;
+      white-space:nowrap; min-width:220px;
+    }
+
+    .date-range-btn:hover{
+      border-color:#004b3a; background:#fff;
+    }
+
+    .date-range-btn.ativo{
+      border-color:#004b3a; background:#fff;
+      color:#004b3a;
+    }
+
+    .date-range-dropdown{
+      position:absolute; top:calc(100% + 8px); left:0;
+      background:#fff; border:1px solid #e2e8f0;
+      border-radius:14px; padding:20px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.12);
+      z-index:999; display:none;
+      min-width:280px;
+    }
+
+    .date-range-dropdown.show{ display:block; }
+
+    .date-range-row{
+      display:flex; flex-direction:column; gap:12px;
+    }
+
+    .date-range-field{
+      display:flex; flex-direction:column; gap:6px;
+    }
+
+    .date-range-field label{
+      font-size:11px; font-weight:700; color:#64748b;
+      text-transform:uppercase; letter-spacing:0.4px;
+    }
+
+    .date-range-field input[type="date"]{
+      height:38px; border:1.5px solid #e2e8f0; border-radius:8px;
+      padding:0 12px; font-size:13px; font-family:'Inter',sans-serif;
+      outline:none; background:#fff; color:#0f172a;
+      cursor:pointer; transition:0.2s; width:100%;
+    }
+
+    .date-range-field input[type="date"]:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 2px rgba(0,75,58,0.10);
+    }
+
+    .date-range-actions{
+      display:flex; gap:8px; margin-top:4px;
+    }
+
+    .btn-aplicar-range{
+      flex:1; height:36px; border:none; border-radius:8px;
+      background:#004b3a; color:#fff;
+      font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      font-family:'Inter',sans-serif;
+    }
+
+    .btn-aplicar-range:hover{ background:#003327; }
+
+    .btn-limpar-data{
+      height:36px; padding:0 14px; border:1px solid #e2e8f0;
+      border-radius:8px; background:#f8fafc; color:#64748b;
+      font-size:12px; font-weight:700; cursor:pointer;
+      transition:0.2s; font-family:'Inter',sans-serif;
+    }
+
+    .btn-limpar-data:hover{ background:#fee2e2; border-color:#fca5a5; color:#dc2626; }
+
+    .filtro-global-info{
+      font-size:12px; color:#94a3b8; margin-left:auto;
+    }
+
+    .filtro-global-info strong{ color:#004b3a; }
+
+    /* =========================================================
+       MAPA
+    ========================================================= */
+
+    .pills-dia{
+      display:flex; flex-wrap:wrap; gap:6px;
+    }
+
+    .pill-dia{
+      height:30px; padding:0 12px;
+      border:1.5px solid #e2e8f0; border-radius:999px;
+      font-size:12px; font-weight:700; cursor:pointer;
+      background:#f8fafc; color:#475569;
+      transition:0.15s; font-family:'Inter',sans-serif;
+    }
+
+    .pill-dia:hover{ border-color:#004b3a; color:#004b3a; }
+
+    .pill-dia.ativo{
+      background:#004b3a; border-color:#004b3a; color:#fff;
+    }
+
+    .mapa-resumo{
+      font-size:13px; color:#64748b; margin-bottom:12px;
+    }
+
+    .mapa-resumo strong{ color:#001e3d; }
+
+    #mapaCalor{
+      width:100%; height:520px;
+      border-radius:14px; border:1px solid #e2e8f0;
+      box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .legenda-mapa{
+      display:flex; align-items:center; gap:16px;
+      margin-top:14px; flex-wrap:wrap;
+    }
+
+    .legenda-item{
+      display:flex; align-items:center; gap:6px;
+      font-size:12px; color:#64748b;
+    }
+
+    .legenda-circulo{
+      width:14px; height:14px; border-radius:50%; flex-shrink:0;
+    }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed; inset:0; background:rgba(255,255,255,0.96);
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; z-index:99999;
+      opacity:0; visibility:hidden; transition:0.3s;
+    }
+
+    .loading-overlay.show{ opacity:1; visibility:visible; }
+    .loading-overlay img{ width:180px; max-width:80vw; }
+
+    .loading-text{
+      margin-top:18px; font-size:14px;
+      font-weight:600; color:#334155; text-align:center;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:640px){
+      .topbar{ padding:0 20px; }
+      .container{ padding:20px; }
+      .hero h1{ font-size:22px; }
+      .cards-grid{ grid-template-columns:1fr 1fr; }
+      .cards-grid-2{ grid-template-columns:1fr 1fr; }
+      .metrica-valor{ font-size:28px; }
+      .secao-header{ flex-direction:column; align-items:flex-start; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+        <div class="logo"><img src="img/logo.jpg" alt="Logo PAVI" /></div>
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Business Intelligence</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="user-box">
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="breadcrumb">Painel › Business Intelligence</div>
+      <h1>Business Intelligence</h1>
+      <p>Indicadores operacionais em tempo real. Todos os dados refletem o estado atual do banco.</p>
+      <div class="hero-meta" id="heroMeta">Carregando dados...</div>
+    </section>
+
+    <!-- =====================================================
+         FILTRO GLOBAL DE DATA
+    ====================================================== -->
+
+    <div class="filtro-global">
+
+      <span class="filtro-global-label">📅 Período</span>
+
+      <!-- DATE RANGE PICKER -->
+
+      <div class="date-range-wrap" id="dateRangeWrap">
+
+        <button
+          type="button"
+          class="date-range-btn"
+          id="dateRangeBtn"
+        >
+          📅 Selecionar período
+        </button>
+
+        <div class="date-range-dropdown" id="dateRangeDropdown">
+
+          <div class="date-range-row">
+
+            <div class="date-range-field">
+              <label>De</label>
+              <input type="date" id="globalDe" />
+            </div>
+
+            <div class="date-range-field">
+              <label>Até</label>
+              <input type="date" id="globalAte" />
+            </div>
+
+          </div>
+
+          <div class="date-range-actions">
+
+            <button
+              type="button"
+              class="btn-aplicar-range"
+              id="btnAplicarRange"
+            >
+              Aplicar
+            </button>
+
+            <button
+              type="button"
+              class="btn-limpar-data"
+              id="btnLimparData"
+            >
+              ✕ Limpar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <span class="filtro-global-info" id="globalInfo">
+        Sem filtro de data — exibindo todo o período
+      </span>
+
+    </div>
+
+    <!-- =====================================================
+         VISÃO GERAL
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">📋 Visão Geral</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Período</span>
+          <select id="filtroGeralPeriodo" class="filtro-select-sm">
+            <option value="">Todo o período</option>
+            <option value="7">Últimos 7 dias</option>
+            <option value="30">Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+            <option value="365">Último ano</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="metrica metrica-destaque">
+          <span class="metrica-label">Total de O.S</span>
+          <span class="metrica-valor" id="mTotalOS">—</span>
+          <span class="metrica-sub" id="mTotalSub">todas as ordens cadastradas</span>
+        </div>
+
+        <div class="metrica metrica-azul">
+          <span class="metrica-label">Abertas</span>
+          <span class="metrica-valor" id="mAbertas">—</span>
+          <span class="metrica-sub" id="mAbertasPct">—</span>
+        </div>
+
+<div class="metrica metrica-verde">
+          <span class="metrica-label">Concluídas</span>
+          <span class="metrica-valor" id="mConcluidas">—</span>
+          <span class="metrica-sub" id="mConcluidasPct">—</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================================
+         POR SETOR
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">🗂️ Por Setor</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Status</span>
+          <select id="filtroSetorStatus" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="aberta">Aberta</option>            <option value="concluida">Concluída</option>
+          </select>
+          <span class="filtro-label-sm">Período</span>
+          <select id="filtroSetorPeriodo" class="filtro-select-sm">
+            <option value="">Todo período</option>
+            <option value="7">7 dias</option>
+            <option value="30">30 dias</option>
+            <option value="90">90 dias</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="cards-grid" id="gridSetores"><!-- JS --></div>
+
+    </section>
+
+    <!-- =====================================================
+         POR MATERIAL
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">🧱 Por Material</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Status</span>
+          <select id="filtroMatStatus" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="aberta">Aberta</option>            <option value="concluida">Concluída</option>
+          </select>
+          <span class="filtro-label-sm">Setor</span>
+          <select id="filtroMatSetor" class="filtro-select-sm">
+            <option value="">Todos</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="cards-grid-2" id="gridMateriais"><!-- JS --></div>
+
+    </section>
+
+    <!-- =====================================================
+         POR PERÍODO
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">📅 Por Período</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Status</span>
+          <select id="filtroPeriodoStatus" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="aberta">Aberta</option>            <option value="concluida">Concluída</option>
+          </select>
+          <span class="filtro-label-sm">Meses</span>
+          <select id="filtroPeriodoMeses" class="filtro-select-sm">
+            <option value="6">6 meses</option>
+            <option value="12">12 meses</option>
+            <option value="24">24 meses</option>
+          </select>
+          <span class="filtro-label-sm">Dia da semana</span>
+          <select id="filtroPeriodoDia" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="0">Domingo</option>
+            <option value="1">Segunda</option>
+            <option value="2">Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="cards-grid-2" id="gridPeriodo"><!-- JS --></div>
+
+    </section>
+
+    <!-- =====================================================
+         DIA DA SEMANA
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">📆 O.S por Dia da Semana</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Status</span>
+          <select id="filtroDiaStatus" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="aberta">Aberta</option>            <option value="concluida">Concluída</option>
+          </select>
+          <span class="filtro-label-sm">Material</span>
+          <select id="filtroDiaMaterial" class="filtro-select-sm">
+            <option value="">Todos</option>
+            <option value="entulho">Entulho</option>
+            <option value="madeira">Madeira</option>
+            <option value="galhos">Galhos</option>
+            <option value="reciclavel">Reciclável</option>
+            <option value="moveis">Móveis</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="cards-grid-2" id="gridDias"><!-- JS --></div>
+
+    </section>
+
+    <!-- =====================================================
+         MAPA DE CALOR
+    ====================================================== -->
+
+    <section class="secao">
+
+      <div class="secao-header">
+
+        <div class="secao-titulo">🗺️ Mapa de Calor — O.S por Bairro</div>
+
+        <div class="secao-filtros">
+          <span class="filtro-label-sm">Dia</span>
+          <div class="pills-dia" id="diasPills">
+            <button type="button" class="pill-dia ativo" data-dia="">Todos</button>
+            <button type="button" class="pill-dia" data-dia="0">Dom</button>
+            <button type="button" class="pill-dia" data-dia="1">Seg</button>
+            <button type="button" class="pill-dia" data-dia="2">Ter</button>
+            <button type="button" class="pill-dia" data-dia="3">Qua</button>
+            <button type="button" class="pill-dia" data-dia="4">Qui</button>
+            <button type="button" class="pill-dia" data-dia="5">Sex</button>
+            <button type="button" class="pill-dia" data-dia="6">Sáb</button>
+          </div>
+          <select id="mapaStatus" class="filtro-select-sm">
+            <option value="">Todos os status</option>
+            <option value="aberta">Aberta</option>            <option value="concluida">Concluída</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="mapa-resumo" id="mapaResumo">Carregando mapa...</div>
+
+      <div id="mapaCalor" style="width:100%;height:520px;border-radius:14px;border:1px solid #e2e8f0;"></div>
+
+      <div class="legenda-mapa">
+        <span style="font-size:12px;font-weight:700;color:#475569;">Intensidade:</span>
+        <div class="legenda-item">
+          <div class="legenda-circulo" style="background:#3b82f6;"></div>Baixa
+        </div>
+        <div class="legenda-item">
+          <div class="legenda-circulo" style="background:#10b981;"></div>Moderada
+        </div>
+        <div class="legenda-item">
+          <div class="legenda-circulo" style="background:#f59e0b;"></div>Alta
+        </div>
+        <div class="legenda-item">
+          <div class="legenda-circulo" style="background:#ef4444;"></div>Muito alta
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading" />
+    <div class="loading-text" id="loadingText">Carregando dados...</div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+  <script type="module" src="js/bi.js"></script>
+
+</body>
+</html>

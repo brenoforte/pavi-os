@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>PAVI OS • Login</title>
+   <link rel="icon" href="img/fsl.jpg">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      min-height:100vh;
+      background:#fff;
+    }
+
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+
+    .left-panel{
+      width:50%;
+      min-height:100vh;
+      position:relative;
+      overflow:hidden;
+
+      display:flex;
+      flex-direction:column;
+
+      border-top-right-radius:24px;
+      border-bottom-right-radius:24px;
+    }
+
+    .left-top{
+      flex:1;
+      background:#fff;
+      color:#0f3d2b;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      text-align:left;
+      padding:60px;
+    }
+
+    .left-bottom{
+      flex:1;
+      background:#0f3d2b;
+      position:relative;
+      overflow:hidden;
+
+      display:grid;
+      grid-template-columns:repeat(10,1fr);
+      grid-auto-rows:1fr;
+      gap:14px;
+      padding:24px;
+    }
+
+    .pulse-cell{
+      width:8px;
+      height:8px;
+      border-radius:2px;
+      background:rgba(255,255,255,.5);
+      align-self:center;
+      justify-self:center;
+      animation:gridPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse{
+      0%,100%{opacity:.08}
+      50%{opacity:.4}
+    }
+
+    /* Logo discreta, ancorada no canto superior esquerdo */
+    .left-panel .logo{
+      width:340px;
+      border-radius:8px;
+      margin-bottom:24px;
+    }
+
+    .left-panel h1{
+      font-size:42px;
+      font-weight:500;
+      letter-spacing:-1px;
+      margin-bottom:16px;
+      color:#0f3d2b;
+    }
+
+    .left-panel p{
+      max-width:420px;
+      line-height:1.7;
+      font-size:15px;
+      color:#4a6b5a;
+    }
+
+    /* Botão outline sóbrio */
+    .left-panel .welcome-btn{
+      margin-top:30px;
+      height:48px;
+      padding:0 32px;
+      border:1px solid #1f6b4a;
+      border-radius:8px;
+      background:transparent;
+      color:#0f3d2b;
+      font-weight:500;
+      cursor:pointer;
+    }
+
+    /* 9. Lado direito totalmente branco */
+    .right-panel{
+      flex:1;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    /* 10. Formulário mais para o centro */
+    .login-card{
+      width:100%;
+      max-width:380px;
+    }
+
+    .login-title{
+      font-size:36px;
+      font-weight:500;
+      letter-spacing:-1px;
+      color:#0f3d2b;
+      margin-bottom:8px;
+    }
+
+    .subtitle{
+      color:#64748b;
+      margin-bottom:24px;
+      min-height:24px;
+    }
+
+    /* 14. Espaçamento do formulário */
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#334155;
+      font-weight:600;
+    }
+
+    /* Campos com raio moderado, tom neutro sóbrio */
+    input{
+      width:100%;
+      height:52px;
+      border:1px solid #dbe6df;
+      border-radius:8px;
+      background:#f5faf7;
+      padding:0 20px;
+      font-size:15px;
+      font-family:'DM Sans',sans-serif;
+    }
+
+    input:focus{
+      outline:none;
+      border:1px solid #1f6b4a;
+      box-shadow:0 0 0 3px rgba(31,107,74,.12);
+    }
+
+    /* Botão verde escuro, canto moderado */
+    .login-btn{
+      width:100%;
+      height:52px;
+      border:none;
+      border-radius:8px;
+      background:#1f6b4a;
+      color:#fff;
+      font-size:15px;
+      font-weight:500;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .login-btn:hover{
+      background:#154f37;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:20px;
+      color:#94a3b8;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:2px;
+      height:18px;
+      background:#64748b;
+      margin-left:2px;
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+      0%,50%{opacity:1}
+      51%,100%{opacity:0}
+    }
+
+    /* Modal */
+
+    .erro-modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,0,0,.6);
+      z-index:9999;
+    }
+
+    .erro-modal.active{
+      display:flex;
+    }
+
+    .erro-box{
+      width:100%;
+      max-width:380px;
+      background:#fff;
+      border-radius:12px;
+      padding:30px;
+      text-align:center;
+    }
+
+    .erro-box img{
+      width:120px;
+      margin-bottom:15px;
+    }
+
+    .erro-box h2{
+      margin-bottom:10px;
+      color:#111827;
+    }
+
+    .erro-box p{
+      margin-bottom:20px;
+      color:#64748b;
+    }
+
+    .erro-box button{
+      width:100%;
+      height:52px;
+      border:none;
+      border-radius:8px;
+      background:#dc2626;
+      color:#fff;
+      font-weight:500;
+      cursor:pointer;
+    }
+
+    @media(max-width:900px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .left-panel{
+        width:100%;
+        min-height:280px;
+        border-radius:0 0 16px 16px;
+      }
+
+      .left-top{
+        align-items:center;
+        text-align:center;
+        padding:32px;
+      }
+
+      .left-bottom{
+        grid-template-columns:repeat(14,1fr);
+        min-height:80px;
+        padding:16px;
+      }
+
+      .left-panel h1{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+ 
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <div class="container">
+
+    <div class="left-panel">
+
+      <div class="left-top">
+
+        <img
+          src="img/logo.jpg"
+          alt="PAVI"
+          class="logo"
+        >
+
+        <br>
+        <br>
+        <br>
+
+        <p>
+          Sistema de Gestão de Ordens de Serviço
+        </p>
+
+      </div>
+
+      <div
+        class="left-bottom"
+        id="pulseGrid"
+      ></div>
+
+    </div>
+
+    <div class="right-panel">
+
+      <div class="login-card">
+
+        <h2 class="login-title">
+          Login
+        </h2>
+
+        <div
+          class="subtitle"
+          id="typingSubtitle"
+        ></div>
+
+        <form id="loginForm">
+
+          <div class="form-group">
+
+            <label>E-mail</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite seu e-mail"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Senha</label>
+
+            <input
+              type="password"
+              id="senha"
+              placeholder="Digite sua senha"
+              required
+            >
+
+          </div>
+
+          <button
+            type="submit"
+            class="login-btn"
+          >
+            Entrar
+          </button>
+
+        </form>
+
+        <div style="
+          text-align:center;
+          margin-top:20px;
+          font-size:13px;
+          color:#94a3b8;
+        ">
+          Não tem acesso?
+          <a
+            href="cadastro-usuario.html"
+            style="
+              color:#1f6b4a;
+              font-weight:700;
+              text-decoration:none;
+            "
+          >
+            Solicite seu login
+          </a>
+        </div>
+
+        <div class="footer">
+          PAVI OS © 2026
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    id="erroModal"
+    class="erro-modal"
+  >
+
+    <div class="erro-box">
+
+      <img
+        src="img/erro.gif"
+        alt="Erro"
+      >
+
+      <h2>Falha no login</h2>
+
+      <p id="erroTexto">
+        E-mail ou senha inválidos.
+      </p>
+
+      <button id="fecharErro">
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+    // =====================================================
+    // MÁQUINA DE ESCREVER
+    // =====================================================
+    
+    const textToType = "Sistema de gestão de ordens de serviço.";
+    const typingSubtitle = document.getElementById("typingSubtitle");
+    
+    if (typingSubtitle) {
+      let i = 0;
+      typingSubtitle.innerHTML = "";
+      
+      function typeWriter() {
+        if (i < textToType.length) {
+          typingSubtitle.innerHTML += textToType.charAt(i);
+          i++;
+          setTimeout(typeWriter, 70); // Velocidade da digitação (70ms por letra)
+        } else {
+          // Após terminar, adiciona um cursor piscando no final
+          const cursor = document.createElement("span");
+          cursor.className = "cursor";
+          cursor.innerHTML = " ";
+          typingSubtitle.appendChild(cursor);
+        }
+      }
+      
+      // Inicia a animação após um pequeno delay
+      setTimeout(typeWriter, 300);
+    }
+
+  </script>
+
+  <script type="module">
+
+    // =====================================================
+    // IMPORTS FIREBASE
+    // =====================================================
+
+    import {
+
+      getAuth,
+      setPersistence,
+      browserSessionPersistence,
+      signInWithEmailAndPassword
+
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import app from "./js/firebase-config.js";
+
+    // =====================================================
+    // REFS
+    // =====================================================
+
+    const auth        = getAuth(app);
+
+    // =====================================================
+    // PERSISTÊNCIA DE SESSÃO
+    // Precisa ser IGUAL à usada em auth-guard.js. Se o login
+    // usa persistência padrão (LOCAL/IndexedDB) e a página
+    // seguinte troca para SESSION, o Firebase precisa migrar
+    // a sessão entre storages — e essa migração pode perder
+    // a corrida com o auto-restore da sessão, causando o
+    // bug de "loga, volta pro login, loga de novo e aí fica".
+    // Definindo aqui ANTES do signIn, elimina essa migração.
+    // =====================================================
+
+    await setPersistence(auth, browserSessionPersistence);
+
+    const loginForm   = document.getElementById("loginForm");
+    const emailInput  = document.getElementById("email");
+    const senhaInput  = document.getElementById("senha");
+    const loginBtn    = loginForm.querySelector(".login-btn");
+
+    const erroModal   = document.getElementById("erroModal");
+    const fecharErro  = document.getElementById("fecharErro");
+    const erroTexto   = document.getElementById("erroTexto");
+
+    // =====================================================
+    // HELPERS MODAL
+    // =====================================================
+
+    function mostrarErro(msg) {
+
+      erroTexto.textContent = msg || "E-mail ou senha inválidos.";
+      erroModal.classList.add("active");
+
+    }
+
+    function fecharModal() {
+
+      erroModal.classList.remove("active");
+
+    }
+
+    // =====================================================
+    // MAPEAR CÓDIGOS DE ERRO FIREBASE → PT-BR
+    // =====================================================
+
+    function mensagemErro(code) {
+
+      const mapa = {
+        "auth/invalid-email"       : "E-mail inválido.",
+        "auth/user-disabled"       : "Usuário desativado. Fale com o administrador.",
+        "auth/user-not-found"      : "E-mail não encontrado.",
+        "auth/wrong-password"      : "Senha incorreta.",
+        "auth/invalid-credential"  : "E-mail ou senha inválidos.",
+        "auth/too-many-requests"   : "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+        "auth/network-request-failed" : "Falha de rede. Verifique sua conexão.",
+      };
+
+      return mapa[code] || "Erro ao fazer login. Tente novamente.";
+
+    }
+
+    // =====================================================
+    // SUBMIT
+    // =====================================================
+
+    loginForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+      const senha = senhaInput.value;
+
+      // --- feedback visual no botão ---
+
+      loginBtn.disabled     = true;
+      loginBtn.textContent  = "Entrando...";
+
+      try {
+
+        await signInWithEmailAndPassword(auth, email, senha);
+
+        // Redireciona para tela de início após login
+        window.location.href = "inicio.html";
+
+      } catch (err) {
+
+        mostrarErro(mensagemErro(err.code));
+
+        loginBtn.disabled    = false;
+        loginBtn.textContent = "Entrar";
+
+      }
+
+    });
+
+    // =====================================================
+    // FECHAR MODAL
+    // =====================================================
+
+    fecharErro.addEventListener("click", fecharModal);
+
+    erroModal.addEventListener("click", (e) => {
+
+      if (e.target === erroModal) fecharModal();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+  <script>
+    (function(){
+      const grid = document.getElementById('pulseGrid');
+      const TOTAL_CELLS = 60;
+      let html = '';
+      for(let i = 0; i < TOTAL_CELLS; i++){
+        const delay = (Math.random() * 3).toFixed(2);
+        html += `<div class="pulse-cell" style="animation-delay:${delay}s"></div>`;
+      }
+      grid.innerHTML = html;
+    })();
+  </script>

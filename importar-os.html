@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAVI OS • Importar O.S</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <!-- SheetJS para ler Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    input,textarea,select,button{
+      font-family:'Inter',sans-serif;
+    }
+
+    h1,h2,h3{ letter-spacing:-0.4px; color:#001e3d; }
+    a{ text-decoration:none; color:inherit; }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%; height:70px;
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      position:sticky; top:0; z-index:999;
+    }
+
+    .topbar-left{ display:flex; align-items:center; }
+
+    .back-button{
+      width:38px; height:38px;
+      border-radius:8px; background:#f1f5f9;
+      display:flex; align-items:center;
+      justify-content:center;
+      margin-right:18px; transition:0.2s;
+    }
+
+    .back-button:hover{ background:#e2e8f0; }
+    .back-button img{ width:38px; height:38px; }
+
+    .logo-area{ display:flex; align-items:center; gap:14px; }
+
+    .logo{
+      width:40px; height:40px;
+      border-radius:8px; overflow:hidden;
+      background:transparent; border:none;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo-img{ width:102%; height:102%; object-fit:contain; }
+
+    .logo-text{ display:flex; flex-direction:column; }
+
+    .logo-text strong{
+      font-size:16px; font-weight:700;
+      color:#001e3d; line-height:1;
+    }
+
+    .logo-text span{ font-size:11px; color:#64748b; margin-top:4px; }
+
+    .user-box{ display:flex; align-items:center; gap:12px; }
+
+    .avatar{
+      width:38px; height:38px; border-radius:50%;
+      background:#e2e8f0; display:flex;
+      align-items:center; justify-content:center;
+      font-weight:700; color:#475569; font-size:13px;
+    }
+
+    .user-info{ display:flex; flex-direction:column; }
+    .user-info strong{ font-size:13px; font-weight:700; color:#001e3d; }
+    .user-info span{ font-size:11px; color:#64748b; }
+
+    .logout-btn{
+      height:38px; padding:0 16px; border:none;
+      border-radius:8px; background:#ef4444;
+      color:#fff; font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s; margin-right:10px;
+    }
+
+    .logout-btn:hover{ background:#dc2626; }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%; max-width:900px;
+      margin:auto; padding:40px 32px;
+    }
+
+    .hero{ margin-bottom:28px; }
+
+    .breadcrumb{
+      font-size:11px; font-weight:700;
+      color:#64748b; text-transform:uppercase;
+      margin-bottom:10px; letter-spacing:0.5px;
+    }
+
+    .hero h1{ font-size:28px; font-weight:700; margin-bottom:8px; }
+
+    .hero p{ font-size:14px; color:#64748b; line-height:1.6; }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      padding:28px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom:24px;
+    }
+
+    .card-title{
+      font-size:16px; font-weight:700;
+      color:#001e3d; margin-bottom:16px;
+      padding-bottom:14px;
+      border-bottom:1px solid #f1f5f9;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    /* =========================================================
+       UPLOAD AREA
+    ========================================================= */
+
+    .upload-area{
+      border:2px dashed #cbd5e1;
+      border-radius:12px;
+      padding:40px;
+      text-align:center;
+      cursor:pointer;
+      transition:0.2s;
+      background:#fafafa;
+      position:relative;
+    }
+
+    .upload-area:hover{
+      border-color:#004b3a;
+      background:#f0fdf4;
+    }
+
+    .upload-area.drag-over{
+      border-color:#004b3a;
+      background:#f0fdf4;
+    }
+
+    .upload-area input{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      cursor:pointer;
+      width:100%;
+      height:100%;
+    }
+
+    .upload-icon{ font-size:40px; margin-bottom:12px; }
+
+    .upload-area h3{
+      font-size:16px; font-weight:700;
+      color:#001e3d; margin-bottom:6px;
+    }
+
+    .upload-area p{
+      font-size:13px; color:#64748b;
+    }
+
+    .upload-area.arquivo-selecionado{
+      border-color:#004b3a;
+      background:#f0fdf4;
+    }
+
+    .arquivo-nome{
+      font-size:14px; font-weight:700;
+      color:#004b3a; margin-top:10px;
+    }
+
+    /* =========================================================
+       PREVIEW TABLE
+    ========================================================= */
+
+    .preview-header{
+      display:flex; align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px; flex-wrap:wrap; gap:12px;
+    }
+
+    .preview-stats{
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+
+    .stat-pill{
+      display:inline-flex; align-items:center;
+      gap:6px; padding:4px 12px;
+      border-radius:999px; font-size:12px; font-weight:700;
+      cursor:pointer;
+      transition:0.15s;
+      user-select:none;
+    }
+
+    .stat-pill:hover{
+      opacity:0.8;
+      transform:translateY(-1px);
+    }
+
+    .stat-pill.ativo{
+      outline:2px solid currentColor;
+      outline-offset:2px;
+    }
+
+    .stat-pill.total{ background:#f0f5ff; color:#1e40af; }
+    .stat-pill.ok{ background:#f0fdf4; color:#166534; }
+    .stat-pill.aviso{ background:#fffbeb; color:#92400e; }
+    .stat-pill.erro{ background:#fef2f2; color:#991b1b; }
+
+    /* =========================================================
+       EDIÇÃO INLINE
+    ========================================================= */
+
+    .btn-editar{
+      height:28px; padding:0 12px;
+      border:none; border-radius:6px;
+      background:#f1f5f9; color:#334155;
+      font-size:11px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      white-space:nowrap;
+    }
+
+    .btn-editar:hover{ background:#e2e8f0; }
+
+    .btn-salvar-linha{
+      height:28px; padding:0 12px;
+      border:none; border-radius:6px;
+      background:#004b3a; color:#fff;
+      font-size:11px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      white-space:nowrap;
+    }
+
+    .btn-salvar-linha:hover{ background:#003327; }
+
+    .btn-cancelar-linha{
+      height:28px; padding:0 10px;
+      border:none; border-radius:6px;
+      background:#fee2e2; color:#dc2626;
+      font-size:11px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+    }
+
+    .btn-cancelar-linha:hover{ background:#fecaca; }
+
+    .input-inline{
+      width:100%;
+      height:32px;
+      border:1px solid #cbd5e1;
+      border-radius:6px;
+      padding:0 8px;
+      font-size:12px;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      transition:0.2s;
+      background:#fff;
+    }
+
+    .input-inline:focus{
+      border-color:#004b3a;
+      box-shadow:0 0 0 2px rgba(0,75,58,0.10);
+    }
+
+    .select-inline{
+      width:100%;
+      height:32px;
+      border:1px solid #cbd5e1;
+      border-radius:6px;
+      padding:0 6px;
+      font-size:12px;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      background:#fff;
+    }
+
+    tr.row-editando td{
+      background:#f0fdf4 !important;
+      border-top:1px solid #bbf7d0;
+    }
+
+    .table-wrap{
+      overflow-x:auto;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+    }
+
+    table{
+      width:100%; border-collapse:collapse;
+      font-size:13px;
+    }
+
+    thead{ background:#f8fafc; }
+
+    th{
+      padding:10px 14px; text-align:left;
+      font-size:11px; font-weight:700;
+      color:#64748b; text-transform:uppercase;
+      letter-spacing:0.4px; white-space:nowrap;
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    td{
+      padding:10px 14px;
+      border-top:1px solid #f1f5f9;
+      color:#334155; vertical-align:middle;
+    }
+
+    tr:hover td{ background:#fafafa; }
+
+    tr.row-erro td{ background:#fef2f2; }
+    tr.row-aviso td{ background:#fffbeb; }
+    tr.row-ok td{ background:#ffffff; }
+
+    .status-pill{
+      display:inline-flex; align-items:center;
+      gap:4px; padding:3px 8px;
+      border-radius:999px; font-size:11px; font-weight:700;
+      white-space:nowrap;
+    }
+
+    .status-pill.ok{ background:#f0fdf4; color:#166534; }
+    .status-pill.aviso{ background:#fffbeb; color:#92400e; }
+    .status-pill.erro{ background:#fef2f2; color:#991b1b; }
+
+    .motivo{
+      font-size:11px; color:#64748b;
+      font-style:italic; margin-top:2px;
+    }
+
+    /* =========================================================
+       BOTÕES
+    ========================================================= */
+
+    .actions{
+      display:flex; gap:12px;
+      justify-content:flex-end;
+      margin-top:20px; flex-wrap:wrap;
+    }
+
+    .btn{
+      height:46px; padding:0 24px;
+      border:none; border-radius:10px;
+      font-size:14px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+
+    .btn-primary{
+      background:#004b3a; color:#fff;
+    }
+
+    .btn-primary:hover:not(:disabled){
+      background:#003327;
+    }
+
+    .btn-primary:disabled{
+      opacity:0.45; cursor:not-allowed;
+    }
+
+    .btn-ghost{
+      background:#f1f5f9; color:#334155;
+      border:1px solid #e2e8f0;
+    }
+
+    .btn-ghost:hover{ background:#e2e8f0; }
+
+    /* =========================================================
+       LOG RESULTADO
+    ========================================================= */
+
+    .log-container{
+      display:none; flex-direction:column;
+      gap:6px; margin-top:20px;
+      max-height:300px; overflow-y:auto;
+    }
+
+    .log-container.visivel{ display:flex; }
+
+    .log-item{
+      display:flex; align-items:flex-start;
+      gap:10px; padding:10px 14px;
+      border-radius:8px; font-size:13px;
+      line-height:1.5;
+      animation:fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(4px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .log-item.info{ background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; }
+    .log-item.sucesso{ background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+    .log-item.erro{ background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .log-item.aviso{ background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
+    .log-item.resumo{ background:#004b3a; color:#fff; border:none; font-weight:700; font-size:14px; }
+
+    .log-icon{ flex-shrink:0; font-size:16px; }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed; inset:0;
+      background:rgba(255,255,255,0.96);
+      display:flex; align-items:center;
+      justify-content:center; flex-direction:column;
+      z-index:99999; opacity:0; visibility:hidden; transition:0.3s;
+    }
+
+    .loading-overlay.show{ opacity:1; visibility:visible; }
+    .loading-overlay img{ width:180px; max-width:80vw; }
+
+    .loading-text{
+      margin-top:18px; font-size:14px;
+      font-weight:600; color:#334155; text-align:center;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:640px){
+      .topbar{ padding:0 20px; }
+      .container{ padding:20px; }
+      .hero h1{ font-size:22px; }
+      .upload-area{ padding:24px; }
+      .actions{ justify-content:stretch; }
+      .btn{ flex:1; justify-content:center; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" class="logo-img" />
+        </div>
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Importar O.S</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="user-box">
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+    
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="breadcrumb">Painel › O.S › Importar</div>
+      <h1>Importar O.S via Excel</h1>
+      <p>
+        Faça upload de uma planilha XLS/XLSX no padrão PAVI
+        para cadastrar múltiplas ordens de serviço de uma só vez.
+      </p>
+    </section>
+
+    <!-- UPLOAD -->
+
+    <div class="card" id="cardUpload">
+
+      <div class="card-title">
+        📂 Selecionar planilha
+      </div>
+
+      <div
+        class="upload-area"
+        id="uploadArea"
+      >
+
+        <input
+          type="file"
+          id="excelInput"
+          accept=".xls,.xlsx"
+        />
+
+        <div class="upload-icon">📊</div>
+
+        <h3>Arraste o arquivo aqui</h3>
+
+        <p>ou clique para selecionar</p>
+
+        <p style="margin-top:8px;font-size:12px;color:#94a3b8;">
+          Suporte: .xls e .xlsx
+        </p>
+
+        <div
+          class="arquivo-nome"
+          id="arquivoNome"
+          style="display:none;"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- PREVIEW -->
+
+    <div class="card" id="cardPreview" style="display:none;">
+
+      <div class="card-title">
+        🔍 Pré-visualização
+      </div>
+
+      <div class="preview-header">
+
+        <div class="preview-stats" id="previewStats"></div>
+
+        <div style="display:flex;gap:10px;">
+
+          <button
+            class="btn btn-ghost"
+            id="btnLimpar"
+            type="button"
+          >
+            Cancelar
+          </button>
+
+          <button
+            class="btn btn-primary"
+            id="btnImportar"
+            type="button"
+          >
+            ✅ Importar O.S válidas
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>O.S</th>
+              <th>Data</th>
+              <th>Nome</th>
+              <th>Endereço</th>
+              <th>Bairro</th>
+              <th>Telefone</th>
+              <th>Material</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody id="previewBody"></tbody>
+
+        </table>
+
+      </div>
+
+      <!-- LOG -->
+
+      <div class="log-container" id="logContainer"></div>
+
+    </div>
+
+  </main>
+
+  <!-- LOADING -->
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading" />
+    <div class="loading-text" id="loadingText">Processando...</div>
+  </div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+  <script type="module" src="js/importar-os.js"></script>
+
+</body>
+</html>

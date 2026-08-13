@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    PAVI OS • Detalhes da O.S
+  </title>
+
+  <link
+    rel="icon"
+    href="img/fsl.jpg"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/upload-anexos.css"
+  >
+
+  <style>
+
+    /* =========================================================
+       INTER FONT
+    ========================================================= */
+
+    @font-face{
+
+      font-family:'Inter';
+
+      src:url(
+        'fonts/Inter-VariableFont_opsz,wght.ttf'
+      ) format('truetype');
+
+      font-weight:100 900;
+
+      font-style:normal;
+
+    }
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+    }
+
+    body{
+
+      font-family:'Inter',sans-serif;
+
+      background:#f8fafc;
+
+      color:#0f172a;
+
+      min-height:100vh;
+
+      -webkit-font-smoothing:antialiased;
+
+      -moz-osx-font-smoothing:grayscale;
+
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+
+      font-family:'Inter',sans-serif;
+
+    }
+
+    h1,h2,h3,h4,h5{
+
+      letter-spacing:-0.4px;
+
+      color:#001e3d;
+
+    }
+
+    a{
+
+      text-decoration:none;
+
+      color:inherit;
+
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+
+      width:100%;
+      height:70px;
+
+      background:#ffffff;
+
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 32px;
+
+      position:sticky;
+
+      top:0;
+
+      z-index:999;
+
+    }
+
+    .topbar-left{
+
+      display:flex;
+      align-items:center;
+
+    }
+
+    .back-button{
+
+      width:38px;
+      height:38px;
+
+      border-radius:8px;
+
+      background:#f1f5f9;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      transition:0.2s;
+
+      margin-right:18px;
+
+    }
+
+    .back-button:hover{
+
+      background:#e2e8f0;
+
+    }
+
+    .back-button img{
+
+      width:18px;
+      height:18px;
+
+    }
+
+    .logo-area{
+
+      display:flex;
+      align-items:center;
+
+      gap:14px;
+
+    }
+
+    .logo{
+
+      width:40px;
+      height:40px;
+
+      border-radius:8px;
+
+      background:#004b3a;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      color:#fff;
+
+      font-size:18px;
+      font-weight:700;
+
+    }
+
+    .logo-text{
+
+      display:flex;
+      flex-direction:column;
+
+    }
+
+    .logo-text strong{
+
+      font-size:16px;
+      font-weight:700;
+
+    }
+
+    .logo-text span{
+
+      font-size:11px;
+
+      color:#64748b;
+
+      margin-top:4px;
+
+    }
+
+    /* =========================================================
+       USER
+    ========================================================= */
+
+    .user-box{
+
+      display:flex;
+      align-items:center;
+
+      gap:12px;
+
+    }
+
+    .logout-btn{
+
+      height:38px;
+
+      padding:0 16px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#ef4444;
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+      margin-right:10px;
+
+    }
+
+    .logout-btn:hover{
+
+      background:#dc2626;
+
+    }
+
+    .pdf-btn{
+
+      height:38px;
+
+      padding:0 16px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#2563eb;
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+      margin-right:10px;
+
+    }
+
+    .pdf-btn:hover{
+
+      background:#1d4ed8;
+
+    }
+
+    .avatar{
+
+      width:38px;
+      height:38px;
+
+      border-radius:50%;
+
+      background:#e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:13px;
+      font-weight:700;
+
+    }
+
+    .user-info{
+
+      display:flex;
+      flex-direction:column;
+
+    }
+
+    .user-info strong{
+
+      font-size:13px;
+      font-weight:700;
+
+    }
+
+    .user-info span{
+
+      font-size:11px;
+
+      color:#64748b;
+
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+
+      width:100%;
+      max-width:1400px;
+
+      margin:auto;
+
+      padding:32px;
+
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+
+      margin-bottom:28px;
+
+    }
+
+    .breadcrumb{
+
+      font-size:11px;
+      font-weight:700;
+
+      color:#64748b;
+
+      text-transform:uppercase;
+
+      margin-bottom:10px;
+
+      letter-spacing:0.5px;
+
+    }
+
+    .hero-top{
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      flex-wrap:wrap;
+
+      gap:20px;
+
+    }
+
+    .hero h1{
+
+      font-size:28px;
+      font-weight:700;
+
+      margin-bottom:8px;
+
+    }
+
+    .hero p{
+
+      font-size:14px;
+
+      color:#64748b;
+
+    }
+
+    .status{
+
+      padding:7px 12px;
+
+      border-radius:6px;
+
+      background:#fef3c7;
+
+      color:#92400e;
+
+      border:1px solid #fde68a;
+
+      font-size:11px;
+      font-weight:700;
+
+      text-transform:uppercase;
+
+      letter-spacing:0.5px;
+
+    }
+
+    /* =========================================================
+       GRID
+    ========================================================= */
+
+    .content-grid{
+
+      display:grid;
+
+      grid-template-columns:1fr 360px;
+
+      gap:24px;
+
+      align-items:start;
+
+    }
+
+    .right-column{
+
+      display:flex;
+      flex-direction:column;
+
+      gap:24px;
+
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+
+      background:#ffffff;
+
+      border-radius:12px;
+
+      border:1px solid #e2e8f0;
+
+      padding:28px;
+
+      box-shadow:
+      0 1px 3px rgba(0,0,0,0.05);
+
+      transition:0.2s;
+
+    }
+
+    .card-disabled{
+
+      opacity:0.72;
+
+    }
+
+    .card-title{
+
+      font-size:18px;
+      font-weight:700;
+
+      margin-bottom:22px;
+
+      padding-bottom:14px;
+
+      border-bottom:1px solid #f1f5f9;
+
+    }
+
+    /* =========================================================
+       INFO
+    ========================================================= */
+
+    .info-list{
+
+      display:flex;
+      flex-direction:column;
+
+      gap:18px;
+
+    }
+
+    .info-item{
+
+      display:flex;
+      flex-direction:column;
+
+      gap:6px;
+
+    }
+
+    .info-label{
+
+      font-size:11px;
+      font-weight:700;
+
+      text-transform:uppercase;
+
+      color:#64748b;
+
+      letter-spacing:0.5px;
+
+    }
+
+    .info-value{
+
+      font-size:14px;
+
+      line-height:1.6;
+
+      font-weight:500;
+
+    }
+
+    /* =========================================================
+       TIMELINE
+    ========================================================= */
+
+    .timeline{
+
+      margin-top:32px;
+
+      padding-top:24px;
+
+      border-top:1px dashed #e2e8f0;
+
+      display:flex;
+      flex-direction:column;
+
+      gap:14px;
+
+    }
+
+    /* =========================================================
+       FORM
+    ========================================================= */
+
+    .form-group{
+
+      margin-bottom:18px;
+
+    }
+
+    .form-group label{
+
+      display:block;
+
+      font-size:13px;
+      font-weight:600;
+
+      margin-bottom:8px;
+
+      color:#475569;
+
+    }
+
+    .form-group input,
+    .form-group textarea{
+
+      width:100%;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:8px;
+
+      padding:12px 14px;
+
+      font-size:14px;
+
+      outline:none;
+
+    }
+
+    .form-group textarea{
+
+      min-height:130px;
+
+      resize:none;
+
+    }
+
+    /* =========================================================
+       BOTÕES EDITAR / CANCELAR
+    ========================================================= */
+
+    .editar-btn{
+
+      height:38px;
+      padding:0 16px;
+      border:none;
+      border-radius:8px;
+      background:#f59e0b;
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      margin-right:10px;
+
+    }
+
+    .editar-btn:hover{ background:#d97706; }
+
+    .editar-btn.modo-salvar{ background:#004b3a; }
+
+    .editar-btn.modo-salvar:hover{ background:#003327; }
+
+    /* =========================================================
+       CARD CANCELAMENTO
+    ========================================================= */
+
+    .cancelar-btn{
+
+      height:38px;
+      padding:0 18px;
+      border:none;
+      border-radius:8px;
+      background:#fef2f2;
+      color:#dc2626;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      display:none;
+
+    }
+
+    .cancelar-btn:hover{
+      background:#fee2e2;
+      color:#b91c1c;
+    }
+
+    .cancelamento-card{
+
+      background:#fff5f5;
+      border:1px solid #fecaca;
+      border-radius:14px;
+      padding:24px;
+      margin-top:20px;
+      display:none;
+
+    }
+
+    .cancelamento-card .card-title{
+      color:#dc2626;
+    }
+
+    .cancelamento-card textarea{
+
+      width:100%;
+      min-height:100px;
+      border:1px solid #fecaca;
+      border-radius:10px;
+      padding:12px;
+      font-size:14px;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      resize:vertical;
+      transition:0.2s;
+      background:#fff;
+
+    }
+
+    .cancelamento-card textarea:focus{
+
+      border-color:#dc2626;
+      box-shadow:0 0 0 3px rgba(220,38,38,.1);
+
+    }
+
+    .btn-confirmar-cancelamento{
+
+      height:42px;
+      padding:0 22px;
+      border:none;
+      border-radius:10px;
+      background:#dc2626;
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      margin-top:14px;
+
+    }
+
+    .btn-confirmar-cancelamento:hover{ background:#b91c1c; }
+    .btn-confirmar-cancelamento:disabled{ opacity:0.4; cursor:not-allowed; }
+
+    .cancelar-btn{
+
+      height:38px;
+      padding:0 16px;
+      border:none;
+      border-radius:8px;
+      background:#f1f5f9;
+      color:#334155;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      margin-right:6px;
+      display:none;
+
+    }
+
+    .cancelar-btn:hover{ background:#e2e8f0; }
+
+    /* =========================================================
+       MODO EDIÇÃO — INPUTS
+    ========================================================= */
+
+    .info-value input,
+    .info-value select{
+
+      width:100%;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      padding:8px 12px;
+      font-size:14px;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      transition:0.2s;
+      background:#fff;
+
+    }
+
+    .info-value input:focus,
+    .info-value select:focus{
+
+      border-color:#004b3a;
+      box-shadow:0 0 0 3px rgba(0,75,58,0.10);
+
+    }
+
+    /* =========================================================
+       TIMELINE — ÍCONES POR TIPO
+    ========================================================= */
+
+    .timeline-item{
+
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:8px;
+      padding:14px 16px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+
+    }
+
+    .timeline-tipo-icon{
+
+      font-size:18px;
+      flex-shrink:0;
+      margin-top:1px;
+
+    }
+
+    .timeline-corpo{ flex:1; }
+
+    .timeline-date{
+
+      font-size:11px;
+      font-weight:700;
+      color:#107c41;
+      margin-bottom:4px;
+
+    }
+
+    .timeline-usuario{
+
+      font-size:12px;
+      font-weight:700;
+      color:#001e3d;
+      margin-bottom:3px;
+
+    }
+
+    .timeline-text{
+
+      font-size:13px;
+      line-height:1.6;
+      color:#334155;
+
+    }
+
+    /* =========================================================
+       BUTTON
+    ========================================================= */
+
+    .save-btn{
+
+      width:100%;
+      height:42px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#004b3a;
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+    }
+
+    .save-btn:hover{
+
+      background:#003327;
+
+    }
+
+    /* =========================================================
+       MODAL CONFIRMAR DELETAR ANEXO
+    ========================================================= */
+
+    .confirm-modal-overlay{
+
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(0,0,0,0.45);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      z-index:9998;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.2s;
+
+      padding:20px;
+
+      backdrop-filter:blur(4px);
+
+    }
+
+    .confirm-modal-overlay.show{
+
+      opacity:1;
+      visibility:visible;
+
+    }
+
+    .confirm-modal{
+
+      background:#ffffff;
+
+      width:100%;
+      max-width:400px;
+
+      border-radius:20px;
+
+      padding:32px 28px;
+
+      text-align:center;
+
+      box-shadow:
+        0 20px 60px rgba(0,0,0,0.2);
+
+      transform:scale(0.95);
+
+      transition:0.2s;
+
+    }
+
+    .confirm-modal-overlay.show .confirm-modal{
+
+      transform:scale(1);
+
+    }
+
+    .confirm-modal img{
+
+      width:160px;
+
+      margin-bottom:18px;
+
+    }
+
+    .confirm-modal h2{
+
+      font-size:20px;
+      font-weight:700;
+
+      color:#001e3d;
+
+      margin-bottom:10px;
+
+    }
+
+    .confirm-modal p{
+
+      font-size:14px;
+
+      color:#64748b;
+
+      line-height:1.6;
+
+      margin-bottom:24px;
+
+    }
+
+    .confirm-modal-nome{
+
+      font-weight:700;
+
+      color:#334155;
+
+    }
+
+    .confirm-modal-actions{
+
+      display:flex;
+
+      gap:12px;
+
+    }
+
+    .confirm-modal-btn{
+
+      flex:1;
+
+      height:46px;
+
+      border:none;
+
+      border-radius:10px;
+
+      font-size:14px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+      font-family:'Inter',sans-serif;
+
+    }
+
+    .confirm-modal-cancelar{
+
+      background:#f1f5f9;
+
+      color:#334155;
+
+    }
+
+    .confirm-modal-cancelar:hover{
+
+      background:#e2e8f0;
+
+    }
+
+    .confirm-modal-deletar{
+
+      background:#dc2626;
+
+      color:#fff;
+
+    }
+
+    .confirm-modal-deletar:hover{
+
+      background:#b91c1c;
+
+    }
+
+    /* =========================================================
+       LOADING - AJUSTADO COM POINTER-EVENTS
+    ========================================================= */
+
+    .loading-overlay{
+
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.95);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      pointer-events:none;
+
+      transition:0.3s;
+
+    }
+
+    .loading-overlay.show{
+
+      opacity:1;
+
+      visibility:visible;
+
+      pointer-events:auto;
+
+    }
+
+    .loading-overlay img{
+
+      width:180px;
+
+      max-width:80vw;
+
+      object-fit:contain;
+
+    }
+
+    .loading-text{
+
+      margin-top:18px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:#334155;
+
+    }
+
+    /* =========================================================
+       PDF AREA
+    ========================================================= */
+
+    .pdf-hidden{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:800px;
+
+      background:#ffffff;
+
+      padding:0;
+
+      z-index:-9999;
+
+      visibility:hidden;
+
+    }
+
+    .pdf-visible{
+
+      visibility:visible;
+
+      z-index:999999;
+
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:1000px){
+
+      .content-grid{
+
+        grid-template-columns:1fr;
+
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .topbar{
+
+        padding:0 20px;
+
+      }
+
+      .container{
+
+        padding:20px;
+
+      }
+
+      .card{
+
+        padding:22px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a
+        href="gestao-os.html"
+        class="back-button"
+      >
+
+        <img
+          src="img/voltar.png"
+          alt="Voltar"
+        >
+
+      </a>
+
+      <div class="logo-area">
+
+        <div class="logo">
+          P
+        </div>
+
+        <div class="logo-text">
+
+          <strong>
+            PAVI OS
+          </strong>
+
+          <span>
+            Detalhes da O.S
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="user-box">
+
+      <button
+        id="logoutBtn"
+        class="logout-btn"
+      >
+
+        Sair
+
+      </button>
+
+      <button
+        id="cancelarEditBtn"
+        class="cancelar-btn"
+      >
+
+        Cancelar
+
+      </button>
+
+      <button
+        id="editarBtn"
+        class="editar-btn"
+        style="display:none;"
+      >
+
+        ✏️ Editar O.S
+
+      </button>
+
+      <button
+        id="pdfBtn"
+        class="pdf-btn"
+      >
+
+        PDF
+
+      </button>
+
+      <button
+        id="cancelarOsBtn"
+        class="cancelar-btn"
+      >
+
+        ✕ Cancelar O.S
+
+      </button>
+
+      
+
+      <div class="user-info">
+
+        <strong id="userName">
+          Usuário
+        </strong>
+
+        <span id="userRole">
+          Perfil
+        </span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">
+        Painel › O.S › Gestão O.S › Detalhes
+      </div>
+
+      <div class="hero-top">
+
+        <div>
+
+          <h1 id="osNumero">
+            O.S
+          </h1>
+
+          <p>
+            Acompanhamento operacional da ordem de serviço.
+          </p>
+
+        </div>
+
+        <div
+          class="status"
+          id="osStatus"
+        ></div>
+
+      </div>
+
+    </section>
+
+    <section class="content-grid">
+
+      <div
+        class="card"
+        id="leftCard"
+      >
+
+        <h2 class="card-title">
+          Informações da O.S
+        </h2>
+
+        <div class="info-list">
+
+          <div class="info-item">
+            <span class="info-label">Data de Abertura</span>
+            <span class="info-value" id="osDataAbertura" data-raw=""></span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Nome</span>
+            <span class="info-value" id="osNome"></span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Telefone</span>
+            <span class="info-value" id="osTelefone"></span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Endereço</span>
+            <span class="info-value" id="osEndereco"></span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Bairro</span>
+            <span class="info-value" id="osBairro"></span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Material</span>
+            <span class="info-value" id="osMaterial"></span>
+          </div>
+
+          <div class="info-item" id="osDataColetaItem" style="display:none;">
+            <span class="info-label">Data da Coleta</span>
+            <span class="info-value" id="osDataColeta"></span>
+          </div>
+
+        </div>
+
+        <div
+          class="timeline"
+          id="timelineContainer"
+        ></div>
+
+        <div
+          class="timeline"
+          id="anexosContainer"
+        >
+
+          <h3
+            style="
+              font-size:16px;
+              margin-bottom:12px;
+            "
+          >
+
+            Anexos da Finalização
+
+          </h3>
+
+          <div id="anexosLista">
+
+            <span
+              style="
+                color:#94a3b8;
+                font-size:13px;
+              "
+            >
+
+              Nenhum anexo enviado.
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="right-column">
+
+        <!-- CARD COMPARTILHAR PDF (ADMIN) -->
+
+        <div
+          class="card"
+          id="compartilharCard"
+          style="display:none;"
+        >
+
+          <h2 class="card-title">
+            🔗 Buscar PDF de outra O.S
+          </h2>
+
+          <p
+            style="
+              font-size:13px;
+              color:#64748b;
+              margin-bottom:16px;
+            "
+          >
+            Busque uma O.S que já tenha PDF
+            e copie os anexos para esta O.S.
+          </p>
+
+          <div class="form-group">
+
+            <label>
+              Número da O.S com PDF
+            </label>
+
+            <div style="display:flex;gap:8px;">
+
+              <input
+                type="text"
+                id="compartilharBuscaInput"
+                placeholder="Ex: 04268"
+                autocomplete="off"
+                style="flex:1;"
+              />
+
+              <button
+                class="save-btn"
+                id="compartilharBuscarBtn"
+                style="width:auto;padding:0 16px;white-space:nowrap;"
+              >
+                Buscar
+              </button>
+
+            </div>
+
+          </div>
+
+          <div
+            id="compartilharResultado"
+            style="display:none;"
+          >
+
+            <div
+              id="compartilharOsInfo"
+              style="
+                background:#f8fafc;
+                border:1px solid #e2e8f0;
+                border-radius:8px;
+                padding:12px 14px;
+                margin-bottom:14px;
+                font-size:13px;
+                color:#334155;
+              "
+            ></div>
+
+            <button
+              class="save-btn"
+              id="compartilharConfirmarBtn"
+            >
+              Copiar PDF para esta O.S
+            </button>
+
+          </div>
+
+          <p
+            id="compartilharErro"
+            style="
+              font-size:13px;
+              color:#ef4444;
+              margin-top:8px;
+              display:none;
+            "
+          ></p>
+
+        </div>
+
+        <!-- CARD ANEXAR PDF AVULSO (ADMIN) -->
+
+        <div
+          class="card"
+          id="anexoAvulsoCard"
+          style="display:none;"
+        >
+
+          <h2 class="card-title">
+            📎 Anexar PDF
+          </h2>
+
+          <p
+            style="
+              font-size:13px;
+              color:#64748b;
+              margin-bottom:16px;
+            "
+          >
+            Envie um PDF a qualquer momento,
+            independente do status da O.S.
+          </p>
+
+          <input
+            type="file"
+            id="anexoAvulsoInput"
+            accept=".pdf"
+            hidden
+          />
+
+          <label
+            for="anexoAvulsoInput"
+            class="upload-btn"
+            id="anexoAvulsoLabel"
+            style="margin-bottom:12px;display:inline-flex;"
+          >
+            ＋ Selecionar PDF
+          </label>
+
+          <div
+            id="anexoAvulsoNome"
+            style="
+              font-size:13px;
+              color:#64748b;
+              margin-bottom:14px;
+              font-style:italic;
+            "
+          >
+            Nenhum arquivo selecionado.
+          </div>
+
+          <button
+            class="save-btn"
+            id="anexoAvulsoBtn"
+            disabled
+          >
+            Enviar anexo
+          </button>
+
+        </div>
+
+        <div
+          class="card"
+          id="atualizacaoCard"
+          style="display:none;"
+        >
+
+          <h2 class="card-title">
+            💬 Postar Atualização
+          </h2>
+
+          <div class="form-group">
+
+            <label>
+              Comentário sobre a situação atual
+            </label>
+
+            <textarea
+              id="atualizacaoTexto"
+              placeholder="Descreva a situação atual da O.S..."
+              maxlength="500"
+            ></textarea>
+
+          </div>
+
+          <button
+            class="save-btn"
+            id="postarAtualizacaoBtn"
+          >
+
+            Postar atualização
+
+          </button>
+
+        </div>
+
+        <div
+          class="card"
+          id="finalizacaoCard"
+        >
+
+          <h2 class="card-title">
+            Finalização da Coleta
+          </h2>
+
+          <div class="form-group">
+
+            <label>
+              Data da coleta
+            </label>
+
+            <input
+              type="date"
+              id="dataColeta"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>
+              Observação da coleta
+            </label>
+
+            <textarea
+              id="observacaoColeta"
+              placeholder="Digite informações adicionais da coleta..."
+            ></textarea>
+
+          </div>
+
+          <div id="uploadAnexosComponent"></div>
+
+          <button
+            class="save-btn"
+            id="finalizarBtn"
+          >
+
+            Finalizar O.S
+
+          </button>
+
+        </div>
+
+        <!-- =========================================================
+             CARD CANCELAMENTO
+        ========================================================== -->
+
+        <div class="cancelamento-card" id="cancelamentoCard">
+
+          <h2 class="card-title">
+            ✕ Cancelar Ordem de Serviço
+          </h2>
+
+          <div class="form-group" style="margin-top:16px;">
+
+            <label>
+              Motivo do cancelamento <span style="color:#dc2626;">*</span>
+            </label>
+
+            <textarea
+              id="motivoCancelamento"
+              placeholder="Descreva o motivo do cancelamento..."
+            ></textarea>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-confirmar-cancelamento"
+            id="btnConfirmarCancelamento"
+            disabled
+          >
+            Confirmar cancelamento
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <div id="pdfArea" class="pdf-hidden">
+
+      <div
+        style="
+          padding:40px;
+          font-family:Arial,sans-serif;
+          color:#0f172a;
+        "
+      >
+
+        <h1
+          style="
+            font-size:28px;
+            margin-bottom:8px;
+          "
+        >
+
+          LAUDO OPERACIONAL
+
+        </h1>
+
+        <p
+          style="
+            color:#64748b;
+            margin-bottom:30px;
+          "
+        >
+
+          Relatório operacional da ordem de serviço.
+
+        </p>
+
+        <hr style="margin-bottom:30px;">
+
+        <h2>Informações da O.S</h2>
+
+        <p><strong>Número:</strong> <span id="pdfNumero"></span></p>
+        <p><strong>Status:</strong> <span id="pdfStatus"></span></p>
+        <p><strong>Nome:</strong> <span id="pdfNome"></span></p>
+        <p><strong>Telefone:</strong> <span id="pdfTelefone"></span></p>
+        <p><strong>Endereço:</strong> <span id="pdfEndereco"></span></p>
+        <p><strong>Bairro:</strong> <span id="pdfBairro"></span></p>
+        <p><strong>Material:</strong> <span id="pdfMaterial"></span></p>
+
+        <br>
+
+        <h2>Finalização da Coleta</h2>
+
+        <p><strong>Data da coleta:</strong> <span id="pdfDataColeta"></span></p>
+
+        <br>
+
+        <h2>Observações</h2>
+
+        <p id="pdfObservacao"></p>
+
+        <br>
+
+        <h2>Histórico Operacional</h2>
+
+        <div id="pdfTimeline"></div>
+
+        <br>
+
+        <h2>Anexos da Finalização</h2>
+
+        <div id="pdfAnexos"></div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL CONFIRMAR DELETAR ANEXO
+  ========================================================== -->
+
+  <div
+    class="confirm-modal-overlay"
+    id="confirmDeleteModal"
+  >
+
+    <div class="confirm-modal">
+
+      <img
+        src="img/duvida.gif"
+        alt="Confirmar"
+      />
+
+      <h2>Remover anexo?</h2>
+
+      <p>
+        Deseja remover o arquivo
+        <span
+          class="confirm-modal-nome"
+          id="confirmDeleteNome"
+        ></span>?
+        <br/>
+        Esta ação não pode ser desfeita.
+      </p>
+
+      <div class="confirm-modal-actions">
+
+        <button
+          type="button"
+          class="confirm-modal-btn confirm-modal-cancelar"
+          id="confirmDeleteCancelar"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="confirm-modal-btn confirm-modal-deletar"
+          id="confirmDeleteConfirmar"
+        >
+          Sim, remover
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       LOADING
+  ========================================================== -->
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+
+      Salvando atualização...
+
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script
+    type="module"
+    src="js/auth-guard.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/logout.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/user-ui.js"
+  ></script>
+
+  <script
+    type="module"
+    src="js/detalhes.js"
+  ></script>
+
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PAVI OS • Diagnóstico de Duplicatas</title>
+  <link rel="icon" href="img/fsl.jpg" />
+
+  <style>
+
+    /* =========================================================
+       FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    input,textarea,select,button{
+      font-family:'Inter',sans-serif;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%; height:70px;
+      background:#ffffff;
+      border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      position:sticky; top:0; z-index:999;
+    }
+
+    .topbar-left{ display:flex; align-items:center; }
+
+    .back-button{
+      width:38px; height:38px;
+      border-radius:8px; background:#f1f5f9;
+      display:flex; align-items:center; justify-content:center;
+      margin-right:18px; transition:0.2s;
+    }
+
+    .back-button:hover{ background:#e2e8f0; }
+    .back-button img{ width:38px; height:38px; }
+
+    .logo-area{ display:flex; align-items:center; gap:14px; }
+
+    .logo{
+      width:40px; height:40px;
+      border-radius:8px; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo img{ width:102%; height:102%; object-fit:contain; }
+
+    .logo-text{ display:flex; flex-direction:column; }
+    .logo-text strong{ font-size:16px; font-weight:700; color:#001e3d; line-height:1; }
+    .logo-text span{ font-size:11px; color:#64748b; margin-top:4px; }
+
+    .user-box{ display:flex; align-items:center; gap:12px; }
+
+    .logout-btn{
+      height:38px; padding:0 16px; border:none;
+      border-radius:8px; background:#ef4444;
+      color:#fff; font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+    }
+
+    .logout-btn:hover{ background:#dc2626; }
+
+    .user-info{ display:flex; flex-direction:column; }
+    .user-info strong{ font-size:13px; font-weight:700; color:#001e3d; }
+    .user-info span{ font-size:11px; color:#64748b; }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+      width:100%; max-width:1000px;
+      margin:auto; padding:40px 32px;
+    }
+
+    .hero{ margin-bottom:28px; }
+
+    .breadcrumb{
+      font-size:11px; font-weight:700;
+      color:#64748b; text-transform:uppercase;
+      margin-bottom:10px; letter-spacing:0.5px;
+    }
+
+    .hero h1{ font-size:28px; font-weight:700; margin-bottom:8px; color:#001e3d; }
+    .hero p{ font-size:14px; color:#64748b; line-height:1.6; }
+
+    /* =========================================================
+       CARDS SUMMARY
+    ========================================================= */
+
+    .summary-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-bottom:28px;
+    }
+
+    .summary-card{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:14px;
+      padding:20px 24px;
+      display:flex; flex-direction:column; gap:6px;
+    }
+
+    .summary-card .label{
+      font-size:11px; font-weight:700;
+      color:#64748b; text-transform:uppercase; letter-spacing:0.5px;
+    }
+
+    .summary-card .value{
+      font-size:32px; font-weight:800; color:#001e3d;
+    }
+
+    .summary-card.alerta .value{ color:#dc2626; }
+    .summary-card.ok .value{ color:#166534; }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      padding:28px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom:24px;
+    }
+
+    .card-title{
+      font-size:16px; font-weight:700;
+      color:#001e3d; margin-bottom:20px;
+      padding-bottom:14px;
+      border-bottom:1px solid #f1f5f9;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    /* =========================================================
+       GRUPO DUPLICATA
+    ========================================================= */
+
+    .grupo{
+      border:1px solid #fecaca;
+      border-radius:12px;
+      overflow:hidden;
+      margin-bottom:20px;
+    }
+
+    .grupo-header{
+      background:#fef2f2;
+      padding:14px 18px;
+      display:flex; align-items:center;
+      justify-content:space-between; gap:12px;
+      border-bottom:1px solid #fecaca;
+    }
+
+    .grupo-header strong{
+      font-size:15px; font-weight:800; color:#991b1b;
+    }
+
+    .grupo-header span{
+      font-size:12px; color:#dc2626; font-weight:600;
+    }
+
+    /* =========================================================
+       TABELA
+    ========================================================= */
+
+    .table-wrap{
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%; border-collapse:collapse; font-size:13px;
+    }
+
+    thead{ background:#f8fafc; }
+
+    th{
+      padding:10px 14px; text-align:left;
+      font-size:11px; font-weight:700; color:#64748b;
+      text-transform:uppercase; letter-spacing:0.4px;
+      white-space:nowrap; border-bottom:1px solid #e2e8f0;
+    }
+
+    td{
+      padding:10px 14px;
+      border-top:1px solid #f1f5f9;
+      color:#334155; vertical-align:middle;
+    }
+
+    tr.row-manter td{ background:#f0fdf4; }
+    tr.row-duplicado td{ background:#fff7ed; }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:4px;
+      padding:3px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; white-space:nowrap;
+    }
+
+    .badge-manter{ background:#dcfce7; color:#166534; }
+    .badge-duplicado{ background:#fed7aa; color:#9a3412; }
+
+    /* =========================================================
+       BOTÃO DELETAR
+    ========================================================= */
+
+    .btn-deletar{
+      height:32px; padding:0 14px;
+      border:none; border-radius:8px;
+      background:#fef2f2; color:#dc2626;
+      font-size:12px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      white-space:nowrap;
+    }
+
+    .btn-deletar:hover{ background:#fee2e2; }
+
+    .btn-deletar:disabled{
+      opacity:0.4; cursor:not-allowed;
+    }
+
+    /* =========================================================
+       ESTADO VAZIO
+    ========================================================= */
+
+    .empty-state{
+      text-align:center; padding:60px 20px;
+    }
+
+    .empty-state .icon{ font-size:56px; margin-bottom:16px; }
+
+    .empty-state h2{
+      font-size:20px; font-weight:700;
+      color:#166534; margin-bottom:8px;
+    }
+
+    .empty-state p{
+      font-size:14px; color:#64748b;
+    }
+
+    /* =========================================================
+       BOTÃO ESCANEAR
+    ========================================================= */
+
+    .btn-scan{
+      height:46px; padding:0 28px;
+      border:none; border-radius:10px;
+      background:#004b3a; color:#fff;
+      font-size:14px; font-weight:700;
+      cursor:pointer; transition:0.2s;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+
+    .btn-scan:hover{ background:#003327; }
+    .btn-scan:disabled{ opacity:0.5; cursor:not-allowed; }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed; inset:0;
+      background:rgba(255,255,255,0.96);
+      display:flex; align-items:center;
+      justify-content:center; flex-direction:column;
+      z-index:99999; opacity:0; visibility:hidden; transition:0.3s;
+    }
+
+    .loading-overlay.show{ opacity:1; visibility:visible; }
+    .loading-overlay img{ width:180px; max-width:80vw; }
+
+    .loading-text{
+      margin-top:18px; font-size:14px;
+      font-weight:600; color:#334155; text-align:center;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:640px){
+      .topbar{ padding:0 20px; }
+      .container{ padding:20px; }
+      .summary-grid{ grid-template-columns:1fr; }
+      .hero h1{ font-size:22px; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- =======================================================
+       HEADER
+  ======================================================== -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar" />
+      </a>
+
+      <div class="logo-area">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" />
+        </div>
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Diagnóstico de Duplicatas</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="user-box">
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- =======================================================
+       CONTAINER
+  ======================================================== -->
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="breadcrumb">Painel › Ferramentas › Diagnóstico</div>
+      <h1>Diagnóstico de Duplicatas</h1>
+      <p>
+        Escaneia todas as O.S no banco e identifica números repetidos.
+        Para cada grupo, o registro mais antigo é mantido e os demais podem ser removidos.
+      </p>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <div class="summary-grid" id="summaryGrid" style="display:none;">
+
+      <div class="summary-card">
+        <span class="label">Total de O.S</span>
+        <span class="value" id="totalOS">—</span>
+      </div>
+
+      <div class="summary-card alerta" id="cardDuplicatas">
+        <span class="label">Números duplicados</span>
+        <span class="value" id="totalDuplicatas">—</span>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">Docs excedentes</span>
+        <span class="value" id="totalExcedentes">—</span>
+      </div>
+
+    </div>
+
+    <!-- AÇÕES -->
+
+    <div style="margin-bottom:24px; display:flex; gap:12px; flex-wrap:wrap;" id="acoesArea">
+
+      <button class="btn-scan" id="btnEscanear">
+        🔍 Escanear banco agora
+      </button>
+
+    </div>
+
+    <!-- RESULTADO -->
+
+    <div id="resultado"></div>
+
+  </main>
+
+  <!-- =======================================================
+       LOADING
+  ======================================================== -->
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading" />
+    <div class="loading-text" id="loadingText">Escaneando O.S...</div>
+  </div>
+
+  <!-- =======================================================
+       SCRIPTS BASE
+  ======================================================== -->
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+
+  <!-- =======================================================
+       DIAGNÓSTICO
+  ======================================================== -->
+
+  <script type="module">
+
+    // =========================================================
+    // IMPORTS
+    // =========================================================
+
+    import { db }
+    from "./js/firebase-config.js";
+
+    import {
+      collection,
+      getDocs,
+      deleteDoc,
+      doc
+    }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // ELEMENTOS
+    // =========================================================
+
+    const btnEscanear    = document.getElementById("btnEscanear");
+    const resultado      = document.getElementById("resultado");
+    const summaryGrid    = document.getElementById("summaryGrid");
+    const totalOS        = document.getElementById("totalOS");
+    const totalDuplicatas= document.getElementById("totalDuplicatas");
+    const totalExcedentes= document.getElementById("totalExcedentes");
+    const cardDuplicatas = document.getElementById("cardDuplicatas");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingGif     = document.getElementById("loadingGif");
+    const loadingText    = document.getElementById("loadingText");
+
+    // =========================================================
+    // ESCANEAR
+    // =========================================================
+
+    btnEscanear.addEventListener("click", escanear);
+
+    async function escanear(){
+
+      btnEscanear.disabled = true;
+
+      loadingOverlay.classList.add("show");
+      loadingGif.src   = "img/atualizando.gif";
+      loadingText.innerText = "Buscando todas as O.S...";
+
+      try {
+
+        // ===================================================
+        // BUSCA TUDO
+        // ===================================================
+
+        const snap =
+          await getDocs(collection(db, "os"));
+
+        // ===================================================
+        // AGRUPA POR numeroOS
+        // ===================================================
+
+        loadingText.innerText = "Analisando duplicatas...";
+
+        const grupos = {};
+
+        snap.forEach((docItem) => {
+
+          const data   = docItem.data();
+          const numero = String(parseInt(data.numeroOS || 0, 10));
+
+          if(!grupos[numero]){
+            grupos[numero] = [];
+          }
+
+          grupos[numero].push({
+            id:        docItem.id,
+            numeroOS:  numero,
+            nome:      data.nome      || "—",
+            bairro:    data.bairro    || "—",
+            material:  data.material  || "—",
+            data:      data.data      || "—",
+            status:    data.status    || "—",
+            createdAt: data.createdAt?.toDate?.() || null
+          });
+
+        });
+
+        // ===================================================
+        // FILTRA SÓ OS QUE TÊM DUPLICATA
+        // ===================================================
+
+        const duplicados = Object.entries(grupos)
+          .filter(([, docs]) => docs.length > 1)
+          .sort(([a], [b]) => parseInt(a) - parseInt(b));
+
+        const totalDocs       = snap.size;
+        const numDuplicatas   = duplicados.length;
+        const numExcedentes   = duplicados.reduce(
+          (acc, [, docs]) => acc + docs.length - 1,
+          0
+        );
+
+        loadingOverlay.classList.remove("show");
+
+        // ===================================================
+        // SUMMARY
+        // ===================================================
+
+        summaryGrid.style.display = "grid";
+        totalOS.innerText         = totalDocs;
+        totalDuplicatas.innerText = numDuplicatas;
+        totalExcedentes.innerText = numExcedentes;
+
+        cardDuplicatas.classList.toggle(
+          "ok",
+          numDuplicatas === 0
+        );
+
+        cardDuplicatas.classList.toggle(
+          "alerta",
+          numDuplicatas > 0
+        );
+
+        // ===================================================
+        // RENDERIZA
+        // ===================================================
+
+        if(numDuplicatas === 0){
+
+          resultado.innerHTML = `
+            <div class="card">
+              <div class="empty-state">
+                <div class="icon">✅</div>
+                <h2>Nenhuma duplicata encontrada</h2>
+                <p>
+                  Todas as ${totalDocs} O.S possuem números únicos.
+                  O banco está íntegro.
+                </p>
+              </div>
+            </div>
+          `;
+
+        } else {
+
+          resultado.innerHTML = `
+            <div class="card">
+              <div class="card-title">
+                ⚠️ ${numDuplicatas} número(s) duplicado(s) — ${numExcedentes} documento(s) excedente(s)
+              </div>
+              <div id="listaGrupos"></div>
+            </div>
+          `;
+
+          const listaGrupos =
+            document.getElementById("listaGrupos");
+
+          duplicados.forEach(([numero, docs]) => {
+
+            // Ordena: mais antigo primeiro (será mantido)
+            docs.sort((a, b) => {
+              if(!a.createdAt) return 1;
+              if(!b.createdAt) return -1;
+              return a.createdAt - b.createdAt;
+            });
+
+            const grupo = document.createElement("div");
+            grupo.className = "grupo";
+
+            grupo.innerHTML = `
+              <div class="grupo-header">
+                <strong>O.S #${numero}</strong>
+                <span>${docs.length} documentos para este número</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Situação</th>
+                      <th>Doc ID</th>
+                      <th>Nome</th>
+                      <th>Bairro</th>
+                      <th>Material</th>
+                      <th>Data O.S</th>
+                      <th>Status</th>
+                      <th>Criado em</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-${numero}"></tbody>
+                </table>
+              </div>
+            `;
+
+            listaGrupos.appendChild(grupo);
+
+            const tbody =
+              document.getElementById(`tbody-${numero}`);
+
+            docs.forEach((item, idx) => {
+
+              const manter    = idx === 0;
+              const trClass   = manter ? "row-manter" : "row-duplicado";
+              const badgeHtml = manter
+                ? `<span class="badge badge-manter">✅ Manter</span>`
+                : `<span class="badge badge-duplicado">⚠️ Excedente</span>`;
+
+              const criadoEm = item.createdAt
+                ? item.createdAt.toLocaleString("pt-BR")
+                : "—";
+
+              const tr = document.createElement("tr");
+              tr.className = trClass;
+              tr.dataset.docId = item.id;
+
+              tr.innerHTML = `
+                <td>${badgeHtml}</td>
+                <td style="font-family:monospace;font-size:11px;color:#64748b;">
+                  ${item.id}
+                </td>
+                <td>${item.nome}</td>
+                <td>${item.bairro}</td>
+                <td>${item.material}</td>
+                <td>${item.data}</td>
+                <td>${item.status}</td>
+                <td style="white-space:nowrap;">${criadoEm}</td>
+                <td>
+                  ${
+                    !manter
+                      ? `<button
+                           class="btn-deletar"
+                           data-id="${item.id}"
+                           data-numero="${numero}"
+                         >
+                           🗑️ Remover
+                         </button>`
+                      : `<span style="font-size:12px;color:#94a3b8;">—</span>`
+                  }
+                </td>
+              `;
+
+              tbody.appendChild(tr);
+
+            });
+
+          });
+
+          // =================================================
+          // BIND DELETAR
+          // =================================================
+
+          document.querySelectorAll(".btn-deletar")
+            .forEach((btn) => {
+
+              btn.addEventListener("click", async () => {
+
+                const docId  = btn.dataset.id;
+                const numero = btn.dataset.numero;
+
+                const confirmar = confirm(
+                  `Remover documento excedente da O.S #${numero}?\n\nID: ${docId}\n\nEsta ação não pode ser desfeita.`
+                );
+
+                if(!confirmar) return;
+
+                btn.disabled     = true;
+                btn.innerText    = "Removendo...";
+
+                try {
+
+                  await deleteDoc(doc(db, "os", docId));
+
+                  // Remove linha da tabela
+                  const tr =
+                    btn.closest("tr");
+
+                  tr.style.transition = "0.3s";
+                  tr.style.opacity    = "0";
+
+                  setTimeout(() => {
+
+                    tr.remove();
+
+                    // Atualiza contador excedentes
+                    const atual =
+                      parseInt(totalExcedentes.innerText) - 1;
+
+                    totalExcedentes.innerText = atual;
+
+                    if(atual === 0){
+
+                      totalDuplicatas.innerText = "0";
+
+                      cardDuplicatas.classList.remove("alerta");
+                      cardDuplicatas.classList.add("ok");
+
+                    }
+
+                  }, 300);
+
+                } catch(err) {
+
+                  console.error(err);
+
+                  alert(`Erro ao remover: ${err.message}`);
+
+                  btn.disabled  = false;
+                  btn.innerText = "🗑️ Remover";
+
+                }
+
+              });
+
+            });
+
+        }
+
+      } catch(err) {
+
+        console.error(err);
+
+        loadingGif.src        = "img/erro.gif";
+        loadingText.innerText = "Erro ao escanear banco.";
+
+        setTimeout(() => {
+          loadingOverlay.classList.remove("show");
+        }, 3000);
+
+      } finally {
+
+        btnEscanear.disabled  = false;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVI OS • Excluir O.S</title>
+  <link rel="icon" href="img/fsl.jpg">
+
+  <style>
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900; font-style:normal;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f8fafc; color:#0f172a;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    input,select,button,textarea{ font-family:'Inter',sans-serif; }
+    h1,h2,h3,h4,h5{ letter-spacing:-0.4px; color:#001e3d; }
+    a{ text-decoration:none; color:inherit; }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+      width:100%; height:70px;
+      background:#ffffff; border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 32px; position:sticky; top:0; z-index:999;
+    }
+
+    .topbar-left{ display:flex; align-items:center; }
+
+    .back-button{
+      width:38px; height:38px; border-radius:8px; background:#f1f5f9;
+      display:flex; align-items:center; justify-content:center;
+      transition:0.2s; margin-right:18px;
+    }
+
+    .back-button:hover{ background:#e2e8f0; transform:translateY(-1px); }
+    .back-button img{ width:18px; height:18px; object-fit:contain; }
+
+    .logo-area{ display:flex; align-items:center; gap:14px; }
+
+    .logo{
+      width:40px; height:40px; border-radius:8px;
+      overflow:hidden; background:transparent;
+      border:none; display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo-img{ width:102%; height:102%; object-fit:contain; }
+
+    .logo-text{ display:flex; flex-direction:column; }
+    .logo-text strong{ font-size:16px; font-weight:700; color:#001e3d; line-height:1; }
+    .logo-text span{ font-size:11px; color:#64748b; margin-top:4px; }
+
+    .user-box{ display:flex; align-items:center; gap:12px; }
+
+    .logout-btn{
+      height:38px; padding:0 16px; border:none; border-radius:8px;
+      background:#ef4444; color:#fff; font-size:13px; font-weight:700;
+      cursor:pointer; transition:0.2s; margin-right:10px;
+    }
+
+    .logout-btn:hover{ background:#dc2626; }
+
+    .user-info{ display:flex; flex-direction:column; }
+    .user-info strong{ font-size:13px; font-weight:700; color:#001e3d; }
+    .user-info span{ font-size:11px; color:#64748b; }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{ width:100%; max-width:1400px; margin:auto; padding:40px 32px; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{ margin-bottom:30px; }
+
+    .breadcrumb{
+      font-size:12px; font-weight:600; color:#64748b;
+      margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;
+    }
+
+    .hero h1{ font-size:28px; font-weight:700; margin-bottom:8px; }
+    .hero p{ font-size:14px; line-height:1.6; color:#64748b; }
+
+    /* =========================================================
+       AVISO ADMIN
+    ========================================================= */
+
+    .aviso-admin{
+      background:#fef2f2; border:1px solid #fecaca;
+      border-radius:10px; padding:14px 18px;
+      font-size:13px; color:#991b1b; margin-bottom:24px;
+      display:flex; align-items:center; gap:10px;
+    }
+
+    /* =========================================================
+       FILTERS
+    ========================================================= */
+
+    .filters{
+      background:#ffffff; border-radius:12px; padding:20px;
+      border:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,0.05);
+      display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px;
+    }
+
+    .filters input, .filters select{
+      height:40px; border:1px solid #cbd5e1; border-radius:6px;
+      padding:0 14px; font-size:13px; background:#fff;
+      outline:none; transition:0.15s; color:#0f172a;
+    }
+
+    .filters input{ flex:1; min-width:260px; }
+    .filters select{ min-width:160px; }
+
+    .filters input:focus, .filters select:focus{
+      border-color:#dc2626;
+      box-shadow:0 0 0 3px rgba(220,38,38,0.1);
+    }
+
+    /* =========================================================
+       TABLE CARD
+    ========================================================= */
+
+    .table-card{
+      background:#ffffff; border-radius:12px; overflow:hidden;
+      border:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .table-header{
+      padding:20px 24px; border-bottom:1px solid #e2e8f0;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:16px;
+    }
+
+    .table-header h2{ font-size:18px; font-weight:700; }
+    .table-header span{ font-size:13px; color:#64748b; }
+
+    .table-wrapper{ width:100%; overflow-x:auto; }
+
+    table{ width:100%; border-collapse:collapse; min-width:1000px; }
+
+    thead{ background:#fff5f5; }
+
+    th{
+      text-align:left; padding:14px 20px;
+      font-size:11px; font-weight:700; color:#991b1b;
+      text-transform:uppercase; letter-spacing:0.5px;
+      border-bottom:1px solid #fecaca;
+    }
+
+    td{
+      padding:16px 20px; border-bottom:1px solid #f1f5f9;
+      font-size:13px; color:#334155;
+    }
+
+    tbody tr{ transition:0.15s; }
+    tbody tr:hover{ background:#fff5f5; }
+    tbody tr:last-child td{ border-bottom:none; }
+
+    /* =========================================================
+       STATUS
+    ========================================================= */
+
+    .status{
+      padding:5px 10px; border-radius:4px;
+      font-size:11px; font-weight:600; display:inline-flex; align-items:center;
+    }
+
+    .aberta{ background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+    .concluida{ background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+
+    /* =========================================================
+       BOTÃO EXCLUIR
+    ========================================================= */
+
+    .del-btn{
+      height:32px; padding:0 14px; border:1px solid #fecaca;
+      border-radius:6px; background:#fef2f2; color:#dc2626;
+      font-size:12px; font-weight:700; cursor:pointer;
+      transition:0.15s; display:inline-flex; align-items:center;
+      justify-content:center; gap:5px;
+    }
+
+    .del-btn:hover{
+      background:#fee2e2; border-color:#fca5a5; color:#b91c1c;
+    }
+
+    /* =========================================================
+       MODAL CONFIRMAÇÃO
+    ========================================================= */
+
+    .modal-overlay{
+      position:fixed; inset:0; background:rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center;
+      z-index:99999; padding:20px; backdrop-filter:blur(5px);
+    }
+
+    .modal-overlay.show{ display:flex; }
+
+    .modal-box{
+      width:100%; max-width:440px; background:#ffffff;
+      border-radius:20px; padding:36px 30px; text-align:center;
+      box-shadow:0 24px 60px rgba(0,0,0,.25);
+      animation:fadeUp .2s ease;
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(12px); }
+      to{   opacity:1; transform:translateY(0); }
+    }
+
+    .modal-icon{ font-size:52px; margin-bottom:16px; }
+
+    .modal-box h2{
+      font-size:20px; font-weight:700;
+      color:#0f172a; margin-bottom:8px;
+    }
+
+    .modal-os-info{
+      background:#f8fafc; border:1px solid #e2e8f0;
+      border-radius:10px; padding:12px 16px;
+      margin-bottom:16px; text-align:left;
+    }
+
+    .modal-os-info .os-num{
+      font-size:16px; font-weight:800; color:#dc2626;
+      margin-bottom:4px;
+    }
+
+    .modal-os-info .os-detalhe{
+      font-size:12px; color:#64748b; line-height:1.5;
+    }
+
+    .modal-box p{
+      font-size:13px; color:#64748b;
+      line-height:1.6; margin-bottom:16px;
+    }
+
+    .modal-box p strong{ color:#dc2626; }
+
+    .modal-input{
+      width:100%; height:46px;
+      border:1.5px solid #e2e8f0; border-radius:10px;
+      padding:0 14px; font-size:14px; font-family:'Inter',sans-serif;
+      outline:none; margin-bottom:16px; text-align:center; transition:0.2s;
+    }
+
+    .modal-input:focus{
+      border-color:#dc2626;
+      box-shadow:0 0 0 3px rgba(220,38,38,.1);
+    }
+
+    .modal-acoes{ display:flex; gap:10px; }
+
+    .btn-cancelar{
+      flex:1; height:44px; border:1px solid #e2e8f0;
+      border-radius:10px; background:#f8fafc; color:#64748b;
+      font-size:14px; font-weight:700; cursor:pointer;
+      transition:0.2s; font-family:'Inter',sans-serif;
+    }
+
+    .btn-cancelar:hover{ background:#f1f5f9; }
+
+    .btn-confirmar{
+      flex:1; height:44px; border:none; border-radius:10px;
+      background:#dc2626; color:#fff; font-size:14px; font-weight:700;
+      cursor:pointer; transition:0.2s; font-family:'Inter',sans-serif;
+    }
+
+    .btn-confirmar:hover{ background:#b91c1c; }
+    .btn-confirmar:disabled{ opacity:0.35; cursor:not-allowed; }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+
+    .loading-overlay{
+      position:fixed; inset:0; background:rgba(255,255,255,0.96);
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; z-index:99999; opacity:0; visibility:hidden; transition:0.3s;
+    }
+
+    .loading-overlay.show{ opacity:1; visibility:visible; }
+    .loading-overlay img{ width:180px; max-width:80vw; object-fit:contain; }
+
+    .loading-text{
+      margin-top:18px; font-size:14px; font-weight:600; color:#334155;
+    }
+
+    /* =========================================================
+       RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:900px){
+      .topbar{ padding:0 20px; }
+      .container{ padding:20px; }
+      .hero h1{ font-size:24px; }
+      .filters{ padding:16px; gap:10px; }
+      .filters input, .filters select{ width:100%; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <a href="os.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+
+      <div class="logo-area">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo PAVI" class="logo-img">
+        </div>
+        <div class="logo-text">
+          <strong>PAVI OS</strong>
+          <span>Excluir O.S</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="user-box">
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+      <div class="user-info">
+        <strong id="userName">Usuário</strong>
+        <span id="userRole">Perfil</span>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="breadcrumb">Painel › O.S › Excluir O.S</div>
+
+      <h1>Excluir Ordens de Serviço</h1>
+
+      <p>Busque e exclua permanentemente ordens de serviço do sistema.</p>
+
+    </section>
+
+    <div class="aviso-admin">
+      ⚠️ <strong>Atenção:</strong> a exclusão é irreversível. O histórico e todos os dados da O.S serão removidos permanentemente.
+    </div>
+
+    <section class="filters">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar por O.S, nome, endereço ou bairro..."
+      >
+
+      <select id="statusFilter">
+        <option value="">Todos os status</option>
+        <option value="aberta">Aberta</option>
+        <option value="concluida">Concluída</option>
+      </select>
+
+      <select id="materialFilter">
+        <option value="">Todos os materiais</option>
+        <option value="entulho">Entulho</option>
+        <option value="madeira">Madeira</option>
+        <option value="galhos">Galhos</option>
+        <option value="moveis">Móveis</option>
+      </select>
+
+    </section>
+
+    <section class="table-card">
+
+      <div class="table-header">
+        <div>
+          <h2>Ordens de Serviço</h2>
+          <span id="totalOS">0 ordens carregadas</span>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>O.S</th>
+              <th>Data</th>
+              <th>Requisitante</th>
+              <th>Endereço</th>
+              <th>Bairro</th>
+              <th>Material</th>
+              <th>Status</th>
+              <th>Excluir</th>
+            </tr>
+          </thead>
+          <tbody id="osTableBody"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL CONFIRMAÇÃO -->
+
+  <div class="modal-overlay" id="modalOverlay">
+
+    <div class="modal-box">
+
+      <div class="modal-icon">🗑️</div>
+
+      <h2>Confirmar Exclusão</h2>
+
+      <div class="modal-os-info" id="modalOsInfo">
+        <div class="os-num" id="modalOsNum">—</div>
+        <div class="os-detalhe" id="modalOsDetalhe">—</div>
+      </div>
+
+      <p>
+        Digite o número da O.S para confirmar.<br>
+        Esta ação é <strong>irreversível</strong>.
+      </p>
+
+      <input
+        type="text"
+        id="inputConfirmacao"
+        class="modal-input"
+        placeholder="Digite o número da O.S"
+        autocomplete="off"
+      />
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-cancelar" id="btnCancelar">Cancelar</button>
+        <button type="button" class="btn-confirmar" id="btnConfirmar" disabled>
+          🗑️ Excluir definitivamente
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="img/atualizando.gif" id="loadingGif" alt="Loading">
+    <div class="loading-text" id="loadingText">Processando...</div>
+  </div>
+
+  <!-- SCRIPTS -->
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/logout.js"></script>
+  <script type="module" src="js/user-ui.js"></script>
+  <script type="module" src="js/deletar.js"></script>
+
+</body>
+</html>

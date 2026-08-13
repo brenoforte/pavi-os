@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    PAVI OS • Abrir Solicitação
+  </title>
+
+  <link
+    rel="icon"
+    href="img/fsl.jpg"
+  >
+
+  <style>
+
+    /* =========================================================
+       FONT
+    ========================================================= */
+
+    @font-face{
+      font-family:'Inter';
+      src:url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight:100 900;
+      font-style:normal;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      font-family:'Inter',sans-serif;
+
+      background:
+      linear-gradient(
+        135deg,
+        #f8fafc,
+        #eef2f7
+      );
+
+      min-height:100vh;
+
+      color:#0f172a;
+
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+      font-family:'Inter',sans-serif;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .topbar{
+
+      width:100%;
+      height:74px;
+
+      background:#ffffff;
+
+      border-bottom:1px solid #e2e8f0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:0 24px;
+
+      position:sticky;
+      top:0;
+
+      z-index:999;
+
+    }
+
+    .logo-area{
+
+      display:flex;
+      align-items:center;
+      gap:14px;
+
+    }
+
+    .logo{
+
+      width:52px;
+      height:52px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+    }
+
+    .logo img{
+
+      width:100%;
+      height:100%;
+
+      object-fit:contain;
+
+    }
+
+    .logo-text{
+
+      display:flex;
+      flex-direction:column;
+
+    }
+
+    .logo-text strong{
+
+      font-size:18px;
+      font-weight:800;
+
+      color:#001e3d;
+
+    }
+
+    .logo-text span{
+
+      font-size:12px;
+
+      color:#64748b;
+
+      margin-top:4px;
+
+    }
+
+    /* =========================================================
+       CONTAINER
+    ========================================================= */
+
+    .container{
+
+      width:100%;
+      max-width:920px;
+
+      margin:auto;
+
+      padding:40px 20px;
+
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+
+      text-align:center;
+
+      margin-bottom:34px;
+
+    }
+
+    .hero h1{
+
+      font-size:36px;
+      font-weight:800;
+
+      color:#001e3d;
+
+      margin-bottom:14px;
+
+      letter-spacing:-0.5px;
+
+    }
+
+    .hero p{
+
+      max-width:700px;
+
+      margin:auto;
+
+      font-size:15px;
+
+      line-height:1.8;
+
+      color:#64748b;
+
+    }
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .card{
+
+      background:#ffffff;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:22px;
+
+      padding:34px;
+
+      box-shadow:
+      0 10px 30px rgba(15,23,42,0.06);
+
+    }
+
+    /* =========================================================
+       FORM
+    ========================================================= */
+
+    .form-grid{
+
+      display:grid;
+
+      grid-template-columns:1fr 1fr;
+
+      gap:22px;
+
+    }
+
+    .form-group{
+
+      display:flex;
+      flex-direction:column;
+
+      gap:8px;
+
+    }
+
+    .form-group.full{
+
+      grid-column:1 / -1;
+
+    }
+
+    .form-group label{
+
+      font-size:13px;
+      font-weight:700;
+
+      color:#334155;
+
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select{
+
+      width:100%;
+
+      border:1px solid #cbd5e1;
+
+      border-radius:12px;
+
+      padding:14px;
+
+      font-size:14px;
+
+      background:#fff;
+
+      outline:none;
+
+      transition:0.2s;
+
+    }
+
+    .form-group input,
+    .form-group select{
+
+      height:50px;
+
+    }
+
+    .form-group textarea{
+
+      resize:vertical;
+
+      min-height:130px;
+
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus{
+
+      border-color:#004b3a;
+
+      box-shadow:
+      0 0 0 4px rgba(0,75,58,0.10);
+
+    }
+
+    /* =========================================================
+       ACTIONS
+    ========================================================= */
+
+    .actions{
+
+      margin-top:30px;
+
+    }
+
+    .submit-btn{
+
+      width:100%;
+      height:54px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:#004b3a;
+
+      color:#fff;
+
+      font-size:15px;
+      font-weight:800;
+
+      cursor:pointer;
+
+      transition:0.2s;
+
+    }
+
+    .submit-btn:hover{
+
+      background:#003327;
+
+      transform:translateY(-1px);
+
+    }
+
+    /* =========================================================
+       INFO
+    ========================================================= */
+
+    .info-box{
+
+      margin-top:24px;
+
+      background:#f8fafc;
+
+      border:1px solid #e2e8f0;
+
+      border-radius:16px;
+
+      padding:20px;
+
+    }
+
+    .info-box h3{
+
+      font-size:14px;
+      font-weight:800;
+
+      margin-bottom:12px;
+
+      color:#001e3d;
+
+    }
+
+    .info-box p{
+
+      font-size:13px;
+
+      line-height:1.7;
+
+      color:#64748b;
+
+    }
+
+    /* =========================================================
+       MODAL
+    ========================================================= */
+
+    .loading-overlay{
+
+      position:fixed;
+
+      inset:0;
+
+      background:rgba(255,255,255,0.96);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-direction:column;
+
+      z-index:99999;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:0.3s;
+
+    }
+
+    .loading-overlay.show{
+
+      opacity:1;
+      visibility:visible;
+
+    }
+
+    .loading-overlay img{
+
+      width:200px;
+
+      max-width:80vw;
+
+    }
+
+    .loading-text{
+
+      margin-top:20px;
+
+      font-size:14px;
+      font-weight:700;
+
+      color:#334155;
+
+      text-align:center;
+
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:28px;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .card{
+        padding:24px;
+      }
+
+    }
+
+  </style>
+  <script
+  src="https://www.google.com/recaptcha/api.js"
+  async
+  defer
+></script>
+
+</head>
+<body>
+
+  <!-- =======================================================
+       HEADER
+  ======================================================== -->
+
+  <header class="topbar">
+
+    <div class="logo-area">
+
+      <div class="logo">
+
+        <img
+          src="img/logo.jpg"
+          alt="PAVI"
+        >
+
+      </div>
+
+      <div class="logo-text">
+
+        <strong>
+          PAVI OS
+        </strong>
+
+        <span>
+          Solicitação Pública
+        </span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =======================================================
+       CONTAINER
+  ======================================================== -->
+
+  <main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <h1>
+        Abrir Solicitação
+      </h1>
+
+      <p>
+
+        Utilize este formulário para registrar uma solicitação operacional.
+        Nossa equipe técnica realizará a análise e encaminhamento da ocorrência.
+
+      </p>
+
+    </section>
+
+    <!-- CARD -->
+
+    <section class="card">
+
+      <form id="publicOsForm">
+
+        <div class="form-grid">
+
+          <!-- NOME -->
+
+          <div class="form-group full">
+
+            <label>
+              Nome Completo
+            </label>
+
+            <input
+              type="text"
+              id="nome"
+              required
+              placeholder="Digite seu nome"
+            >
+
+          </div>
+
+          <!-- TELEFONE -->
+
+          <div class="form-group">
+
+            <label>
+              Telefone
+            </label>
+
+            <input
+              type="text"
+              id="telefone"
+              required
+              placeholder="(41) 99999-9999"
+            >
+
+          </div>
+
+          <!-- BAIRRO -->
+
+          <div class="form-group">
+
+            <label>
+              Bairro
+            </label>
+
+            <input
+              type="text"
+              id="bairro"
+              required
+              placeholder="Digite o bairro"
+            >
+
+          </div>
+
+          <!-- ENDEREÇO -->
+
+          <div class="form-group full">
+
+            <label>
+              Endereço
+            </label>
+
+            <input
+              type="text"
+              id="endereco"
+              required
+              placeholder="Rua, número, complemento..."
+            >
+
+          </div>
+
+          <!-- MATERIAL -->
+
+          <div class="form-group">
+
+            <label>
+              Tipo de Material
+            </label>
+
+            <select
+              id="material"
+              required
+            >
+
+              <option value="">
+                Selecione
+              </option>
+
+              <option value="entulho">
+                Entulho
+              </option>
+
+              <option value="madeira">
+                Madeira
+              </option>
+
+              <option value="galhos">
+                Galhos
+              </option>
+
+              <option value="reciclavel" style="display:none;" disabled>
+                Reciclável
+              </option>
+
+              <option value="moveis">
+                Móveis
+              </option>
+
+              <option value="outros" style="display:none;" disabled>
+                Outros
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- OUTRO -->
+
+          <div
+            class="form-group"
+            id="outroMaterialGroup"
+            style="display:none;"
+          >
+
+            <label>
+              Outro Material
+            </label>
+
+            <input
+              type="text"
+              id="outroMaterial"
+              placeholder="Descreva o material"
+            >
+
+          </div>
+
+          <!-- OBS -->
+
+          <div class="form-group full">
+
+            <label>
+              Observações
+            </label>
+
+            <textarea
+              id="observacao"
+              placeholder="Descreva detalhes adicionais..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <!-- ACTION -->
+<!-- =====================================================
+     CAPTCHA
+===================================================== -->
+
+<div
+  style="
+    margin-top:24px;
+    display:flex;
+    justify-content:center;
+  "
+>
+
+  <div
+    class="g-recaptcha"
+    data-sitekey="6Lf61ussAAAAAIrGHL5A0GWpY0ZnA6uCQRVH1F9k"
+  ></div>
+
+</div>
+        <div class="actions">
+
+          <button
+            type="submit"
+            class="submit-btn"
+          >
+
+            Registrar Solicitação
+
+          </button>
+
+        </div>
+
+      </form>
+
+      <!-- INFO -->
+
+      <div class="info-box">
+
+        <h3>
+          Informações
+        </h3>
+
+        <p>
+
+          Após o envio, sua solicitação será registrada
+          e encaminhada para análise operacional da equipe responsável.
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =======================================================
+       LOADING
+  ======================================================== -->
+
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+  >
+
+    <img
+      src="img/atualizando.gif"
+      id="loadingGif"
+      alt="Loading"
+    >
+
+    <div
+      class="loading-text"
+      id="loadingText"
+    >
+
+      Processando solicitação...
+
+    </div>
+
+  </div>
+
+  <!-- =======================================================
+       SCRIPT UI
+  ======================================================== -->
+
+  <script>
+
+    const materialSelect =
+      document.getElementById(
+        "material"
+      );
+
+    const outroMaterialGroup =
+      document.getElementById(
+        "outroMaterialGroup"
+      );
+
+    materialSelect.addEventListener(
+      "change",
+      () => {
+
+        if(
+          materialSelect.value
+          === "outros"
+        ){
+
+          outroMaterialGroup.style.display =
+            "flex";
+
+        }else{
+
+          outroMaterialGroup.style.display =
+            "none";
+
+        }
+
+      }
+    );
+
+  </script>
+
+  <!-- =======================================================
+       FIREBASE
+  ======================================================== -->
+
+  <script
+    type="module"
+    src="js/abrir-os.js"
+  ></script>
+
+</body>
+</html>

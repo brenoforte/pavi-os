@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesa Conecta • Atendimento</title>
+  <link rel="icon" href="img/fsl.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Ubuntu', sans-serif;
+      background: #e5ddd5;
+      display: flex;
+      justify-content: center;
+    }
+
+    .chat-app {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #e5ddd5;
+    }
+
+    /* ── HEADER ── */
+    .chat-header {
+      height: 60px;
+      background: #075e54;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+
+    .back-button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .back-button:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .back-button img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .chat-header-text { display: flex; flex-direction: column; }
+    .chat-header-text strong { font-size: 15px; font-weight: 600; }
+    .chat-header-text span { font-size: 12px; color: #d7f2ec; margin-top: 2px; }
+
+    /* ── MESSAGES ── */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 78%;
+    }
+
+    .bubble-row.bot { align-items: flex-start; align-self: flex-start; }
+    .bubble-row.user { align-items: flex-end; align-self: flex-end; }
+
+    .bubble {
+      padding: 9px 13px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #111b21;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .bubble.bot {
+      background: #ffffff;
+      border-radius: 2px 10px 10px 10px;
+    }
+
+    .bubble.user {
+      background: #dcf8c6;
+      border-radius: 10px 2px 10px 10px;
+    }
+
+    .bubble-time {
+      font-size: 10px;
+      color: #7c8a90;
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    /* ── TYPING INDICATOR ── */
+    .typing-bubble {
+      background: #ffffff;
+      border-radius: 2px 10px 10px 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      width: fit-content;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9aa5a9;
+      animation: typingBounce 1.2s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* ── INPUT BAR ── */
+    .chat-input-bar {
+      flex-shrink: 0;
+      background: #f0f0f0;
+      border-top: 1px solid #d8d8d8;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: 21px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-family: 'Ubuntu', sans-serif;
+      background: #ffffff;
+      outline: none;
+      color: #111b21;
+    }
+
+    .chat-input:disabled {
+      background: #e9e9e9;
+      color: #9aa5a9;
+    }
+
+    .chat-input::placeholder {
+      color: #9aa5a9;
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #25d366;
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .send-btn:hover { background: #1fb959; }
+
+    .send-btn:disabled {
+      background: #b6d9c8;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      .chat-app { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-app">
+
+    <div class="chat-header">
+      <a href="painel.html" class="back-button">
+        <img src="img/voltar.png" alt="Voltar">
+      </a>
+      <div class="chat-avatar">
+        <img src="img/logo.jpg" alt="Pesa Conecta">
+      </div>
+      <div class="chat-header-text">
+        <strong>Pesa Conecta</strong>
+        <span>Atendimento</span>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input-bar">
+      <input
+        type="text"
+        id="chatInput"
+        class="chat-input"
+        placeholder="Digite aqui..."
+        disabled
+      >
+      <button
+        id="sendBtn"
+        class="send-btn"
+        disabled
+      >
+        ➤
+      </button>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <script type="module">
+
+    import { db } from "./js/firebase-config.js";
+
+    import {
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // ELEMENTOS
+    // =========================================================
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput     = document.getElementById("chatInput");
+    const sendBtn        = document.getElementById("sendBtn");
+
+    // =========================================================
+    // ESTADO DA CONVERSA
+    // =========================================================
+
+    let etapa = "nome"; // nome -> mensagem -> concluido
+    let nomeUsuario = "";
+
+    // =========================================================
+    // HELPERS DE HORÁRIO
+    // =========================================================
+
+    function horarioAtual(){
+
+      return new Date().toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+    }
+
+    function scrollParaFim(){
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }
+
+    // =========================================================
+    // BALÃO DO USUÁRIO (aparece imediato)
+    // =========================================================
+
+    function adicionarBalaoUsuario(texto){
+
+      const row = document.createElement("div");
+      row.className = "bubble-row user";
+
+      row.innerHTML = `
+        <div class="bubble user"></div>
+        <div class="bubble-time">${horarioAtual()}</div>
+      `;
+
+      row.querySelector(".bubble").textContent = texto;
+
+      chatMessages.appendChild(row);
+
+      scrollParaFim();
+
+    }
+
+    // =========================================================
+    // INDICADOR "DIGITANDO..."
+    // =========================================================
+
+    function mostrarDigitando(){
+
+      const row = document.createElement("div");
+      row.className = "bubble-row bot";
+      row.id = "typingRow";
+
+      row.innerHTML = `
+        <div class="typing-bubble">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      `;
+
+      chatMessages.appendChild(row);
+
+      scrollParaFim();
+
+    }
+
+    function removerDigitando(){
+
+      const row = document.getElementById("typingRow");
+
+      if(row) row.remove();
+
+    }
+
+    // =========================================================
+    // FALA DO BOT (digitando... + efeito máquina de escrever)
+    // =========================================================
+
+    function botFala(texto, aoTerminar){
+
+      mostrarDigitando();
+
+      setTimeout(() => {
+
+        removerDigitando();
+
+        const row = document.createElement("div");
+        row.className = "bubble-row bot";
+
+        row.innerHTML = `
+          <div class="bubble bot"></div>
+          <div class="bubble-time">${horarioAtual()}</div>
+        `;
+
+        const bolha = row.querySelector(".bubble");
+
+        chatMessages.appendChild(row);
+
+        let i = 0;
+
+        function digitar(){
+
+          if(i < texto.length){
+
+            bolha.textContent += texto.charAt(i);
+            i++;
+
+            scrollParaFim();
+
+            setTimeout(digitar, 18);
+
+          } else if(aoTerminar){
+
+            aoTerminar();
+
+          }
+
+        }
+
+        digitar();
+
+      }, 1100);
+
+    }
+
+    // =========================================================
+    // SALVAR NO FIRESTORE
+    // =========================================================
+
+    async function salvarAtendimento(nome, mensagem){
+
+      try {
+
+        await addDoc(collection(db, "atendimentos"), {
+          nome,
+          mensagem,
+          createdAt: serverTimestamp()
+        });
+
+      } catch (error) {
+
+        console.error("ERRO AO SALVAR ATENDIMENTO:", error);
+
+      }
+
+    }
+
+    // =========================================================
+    // ENVIO DO USUÁRIO
+    // =========================================================
+
+    function habilitarInput(placeholder){
+
+      chatInput.disabled = false;
+      sendBtn.disabled    = false;
+      chatInput.placeholder = placeholder || "Digite aqui...";
+      chatInput.value = "";
+      chatInput.focus();
+
+    }
+
+    function desabilitarInput(){
+
+      chatInput.disabled = true;
+      sendBtn.disabled    = true;
+
+    }
+
+    function enviar(){
+
+      const texto = chatInput.value.trim();
+
+      if(!texto) return;
+
+      adicionarBalaoUsuario(texto);
+
+      desabilitarInput();
+
+      // =====================================================
+      // ETAPA: NOME
+      // =====================================================
+
+      if(etapa === "nome"){
+
+        nomeUsuario = texto;
+
+        etapa = "mensagem";
+
+        botFala(
+          "Descreva sua solicitação, sugestão ou crítica. Não esqueça de colocar um e-mail ou WhatsApp para contato.",
+          () => habilitarInput("Descreva sua solicitação...")
+        );
+
+        return;
+
+      }
+
+      // =====================================================
+      // ETAPA: MENSAGEM
+      // =====================================================
+
+      if(etapa === "mensagem"){
+
+        const mensagemUsuario = texto;
+
+        etapa = "concluido";
+
+        salvarAtendimento(nomeUsuario, mensagemUsuario);
+
+        botFala(
+          "Obrigado pela mensagem! A equipe do Pesa Conecta vai te posicionar sobre seu pedido.",
+          () => {
+
+            chatInput.placeholder = "Atendimento encerrado";
+
+          }
+
+        );
+
+        return;
+
+      }
+
+    }
+
+    sendBtn.addEventListener("click", enviar);
+
+    chatInput.addEventListener("keydown", (e) => {
+
+      if(e.key === "Enter") enviar();
+
+    });
+
+    // =========================================================
+    // INÍCIO DA CONVERSA
+    // =========================================================
+
+    botFala(
+      "Oi, tudo bem? Me fale seu nome:",
+      () => habilitarInput("Digite seu nome...")
+    );
+
+  </script>
+
+</body>
+</html>
